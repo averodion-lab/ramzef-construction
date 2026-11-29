@@ -59,6 +59,10 @@ ffmpeg -ss 1 -i public/videos/new-clip.mp4 -frames:v 1 public/videos/new-clip.jp
 
 ## Hosting
 
+**Live preview:** https://averodion-lab.github.io/ramzef-construction/ (GitHub Pages, repo `averodion-lab/ramzef-construction`).
+Every push to `main` rebuilds and redeploys it automatically (`.github/workflows/deploy.yml`, which sets `NEXT_PUBLIC_BASE_PATH=/ramzef-construction` because Pages serves the site from that sub-folder). On a custom domain, leave the base path empty.
+
+
 `npm run build` produces plain files in `out/`, so no server is needed. Any static host works, including Cloudflare Pages, Netlify or the current web host's `public_html`. To switch the domain from WordPress, point `ramzefconstructionllc.com` at the new host once the site is approved. Keep the WordPress backup until then.
 
 ## Contact form

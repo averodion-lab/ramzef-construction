@@ -24,6 +24,10 @@ npm run lint && npx tsc --noEmit && npm run build
 
 Run all three checks before saying work is done. For anything visual, check it in the browser at desktop width and at 390px phone width, and make sure nothing scrolls sideways.
 
+## Deploy
+
+Live at https://averodion-lab.github.io/ramzef-construction/. Pushing to `main` deploys via GitHub Actions. Files outside `<Image>` (videos, posters) must get the base path: see `asset()` in `components/Showreel.tsx`.
+
 ## Conventions
 
 - **All business content lives in `lib/site.ts`** (phones, email, area, services, photos, videos, Google reviews in `REVIEWS`). Don't hard-code a phone number or email anywhere else.
