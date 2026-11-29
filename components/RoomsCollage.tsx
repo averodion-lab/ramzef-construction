@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 import InView from "./motion/InView";
 import useScrollProgress from "./motion/useScrollProgress";
 import { photo } from "@/lib/site";
@@ -53,36 +52,6 @@ function Room({ n, plain, accent, text, href }: { n: string; plain: string; acce
   );
 }
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
-/** A video in the collage: unveils like the photos, plays muted only while
- *  on screen (with reduced motion it shows the poster and controls). */
-function VideoTile({ src, poster, label, className = "", delay = 0 }: { src: string; poster: string; label: string; className?: string; delay?: number }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.controls = true;
-      return;
-    }
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()), { threshold: 0.3 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div className={className}>
-      <InView delay={delay} className="lux-clip relative h-full w-full overflow-hidden bg-coal">
-        <video ref={ref} src={BASE + src} poster={BASE + poster} muted loop playsInline preload="none" aria-label={label} className="absolute inset-0 h-full w-full object-cover" />
-        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-10 text-xs font-semibold text-cream sm:text-sm">
-          <span className="lux-label block text-[0.55rem] font-normal text-stone">Video</span>
-          {label}
-        </span>
-      </InView>
-    </div>
-  );
-}
-
 /** "Every room of your home": an uneven photo collage, one group per room
  *  (kitchens, bathrooms, basements, decks), each with a short line. */
 export default function RoomsCollage() {
@@ -93,6 +62,7 @@ export default function RoomsCollage() {
   const base = photo("basements", "sauna-red-lighting");
   const base2 = photo("basements", "media-room-green-ceiling");
   const deck = photo("outdoor", "composite-deck-steps");
+  const deck2 = photo("outdoor", "two-story-deck-framing");
   const inside = photo("interiors", "open-plan-living");
 
   return (
@@ -136,13 +106,7 @@ export default function RoomsCollage() {
         </div>
         <DriftPhoto {...base2} href="/portfolio/?room=basements" className="col-span-3 aspect-[4/5] lg:col-span-3 lg:aspect-[3/4]" speed={9} />
         <DriftPhoto {...deck} href="/portfolio/?room=outdoor" className="col-span-3 aspect-[3/4] lg:col-span-3 lg:aspect-[3/4]" speed={6} delay={120} />
-        <VideoTile
-          src="/videos/deck-night-walkthrough.mp4"
-          poster="/videos/deck-night-walkthrough.jpg"
-          label="Covered deck at night"
-          className="col-span-3 mt-8 aspect-[3/4] lg:col-span-3 lg:mt-16 lg:aspect-[3/4]"
-          delay={240}
-        />
+        <DriftPhoto {...deck2} href="/portfolio/?room=outdoor" className="col-span-3 mt-8 aspect-[3/4] lg:col-span-3 lg:mt-16 lg:aspect-[3/4]" speed={10} delay={240} />
 
         <div className="col-span-3 self-center lg:col-span-4 lg:col-start-2 lg:pt-4">
           <Room n="04" plain="Decks" accent="to step out on." text="Decks, screened porches and railings, built to last." href="/portfolio/?room=outdoor" />
