@@ -78,17 +78,17 @@ export default function Home() {
       <Header overlay />
       <Hero />
 
-      {/* Showreel, right under the top of the page */}
-      <section className="mx-auto max-w-7xl px-3 pt-6 sm:px-8 sm:pt-10">
-        <Showreel slides={REEL} label="Our work 2026" />
-      </section>
-
       {/* Who we are, in one sentence that lights up as you scroll */}
-      <section className="mx-auto max-w-5xl px-5 py-16 text-center sm:py-24">
+      <section className="mx-auto max-w-5xl px-5 pb-4 pt-16 text-center sm:pb-6 sm:pt-24">
         <p className="lux-label text-brick">Who we are</p>
         <div className="mt-6 sm:mt-10">
           <LitStatement text="We remodel kitchens, bathrooms and basements and build decks across Georgia, with the pride of a family business." accentWords={3} />
         </div>
+      </section>
+
+      {/* Showreel, right under the top of the page */}
+      <section className="mx-auto max-w-7xl px-3 pb-16 pt-6 sm:px-8 sm:pb-24 sm:pt-10">
+        <Showreel slides={REEL} label="Our work 2026" />
       </section>
 
       {/* Four rooms: a framed photo grows to fill the screen, then changes room by room */}
