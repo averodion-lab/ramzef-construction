@@ -3,6 +3,7 @@ import Link from "next/link";
 import BeforeAfter from "@/components/BeforeAfter";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
+import FeaturedProject from "@/components/FeaturedProject";
 import Header from "@/components/Header";
 import ProcessCard from "@/components/ProcessCard";
 import RoomsCollage from "@/components/RoomsCollage";
@@ -148,6 +149,8 @@ export default function Home() {
       </section>
 
       <RoomsCollage />
+
+      <FeaturedProject />
 
       <ServiceCards />
 

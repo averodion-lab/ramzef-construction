@@ -345,4 +345,7 @@ body {
   .planner-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 9999px; background: #fff; border: 7px solid #c62828; box-shadow: 0 2px 8px rgba(0,0,0,0.25); cursor: pointer; }
   .planner-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 9999px; background: #fff; border: 7px solid #c62828; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .strip-track { animation: none; } }
+
+  /* Cormorant's default numbers are old-style ("18oos"); use full-height ones. */
+  .font-display { font-variant-numeric: lining-nums; }
 }

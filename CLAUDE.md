@@ -43,6 +43,8 @@ Live at https://averodion-lab.github.io/ramzef-construction/. Pushing to `main` 
 
 ## Decisions made with the owner
 
+- Featured project: a late-1800s house restoration (`FeaturedProject` on the home page, category `restoration`). The owner calls it a big, hard project; photos IMG_3107 (during) and IMG_3826 (after), videos IMG_3819 and IMG_3829.
+
 - Reviews in `REVIEWS` are real Google reviews pasted by the owner (Nov 2026). Never invent or edit their meaning; shortening at a sentence boundary is fine. The owner ("Emmanuel", also called "Manny" or "Manuel" in reviews) runs the crew.
 - From the kovsk ideas preview (`/design-ideas/`), the owner picked **A, the project timeline card** (`ProcessCard`, now the home "How it works"). Ideas B–F are not approved yet; show new ideas on that preview page first and wait for the owner's pick.
 - No video at the top of the home page: the owner prefers the old site's deck photo there.

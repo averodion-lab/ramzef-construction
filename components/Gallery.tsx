@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import InView from "./motion/InView";
 import { CATEGORY_LABEL, PHOTOS, type Category } from "@/lib/site";
 
-const FILTERS: (Category | "all")[] = ["all", "kitchens", "bathrooms", "basements", "outdoor", "interiors", "exterior"];
+const FILTERS: (Category | "all")[] = ["all", "restoration", "kitchens", "bathrooms", "basements", "outdoor", "interiors", "exterior"];
 
 /** The portfolio: filter by room (kept in the address as ?room=kitchens so
  *  links can point straight at a room), a masonry grid, and a full-screen

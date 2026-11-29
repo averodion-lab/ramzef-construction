@@ -23,9 +23,10 @@ export const NAV = [
   { href: "/contact/", label: "Contact" },
 ];
 
-export type Category = "kitchens" | "bathrooms" | "basements" | "outdoor" | "interiors" | "exterior";
+export type Category = "restoration" | "kitchens" | "bathrooms" | "basements" | "outdoor" | "interiors" | "exterior";
 
 export const CATEGORY_LABEL: Record<Category, string> = {
+  restoration: "Historic Restoration",
   kitchens: "Kitchens",
   bathrooms: "Bathrooms",
   basements: "Basements",
@@ -45,6 +46,11 @@ const p = (category: Category, file: string, alt: string, wide = false): Photo =
 
 /** Every project photo, newest favourites first within each room. */
 export const PHOTOS: Photo[] = [
+  p("restoration", "after-built-in-cabinets", "Restored 1800s home: white built-in cabinets, a yellow wall with blue-and-white plates and hardwood floors"),
+  p("restoration", "during-old-wall-opened", "Restored 1800s home during the work: an old wall opened up to the original board siding"),
+  p("restoration", "bath-pedestal-sink-shower", "Restored 1800s home: bathroom with a pedestal sink, subway-tile glass shower and basketweave floor"),
+  p("restoration", "bath-marble-vanity-window", "Restored 1800s home: marble vanity under a tall window, with a basketweave tile floor"),
+  p("restoration", "bath-shower-wainscoting", "Restored 1800s home: glass shower, wainscoting and framed prints over the toilet"),
   p("kitchens", "walnut-waterfall-island", "Walnut kitchen with a marble waterfall island"),
   p("kitchens", "white-kitchen-navy-island", "White shaker kitchen with a navy island and double wall ovens"),
   p("kitchens", "black-shaker-kitchen", "Black shaker cabinets with open shelves and a quartz counter"),
@@ -65,6 +71,9 @@ export const PHOTOS: Photo[] = [
   p("basements", "sauna-red-lighting", "Basement spa with an infrared sauna and glass doors", true),
   p("basements", "media-room-green-ceiling", "Dark media room with a lit tray ceiling"),
   p("outdoor", "screened-porch-deck", "Screened porch and deck with stairs to the yard"),
+  p("outdoor", "composite-deck-steps", "Composite deck with wide steps and black railings"),
+  p("outdoor", "composite-deck-benches", "Composite deck surface with built-in benches along the railing"),
+  p("outdoor", "two-story-deck-framing", "Two-story deck being framed behind a house"),
   p("outdoor", "backyard-shed", "New backyard shed with board-and-batten siding"),
   p("interiors", "open-plan-living", "Open-plan living room and kitchen with recessed lighting"),
   p("interiors", "open-plan-kitchen-view", "Open living space with new flooring and a kitchen island", true),
@@ -114,6 +123,20 @@ export const VIDEOS: Video[] = [
     portrait: true,
   },
   {
+    src: "/videos/restoration-bath-shower.mp4",
+    poster: "/videos/restoration-bath-shower.jpg",
+    title: "1800s home: bathroom",
+    text: "Subway-tile shower, pedestal sink and a black-and-white basketweave floor.",
+    portrait: true,
+  },
+  {
+    src: "/videos/restoration-bath-vanity.mp4",
+    poster: "/videos/restoration-bath-vanity.jpg",
+    title: "1800s home: vanity & shower",
+    text: "A marble vanity under a tall window, wainscoting and a glass shower.",
+    portrait: true,
+  },
+  {
     src: "/videos/vaulted-ceiling-chandelier.mp4",
     poster: "/videos/vaulted-ceiling-chandelier.jpg",
     title: "Vaulted dining room",
@@ -123,12 +146,14 @@ export const VIDEOS: Video[] = [
 
 /** Slides for the showreel: the four project videos. */
 export const REEL: { title: string; kind: string; video?: string; poster?: string; image?: string }[] = [
-  { kind: "Kitchen", title: "Modern kitchen walkthrough", video: VIDEOS[0].src, poster: VIDEOS[0].poster },
-  { kind: "Deck", title: "Covered deck at night", video: VIDEOS[1].src, poster: VIDEOS[1].poster },
-  { kind: "Kitchen", title: "White & navy kitchen", video: VIDEOS[3].src, poster: VIDEOS[3].poster },
-  { kind: "Interior", title: "Vaulted dining room", video: VIDEOS[5].src, poster: VIDEOS[5].poster },
-  { kind: "Kitchen", title: "Navy farmhouse kitchen", video: VIDEOS[4].src, poster: VIDEOS[4].poster },
-  { kind: "Kitchen", title: "Cherry kitchen walkthrough", video: VIDEOS[2].src, poster: VIDEOS[2].poster },
+  { kind: "Restoration", title: "1800s home: restored bathroom", video: "/videos/restoration-bath-shower.mp4", poster: "/videos/restoration-bath-shower.jpg" },
+  { kind: "Kitchen", title: "Modern kitchen walkthrough", video: "/videos/kitchen-modern-walkthrough.mp4", poster: "/videos/kitchen-modern-walkthrough.jpg" },
+  { kind: "Deck", title: "Covered deck at night", video: "/videos/deck-night-walkthrough.mp4", poster: "/videos/deck-night-walkthrough.jpg" },
+  { kind: "Kitchen", title: "White & navy kitchen", video: "/videos/kitchen-white-navy-walkthrough.mp4", poster: "/videos/kitchen-white-navy-walkthrough.jpg" },
+  { kind: "Restoration", title: "1800s home: vanity & shower", video: "/videos/restoration-bath-vanity.mp4", poster: "/videos/restoration-bath-vanity.jpg" },
+  { kind: "Interior", title: "Vaulted dining room", video: "/videos/vaulted-ceiling-chandelier.mp4", poster: "/videos/vaulted-ceiling-chandelier.jpg" },
+  { kind: "Kitchen", title: "Navy farmhouse kitchen", video: "/videos/kitchen-navy-farmhouse.mp4", poster: "/videos/kitchen-navy-farmhouse.jpg" },
+  { kind: "Kitchen", title: "Cherry kitchen walkthrough", video: "/videos/kitchen-cherry-walkthrough.mp4", poster: "/videos/kitchen-cherry-walkthrough.jpg" },
 ];
 
 export type Service = {
