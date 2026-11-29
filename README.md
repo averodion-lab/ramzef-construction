@@ -11,7 +11,7 @@ The new website for **Ramzef Construction LLC**, a family-owned remodeling compa
 
 | Page | What's on it |
 |---|---|
-| `/` Home | Full-screen hero on the old site's deck photo, the video showreel right under it (after kovsk.com), lit-up "who we are" line, 4-room pinned scroll (kitchens, bathrooms, basements, decks), rolling numbers, room-by-room collage, dark service cards, before/after slider, values circle, project timeline card (how it works), Google reviews with badges, service-area map, FAQ, call to action |
+| `/` Home | Full-screen hero on the old site's deck photo, the video showreel right under it (after kovsk.com), lit-up "who we are" line, 4-room pinned scroll (kitchens, bathrooms, basements, decks), rolling numbers, room-by-room collage, "what we do" icons, before/after slider, values circle, project timeline card (how it works), Google reviews with badges, service-area map, FAQ, call to action |
 | `/services/` | Six services, each with photos and a link to matching projects |
 | `/portfolio/` | Filterable photo grid (`?room=kitchens`, `bathrooms`, `basements`, `outdoor`, `interiors`, `exterior`) with a full-screen viewer, before/after slider and the showreel |
 | `/about/` | The founder's story with family photos, mission, vision and values |
@@ -82,8 +82,8 @@ The site has no server, so for now the form opens the visitor's email app with t
 
 ```
 app/                 pages: home, services, portfolio, about, contact, 404
-components/          Header, Footer, Logo (vector mark), PageHero, CtaBand, RoomsCollage,
-                     Values, BeforeAfter, Showreel, Gallery, Testimonials, ContactForm
+components/          Header, Footer, Logo (vector mark), PageHero, CtaBand, RoomsCollage, WhatWeDo,
+                     Values, BeforeAfter, Showreel, ProcessCard, Gallery, Testimonials, ServiceArea, Faq, ContactForm
 components/motion/   InView, StepInside, LitStatement, RollingNumber, useScrollProgress
 lib/site.ts          all business content
 lib/image-loader.ts  points <Image> at the pre-made WebP sizes

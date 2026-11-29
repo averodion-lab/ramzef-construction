@@ -2,12 +2,48 @@ import Link from "next/link";
 import { Mark } from "@/components/Logo";
 import { NAV, SERVICES, SITE } from "@/lib/site";
 
+const LINKS = [{ href: "/", label: "Home" }, ...NAV];
+
+/** Phones and tablets: compact and centred (logo, tagline, one row of links,
+ *  phones, email), like the travel site's footer. Computers (lg): four
+ *  columns with the services list. */
 export default function Footer() {
   return (
     <footer className="bg-ink text-cream">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-10 pt-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+      {/* Phones and tablets */}
+      <div className="mx-auto flex max-w-xl flex-col items-center px-5 pb-8 pt-10 text-center lg:hidden">
+        <div className="flex items-center gap-3">
+          <Mark className="h-11 w-auto" title={SITE.name} />
+          <span className="text-left leading-none">
+            <span className="block font-sans text-xl font-bold tracking-[0.22em] text-stone">RAMZEF</span>
+            <span className="mt-1 block text-[0.55rem] font-semibold tracking-[0.4em] text-brick-light">CONSTRUCTION</span>
+          </span>
+        </div>
+        <p className="mt-4 font-display text-lg italic leading-snug text-cream/70">A family business, building homes across Georgia.</p>
+        <nav aria-label="Footer" className="mt-5 flex flex-wrap justify-center gap-x-5">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="lux-label inline-block py-2.5 text-cream/80 hover:text-brick-light">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-5 h-px w-14 bg-brick" />
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {SITE.phones.map((ph) => (
+            <a key={ph.href} href={ph.href} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm">
+              {ph.label}
+            </a>
+          ))}
+        </div>
+        <a href={`mailto:${SITE.email}`} className="mt-3 inline-block py-1 text-sm text-cream/75">
+          {SITE.email}
+        </a>
+        <p className="mt-3 text-[0.65rem] uppercase tracking-[0.16em] text-cream/45">{SITE.areaShort}</p>
+      </div>
+
+      {/* Computers */}
+      <div className="mx-auto hidden max-w-7xl gap-12 px-8 pb-10 pt-16 lg:grid lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
-          {/* Stacked logo, as on the original: mark over the wordmark */}
           <div className="inline-flex flex-col items-center">
             <Mark className="h-24 w-auto" title={SITE.name} />
             <p className="mt-3 font-sans text-3xl font-bold leading-none tracking-[0.2em] text-stone">RAMZEF</p>
@@ -20,7 +56,7 @@ export default function Footer() {
         <nav aria-label="Footer">
           <p className="lux-label text-stone">Explore</p>
           <ul className="mt-5 space-y-1">
-            {[{ href: "/", label: "Home" }, ...NAV].map((l) => (
+            {LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-block py-1.5 text-sm text-cream/75 transition-colors hover:text-brick-light">
                   {l.label}
@@ -60,12 +96,13 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+
       <div className="border-t border-cream/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-cream/45 sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-5 py-4 text-xs text-cream/45 sm:px-8 lg:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name} LLC. All rights reserved.
           </p>
-          <p>{SITE.areaShort}</p>
+          <p className="hidden lg:block">{SITE.areaShort}</p>
         </div>
       </div>
     </footer>

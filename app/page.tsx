@@ -3,15 +3,14 @@ import Link from "next/link";
 import BeforeAfter from "@/components/BeforeAfter";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
-import FeaturedProject from "@/components/FeaturedProject";
 import Header from "@/components/Header";
 import ProcessCard from "@/components/ProcessCard";
 import RoomsCollage from "@/components/RoomsCollage";
 import ServiceArea from "@/components/ServiceArea";
-import ServiceCards from "@/components/ServiceCards";
 import Showreel from "@/components/Showreel";
 import Testimonials from "@/components/Testimonials";
 import Values from "@/components/Values";
+import WhatWeDo from "@/components/WhatWeDo";
 import InView from "@/components/motion/InView";
 import LitStatement from "@/components/motion/LitStatement";
 import RollingNumber from "@/components/motion/RollingNumber";
@@ -150,9 +149,8 @@ export default function Home() {
 
       <RoomsCollage />
 
-      <FeaturedProject />
 
-      <ServiceCards />
+      <WhatWeDo />
 
       {/* Before and after */}
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
