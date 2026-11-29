@@ -1,0 +1,91 @@
+# Ramzef Construction website
+
+The new website for **Ramzef Construction LLC**, a family-owned remodeling company serving the Atlanta metro area, North Georgia and South Georgia. It replaces the WordPress site at ramzefconstructionllc.com.
+
+- **Design and animations** come from the owner's TravelWebSite project: scroll-in reveals, the pinned "step inside" room scroll, the photo collage, rolling numbers and the values circle.
+- **Colors, name and logo** come from the old site: red `#c62828` / `#e53935`, charcoal `#1a1a1a`, and the logo's warm stone `#d8c2a4`.
+- **Text** (services, About story, contact details) comes from the old site, with typos fixed. **Reviews** are the business's real Google reviews.
+- **Photos and videos** are the owner's real project photos, sorted by room. The one exception is the home page's top photo (`public/images/hero/deck-house-forest.jpg`), carried over from the old site at the owner's request.
+
+## Pages
+
+| Page | What's on it |
+|---|---|
+| `/` Home | Full-screen hero on the old site's deck photo, the video showreel right under it (after kovsk.com), lit-up "who we are" line, 4-room pinned scroll (kitchens, bathrooms, basements, decks), rolling numbers, room-by-room collage, dark service cards, before/after slider, values circle, project timeline card (how it works), Google reviews with badges, service-area map, FAQ, call to action |
+| `/services/` | Six services, each with photos and a link to matching projects |
+| `/portfolio/` | Filterable photo grid (`?room=kitchens`, `bathrooms`, `basements`, `outdoor`, `interiors`, `exterior`) with a full-screen viewer, before/after slider and the showreel |
+| `/about/` | The founder's story with family photos, mission, vision and values |
+| `/design-ideas/` | Private preview of design ideas for the owner to pick from (not linked, not indexed). Delete before launch. |
+| `/contact/` | Phones, email, service area and an estimate request form |
+
+## Run it
+
+Needs Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:3220
+npm run lint
+npm run build      # writes the finished site to out/
+npm start          # serves out/ on http://localhost:3220
+```
+
+`npm run dev` and `npm run build` first make phone, tablet and desktop WebP copies of every photo (`scripts/optimize-images.mjs` → `public/_img/`, git-ignored).
+
+## Change content
+
+Almost everything lives in **`lib/site.ts`**:
+
+- Phone numbers, email and service area: `SITE`
+- Services and their text: `SERVICES`
+- Photos: `PHOTOS`. To add one, put a `.jpg` in `public/images/<room>/` and add a line here.
+- Videos: `VIDEOS`, with files in `public/videos/`
+- Showreel slides (videos only; order and titles): `REEL`
+- Google reviews: `REVIEWS` (first name + last initial)
+- FAQ: `FAQ`; service-area map regions: `AREA_REGIONS`
+
+The section text on the home page is in `app/page.tsx`.
+
+### Adding new photos or videos from a phone
+
+iPhone photos are often `.heic` and videos `.mov`. Convert them before adding them:
+
+```bash
+sips -s format jpeg -s formatOptions 85 -Z 2000 IMG_1234.heic --out public/images/kitchens/new-kitchen.jpg
+ffmpeg -i IMG_1234.MOV -an -vf "scale='if(gt(iw,ih),1280,-2)':'if(gt(iw,ih),-2,1280)'" \
+  -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart public/videos/new-clip.mp4
+ffmpeg -ss 1 -i public/videos/new-clip.mp4 -frames:v 1 public/videos/new-clip.jpg   # poster
+```
+
+## Hosting
+
+`npm run build` produces plain files in `out/`, so no server is needed. Any static host works, including Cloudflare Pages, Netlify or the current web host's `public_html`. To switch the domain from WordPress, point `ramzefconstructionllc.com` at the new host once the site is approved. Keep the WordPress backup until then.
+
+## Contact form
+
+The site has no server, so for now the form opens the visitor's email app with the message filled in and addressed to ramzefconstruction@gmail.com. To have messages arrive directly instead, connect a form service such as Formspree, Web3Forms or Netlify Forms in `components/ContactForm.tsx`.
+
+## Before going live: open items
+
+- [ ] Confirm the home page photo may be used: it came from the old site's template and looks like a licensed stock photo (Envato-style file name). If the license belonged to the web designer, replace it with a real project photo.
+- [ ] Add a link to the Google Business profile so visitors can read and leave reviews.
+- [ ] Confirm the home page numbers ("100% of projects finished", "6 services", "3 regions", "2 generations").
+- [ ] Choose a contact form service, or keep the email-app form.
+- [ ] Add Google Business / Facebook / Instagram links if wanted.
+- [ ] Get more before/after pairs: right now there is one (the house exterior).
+
+## Folders
+
+```
+app/                 pages: home, services, portfolio, about, contact, 404
+components/          Header, Footer, Logo (vector mark), PageHero, CtaBand, RoomsCollage,
+                     Values, BeforeAfter, Showreel, Gallery, Testimonials, ContactForm
+components/motion/   InView, StepInside, LitStatement, RollingNumber, useScrollProgress
+lib/site.ts          all business content
+lib/image-loader.ts  points <Image> at the pre-made WebP sizes
+public/images/       project photos by room, plus story/ (family photos)
+public/videos/       web-ready MP4 clips and posters
+public/brand/        logo.png, logo-full.png (original raster logos; the site uses the vector redraw in components/Logo.tsx)
+references/          design reference screenshots
+scripts/             optimize-images.mjs
+```

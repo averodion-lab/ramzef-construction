@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository.
+
+## Project
+
+Marketing website for **Ramzef Construction LLC**, a family-owned home remodeling company in Georgia (kitchens, bathrooms, basements, decks, interiors, exteriors). It replaces the WordPress site at https://ramzefconstructionllc.com. The goal is leads: visitors should call or request a free estimate.
+
+- **Look and motion** are taken from the owner's other project, `/Users/rodionaverianov/TravelWebSite/frontend` (components in `components/lux/`, CSS in `app/globals.css`). When the owner asks for "the animation from the travel site", look there first and port it.
+- **Colors, business name and logo** come from the old WordPress site. Keep them.
+- kovsk.com is the second design reference (owner's pick): announcement bar, pill buttons, two-tone headings that fill with colour on scroll (`TwoTone`), dark service cards with chips (`ServiceCards`), review badges, glowing service-area diagram (`ServiceArea`), FAQ (`Faq`).
+- The owner likes: the showreel from https://kovsk.com (`Showreel`: coverflow of portrait cards, centre one plays with story dashes, auto-advances), placed directly under the full-screen hero, videos only. The hero stays the original left-aligned deck-photo design: the owner rejected a centred kovsk-style hero. Also liked: the pinned scroll where four room photos change with their text (`StepInside`), the photo collage grouped by room (`RoomsCollage`), the values circle (`Values`), and the rolling numbers.
+
+## Stack
+
+Next.js 16 (App Router, TypeScript) + Tailwind CSS v4, exported as a **static site** (`output: "export"` → `out/`). No backend and no database. Photos are pre-resized to WebP by `scripts/optimize-images.mjs`; `lib/image-loader.ts` serves those copies to `<Image>`.
+
+## Commands
+
+```bash
+npm run dev     # http://localhost:3220 (ports 3000, 3100 and 3210 are used by the owner's other projects)
+npm run lint && npx tsc --noEmit && npm run build
+```
+
+Run all three checks before saying work is done. For anything visual, check it in the browser at desktop width and at 390px phone width, and make sure nothing scrolls sideways.
+
+## Conventions
+
+- **All business content lives in `lib/site.ts`** (phones, email, area, services, photos, videos, Google reviews in `REVIEWS`). Don't hard-code a phone number or email anywhere else.
+- **Palette tokens** (in `app/globals.css` `@theme`): `cream` background, `sand` alternate sections, `ink` / `coal` dark, `brick` red accent (`brick-dark` hover, `brick-light` on dark backgrounds), `stone` logo beige for labels on dark, `muted` body grey, `line` borders. Don't introduce new colors.
+- **Type:** `font-display` (Cormorant Garamond) for headings with an `<em>` italic accent word; Montserrat for body; `.lux-label` for small spaced capitals.
+- **Motion classes:** wrap an element in `<InView>` and give it `lux-rise` (fade up), `lux-clip` (unveil from the bottom), `lux-settle` (slow zoom out) or `lux-grow` (line draws). Every effect must have a `prefers-reduced-motion` fallback.
+- Custom CSS classes go inside `@layer components` in `globals.css`, so Tailwind utilities like `hidden` or `sm:inline-flex` can override them.
+- Internal links end with a slash (`/services/`), because `trailingSlash: true` is set.
+- Photos are real project photos only: no stock images. Exception: the home hero (`public/images/hero/deck-house-forest.jpg`) is the old site's photo, kept because the owner asked for it. New photos go in `public/images/<room>/` as `.jpg` (convert HEIC with `sips`), and get an entry in `PHOTOS` with a descriptive `alt`.
+- Videos are muted H.264 MP4s with a `.jpg` poster, under about 6 MB each (see README for the ffmpeg command). They play in the `Showreel` (slides in `REEL`), only while it is on screen.
+- **Logo:** use `components/Logo.tsx` (`<Logo />` with wordmark, `<Mark />` house only), a vector redraw of the original. Don't use the PNGs in `public/brand/` on the page: they have a white box behind the house.
+- Write site copy in plain, warm, confident English. No made-up claims, awards, licenses or reviews.
+
+## Decisions made with the owner
+
+- Reviews in `REVIEWS` are real Google reviews pasted by the owner (Nov 2026). Never invent or edit their meaning; shortening at a sentence boundary is fine. The owner ("Emmanuel", also called "Manny" or "Manuel" in reviews) runs the crew.
+- From the kovsk ideas preview (`/design-ideas/`), the owner picked **A, the project timeline card** (`ProcessCard`, now the home "How it works"). Ideas B–F are not approved yet; show new ideas on that preview page first and wait for the owner's pick.
+- No video at the top of the home page: the owner prefers the old site's deck photo there.
+
+## Open questions for the owner
+
+- May the old site's hero photo be used (license)?
+- Contact form: it currently opens the visitor's email app (static site). Should a form service be connected?
+- Hosting and the domain switch from WordPress have not been decided.
+
+## Source material
+
+- Original photos and videos: `/Users/rodionaverianov/Desktop/ramzef photos` (HEIC, JPEG, MOV).
+- Old site content: ramzefconstructionllc.com (WordPress, Kadence theme). Logo files were downloaded from its media library into `public/brand/`, and family photos into `public/images/story/`.
+- Reference screenshots: `references/`.

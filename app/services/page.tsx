@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import CtaBand from "@/components/CtaBand";
+import Header from "@/components/Header";
+import PageHero from "@/components/PageHero";
+import InView from "@/components/motion/InView";
+import { PHOTOS, SERVICES, type Category } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Kitchen remodeling, bathroom renovation, basement finishing, deck building, interior remodeling and exteriors across the Atlanta metro, North and South Georgia.",
+};
+
+/** Which photo category to show as the small extra photos for each service. */
+const EXTRA: Record<string, Category> = {
+  kitchens: "kitchens",
+  bathrooms: "bathrooms",
+  basements: "basements",
+  decks: "outdoor",
+  interiors: "interiors",
+  exteriors: "exterior",
+};
+
+export default function Services() {
+  return (
+    <>
+      <Header overlay />
+      <PageHero
+        image="/images/kitchens/white-kitchen-navy-island.jpg"
+        eyebrow="Our services"
+        title="Transform your home"
+        accent="with us."
+        text="From one bathroom to a whole floor, one crew handles every detail with precision and care."
+      />
+
+      {SERVICES.map((s, i) => {
+        const extras = PHOTOS.filter((p) => p.category === EXTRA[s.slug] && p.src !== s.image.src).slice(0, 2);
+        const flip = i % 2 === 1;
+        return (
+          <section key={s.slug} id={s.slug} className={`scroll-mt-20 ${flip ? "bg-sand" : ""}`}>
+            <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16">
+              <div className={flip ? "lg:order-2" : ""}>
+                <InView className="lux-clip relative aspect-[4/5] overflow-hidden">
+                  <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="lux-settle object-cover" />
+                </InView>
+                {extras.length > 0 && (
+                  <div className="mt-4 grid grid-cols-2 gap-4">
+                    {extras.map((p, j) => (
+                      <InView key={p.src} delay={150 + j * 150} className="lux-clip relative aspect-square overflow-hidden">
+                        <Image src={p.src} alt={p.alt} fill sizes="25vw" className="object-cover" />
+                      </InView>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <InView className="lux-rise">
+                <p className="font-display text-6xl italic text-brick">0{i + 1}</p>
+                <h2 className="mt-4 font-display text-5xl leading-[1.05] sm:text-6xl">{s.title}</h2>
+                <p className="mt-3 font-display text-2xl italic text-muted">{s.short}</p>
+                <p className="mt-6 leading-relaxed text-muted">{s.text}</p>
+                <ul className="mt-8 space-y-3 border-t border-line pt-6">
+                  {s.points.map((pt) => (
+                    <li key={pt} className="flex items-center gap-4 text-sm">
+                      <span className="h-px w-6 bg-brick" aria-hidden="true" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-10 flex flex-wrap gap-6">
+                  <Link href="/contact/" className="btn btn-dark">
+                    Free estimate
+                  </Link>
+                  <Link href={`/portfolio/?room=${EXTRA[s.slug]}`} className="tap lux-label self-center border-b border-ink pb-1">
+                    See projects
+                  </Link>
+                </div>
+              </InView>
+            </div>
+          </section>
+        );
+      })}
+
+      <CtaBand image="/images/bathrooms/black-vanity-marble.jpg" />
+    </>
+  );
+}
