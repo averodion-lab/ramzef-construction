@@ -139,6 +139,13 @@ export const VIDEOS: Video[] = [
     portrait: true,
   },
   {
+    src: "/videos/screened-porch-deck-walkthrough.mp4",
+    poster: "/videos/screened-porch-deck-walkthrough.jpg",
+    title: "Screened porch & deck",
+    text: "Composite steps with step lights, a screened porch and black railings.",
+    portrait: true,
+  },
+  {
     src: "/videos/vaulted-ceiling-chandelier.mp4",
     poster: "/videos/vaulted-ceiling-chandelier.jpg",
     title: "Vaulted dining room",
@@ -155,6 +162,7 @@ export const REEL: { title: string; kind: string; video?: string; poster?: strin
   { kind: "Restoration", title: "1800s home: vanity & shower", video: "/videos/restoration-bath-vanity.mp4", poster: "/videos/restoration-bath-vanity.jpg" },
   { kind: "Interior", title: "Vaulted dining room", video: "/videos/vaulted-ceiling-chandelier.mp4", poster: "/videos/vaulted-ceiling-chandelier.jpg" },
   { kind: "Kitchen", title: "Navy farmhouse kitchen", video: "/videos/kitchen-navy-farmhouse.mp4", poster: "/videos/kitchen-navy-farmhouse.jpg" },
+  { kind: "Deck", title: "Screened porch & deck", video: "/videos/screened-porch-deck-walkthrough.mp4", poster: "/videos/screened-porch-deck-walkthrough.jpg" },
   { kind: "Kitchen", title: "Cherry kitchen walkthrough", video: "/videos/kitchen-cherry-walkthrough.mp4", poster: "/videos/kitchen-cherry-walkthrough.jpg" },
 ];
 
