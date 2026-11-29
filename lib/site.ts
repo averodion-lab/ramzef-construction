@@ -71,6 +71,8 @@ export const PHOTOS: Photo[] = [
   p("basements", "sauna-red-lighting", "Basement spa with an infrared sauna and glass doors", true),
   p("basements", "media-room-green-ceiling", "Dark media room with a lit tray ceiling"),
   p("outdoor", "screened-porch-deck", "Screened porch and deck with stairs to the yard"),
+  p("outdoor", "deck-stairs-step-lights", "Composite stairs with step lights and black railings up to a second-story deck"),
+  p("outdoor", "screened-porch-composite-steps", "Screened porch with composite steps, step lights and black railings"),
   p("outdoor", "composite-deck-steps", "Composite deck with wide steps and black railings"),
   p("outdoor", "composite-deck-benches", "Composite deck surface with built-in benches along the railing"),
   p("outdoor", "two-story-deck-framing", "Two-story deck being framed behind a house"),
