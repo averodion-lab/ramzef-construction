@@ -16,6 +16,7 @@ The new website for **Ramzef Construction LLC**, a family-owned remodeling compa
 | `/portfolio/` | Filterable photo grid (`?room=kitchens`, `bathrooms`, `basements`, `outdoor`, `interiors`, `exterior`) with a full-screen viewer, before/after slider and the showreel |
 | `/about/` | The founder's story with family photos, mission, vision and values |
 | `/design-ideas/` | Private preview of design ideas for the owner to pick from (not linked, not indexed). Delete before launch. |
+| `/privacy/` | Privacy policy (linked from the footer and the form) |
 | `/contact/` | Phones, email, service area and an estimate request form |
 
 ## Run it
@@ -67,14 +68,18 @@ Every push to `main` rebuilds and redeploys it automatically (`.github/workflows
 
 ## Contact form
 
-The site has no server, so for now the form opens the visitor's email app with the message filled in and addressed to ramzefconstruction@gmail.com. To have messages arrive directly instead, connect a form service such as Formspree, Web3Forms or Netlify Forms in `components/ContactForm.tsx`.
+The estimate form (`components/ContactForm.tsx`) sends through **FormSubmit** (formsubmit.co), a free form-to-email service that needs no server or account. Requests arrive in ramzefconstruction@gmail.com as an email titled "New estimate request: …".
+
+**One-time activation:** the very first request sent from the live site makes FormSubmit email an activation link to ramzefconstruction@gmail.com (check spam too). Nothing is delivered until the owner clicks it. A hidden spam-trap field filters out most bots.
+
+The privacy policy is at `/privacy/` (`app/privacy/page.tsx`). Update it if analytics, cookies or new services are added.
 
 ## Before going live: open items
 
 - [ ] Confirm the home page photo may be used: it came from the old site's template and looks like a licensed stock photo (Envato-style file name). If the license belonged to the web designer, replace it with a real project photo.
 - [ ] Add a link to the Google Business profile so visitors can read and leave reviews.
 - [ ] Confirm the home page numbers ("100% of projects finished", "6 services", "3 regions", "2 generations").
-- [ ] Choose a contact form service, or keep the email-app form.
+- [ ] Send one test request from the live contact form and click FormSubmit's activation email.
 - [ ] Add Google Business / Facebook / Instagram links if wanted.
 - [ ] Get more before/after pairs (now 3: bathroom vanity, shower & tub, exterior). Add them in `PAIRS` in `components/BeforeAfterTabs.tsx`, photos in `public/images/before-after/`.
 

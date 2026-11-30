@@ -53,7 +53,8 @@ Live at https://averodion-lab.github.io/ramzef-construction/. Pushing to `main` 
 ## Open questions for the owner
 
 - May the old site's hero photo be used (license)?
-- Contact form: it currently opens the visitor's email app (static site). Should a form service be connected?
+- Contact form sends via FormSubmit to the business Gmail; the owner must click FormSubmit's one-time activation email after the first live submission.
+- The owner declined the floating mobile call button (idea F).
 - Hosting and the domain switch from WordPress have not been decided.
 
 ## Source material

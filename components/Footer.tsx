@@ -102,7 +102,9 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {SITE.name} LLC. All rights reserved.
           </p>
-          <p className="hidden lg:block">{SITE.areaShort}</p>
+          <Link href="/privacy/" className="inline-block py-1 hover:text-cream">
+            Privacy policy
+          </Link>
         </div>
       </div>
     </footer>
