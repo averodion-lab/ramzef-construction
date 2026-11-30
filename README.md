@@ -76,7 +76,7 @@ The site has no server, so for now the form opens the visitor's email app with t
 - [ ] Confirm the home page numbers ("100% of projects finished", "6 services", "3 regions", "2 generations").
 - [ ] Choose a contact form service, or keep the email-app form.
 - [ ] Add Google Business / Facebook / Instagram links if wanted.
-- [ ] Get more before/after pairs: right now there is one (the house exterior).
+- [ ] Get more before/after pairs (now 3: bathroom vanity, shower & tub, exterior). Add them in `PAIRS` in `components/BeforeAfterTabs.tsx`, photos in `public/images/before-after/`.
 
 ## Folders
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import BeforeAfter from "@/components/BeforeAfter";
+import BeforeAfterTabs from "@/components/BeforeAfterTabs";
 import CtaBand from "@/components/CtaBand";
 import Gallery from "@/components/Gallery";
 import Header from "@/components/Header";
@@ -33,21 +33,16 @@ export default function Portfolio() {
       </section>
 
       <section className="bg-sand">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <InView className="lux-rise">
             <p className="lux-label text-brick">Before &amp; after</p>
             <h2 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
               Drag to <em>compare.</em>
             </h2>
-            <p className="mt-5 leading-relaxed text-muted">A full exterior repaint, new garage doors and fresh trim on a two-story home.</p>
+            <p className="mt-5 max-w-md leading-relaxed text-muted">Pick a project, then drag the handle to see it before we started and after we finished.</p>
           </InView>
-          <InView className="lux-clip">
-            <BeforeAfter
-              before="/images/exterior/before-house.jpg"
-              after="/images/exterior/after-house.jpg"
-              alt="a two-story home with a garage"
-              className="aspect-[4/5] sm:aspect-[4/3]"
-            />
+          <InView className="lux-rise">
+            <BeforeAfterTabs />
           </InView>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import BeforeAfter from "@/components/BeforeAfter";
+import BeforeAfterTabs from "@/components/BeforeAfterTabs";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
 import Header from "@/components/Header";
@@ -152,25 +152,20 @@ export default function Home() {
 
       <WhatWeDo />
 
-      {/* Before and after */}
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      {/* Before and after: real pairs with a drag-to-compare slider */}
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <InView className="lux-rise">
           <p className="lux-label text-brick">Before &amp; after</p>
           <h2 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
-            Same house, <em>new life.</em>
+            Same home, <em>new life.</em>
           </h2>
-          <p className="mt-5 leading-relaxed text-muted">
-            A full exterior repaint, new garage doors and fresh trim. Drag the handle to see the difference.
+          <p className="mt-5 max-w-md leading-relaxed text-muted">
+            Real projects, photographed before we started and after we finished. Pick a project, then drag the handle to compare.
           </p>
           <div className="lux-grow mt-8 h-px w-16 bg-brick" />
         </InView>
-        <InView className="lux-clip">
-          <BeforeAfter
-            before="/images/exterior/before-house.jpg"
-            after="/images/exterior/after-house.jpg"
-            alt="a two-story home with a garage"
-            className="aspect-[4/5] sm:aspect-[4/3]"
-          />
+        <InView className="lux-rise">
+          <BeforeAfterTabs />
         </InView>
       </section>
 
