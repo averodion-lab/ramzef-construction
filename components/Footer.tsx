@@ -16,7 +16,7 @@ export default function Footer() {
           <Mark className="h-11 w-auto" title={SITE.name} />
           <span className="text-left leading-none">
             <span className="block font-sans text-xl font-bold tracking-[0.22em] text-stone">RAMZEF</span>
-            <span className="mt-1 block text-[0.55rem] font-semibold tracking-[0.4em] text-brick-light">CONSTRUCTION</span>
+            <span className="mt-1 block text-[0.55rem] font-semibold tracking-[0.4em] text-[#ff5a52]">CONSTRUCTION</span>
           </span>
         </div>
         <p className="mt-4 font-display text-lg italic leading-snug text-cream/70">A family business, building homes across Georgia.</p>
@@ -38,7 +38,7 @@ export default function Footer() {
         <a href={`mailto:${SITE.email}`} className="mt-3 inline-block py-1 text-sm text-cream/75">
           {SITE.email}
         </a>
-        <p className="mt-3 text-[0.65rem] uppercase tracking-[0.16em] text-cream/45">{SITE.areaShort}</p>
+        <p className="mt-3 text-[0.65rem] uppercase tracking-[0.16em] text-cream/60">{SITE.areaShort}</p>
       </div>
 
       {/* Computers */}
@@ -98,7 +98,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-5 py-4 text-xs text-cream/45 sm:px-8 lg:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-5 py-4 text-xs text-cream/60 sm:px-8 lg:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name} LLC. All rights reserved.
           </p>

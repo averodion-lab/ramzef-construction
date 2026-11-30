@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{".lux-rise,.lux-clip,.lux-settle,.lux-grow{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
         </noscript>
-        <div className="flex-1">{children}</div>
+        <main id="main" className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>
