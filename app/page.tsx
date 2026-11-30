@@ -114,7 +114,7 @@ export default function Home() {
             title: "Cook in",
             accent: "style.",
             text: "Custom cabinets, stone islands and lighting that make it the heart of the home.",
-            href: "/services/#kitchens",
+            href: "/services/kitchen-remodeling/",
           },
           {
             src: "/images/bathrooms/black-vanity-marble.jpg",
@@ -123,7 +123,7 @@ export default function Home() {
             title: "Relax in",
             accent: "comfort.",
             text: "Walk-in showers, freestanding tubs and tile work done with precision.",
-            href: "/services/#bathrooms",
+            href: "/services/bathroom-remodeling/",
           },
           {
             src: "/images/basements/media-room-green-ceiling.jpg",
@@ -132,7 +132,7 @@ export default function Home() {
             title: "More room",
             accent: "to live.",
             text: "Bars, media rooms and home spas below your feet.",
-            href: "/services/#basements",
+            href: "/services/basement-finishing/",
           },
           {
             src: "/images/basements/sauna-red-lighting.jpg",
@@ -141,7 +141,7 @@ export default function Home() {
             title: "Unwind",
             accent: "at home.",
             text: "Saunas, lighting and finishes that turn a basement into your own retreat.",
-            href: "/services/#basements",
+            href: "/services/basement-finishing/",
           },
         ]}
       />

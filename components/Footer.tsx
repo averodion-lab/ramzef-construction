@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mark } from "@/components/Logo";
-import { NAV, SERVICES, SITE } from "@/lib/site";
+import { NAV, SERVICES, serviceUrl, SITE } from "@/lib/site";
 
 const LINKS = [{ href: "/", label: "Home" }, ...NAV];
 
@@ -70,7 +70,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-1">
             {SERVICES.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/#${s.slug}`} className="inline-block py-1.5 text-sm text-cream/75 transition-colors hover:text-brick-light">
+                <Link href={serviceUrl(s)} className="inline-block py-1.5 text-sm text-cream/75 transition-colors hover:text-brick-light">
                   {s.title}
                 </Link>
               </li>

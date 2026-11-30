@@ -167,64 +167,259 @@ export const REEL: { title: string; kind: string; video?: string; poster?: strin
 ];
 
 export type Service = {
+  /** URL slug: the page lives at /services/<slug>/ */
   slug: string;
+  /** Which portfolio photos belong to this service. */
+  category: Category;
   title: string;
+  /** Search title (" | Ramzef Construction" is added): keep under ~37 characters. */
+  seoTitle: string;
+  /** Search description: about 150 characters. */
+  seoDescription: string;
+  /** Page headline: plain part, then the italic accent. */
+  heading: [string, string];
   short: string;
   text: string;
   points: string[];
   image: Photo;
+  /** Longer introduction on the service page (one string per paragraph). */
+  intro: string[];
+  /** "What's included" cards. */
+  includes: { title: string; text: string }[];
+  faq: { q: string; a: string }[];
+  /** Names of the Google reviews (in REVIEWS) to show on this page. */
+  reviews: string[];
+  /** Video files (in VIDEOS) to show on this page. */
+  videos: string[];
 };
 
 export const SERVICES: Service[] = [
   {
-    slug: "kitchens",
+    slug: "kitchen-remodeling",
+    category: "kitchens",
     title: "Kitchen Remodeling",
+    seoTitle: "Kitchen Remodeling in Atlanta, GA",
+    seoDescription:
+      "Kitchen remodeling in Atlanta and across Georgia: cabinets, islands, stone counters, backsplash, lighting and flooring. See our work. Free estimates.",
+    heading: ["Kitchen remodeling", "in Atlanta, GA."],
     short: "Modern kitchens built around the way you cook.",
     text: "From layout to the last cabinet pull: custom cabinetry, stone counters and waterfall islands, lighting, flooring and finishes that add comfort and lasting value to your home.",
     points: ["Custom cabinetry and islands", "Quartz, marble and granite counters", "Lighting, backsplash and flooring"],
     image: photo("kitchens", "walnut-waterfall-island"),
+    intro: [
+      "The kitchen is where the day starts and where the family ends up every evening, so it has to work as well as it looks. We remodel kitchens across the Atlanta metro and the rest of Georgia, from a fresh set of cabinets and counters to a full gut and a brand-new layout.",
+      "Our crew handles the whole job: demolition, framing and drywall, cabinets and islands, stone counters, backsplash tile, lighting and flooring. You deal with one team from the first visit to the final walkthrough, and we keep the rest of your home clean while we work.",
+    ],
+    includes: [
+      { title: "Cabinets & islands", text: "Shaker, flat-panel or wood-tone cabinets, and islands with seating, storage or a waterfall edge." },
+      { title: "Counters & backsplash", text: "Quartz, marble and granite counters with tile backsplashes, from classic subway to statement stone." },
+      { title: "Layout changes", text: "Opening walls, moving the island or reworking the flow between kitchen, dining and living room." },
+      { title: "Lighting", text: "Recessed lights, pendants over the island and under-cabinet lighting that makes the room glow." },
+      { title: "Flooring", text: "Hardwood and plank floors that run through the kitchen and into the rooms around it." },
+      { title: "Finishing touches", text: "Range hoods, hardware, open shelving and trim, installed and lined up right." },
+    ],
+    faq: [
+      { q: "Do you do full kitchen remodels or smaller updates?", a: "Both. We take on everything from new counters, backsplash and hardware to a complete remodel with new cabinets, a new layout and new floors." },
+      { q: "Can you open up a wall between the kitchen and living room?", a: "Often, yes. We'll look at the wall during your free estimate, explain what's involved and give you an honest price before any work starts." },
+      { q: "Will my house be livable during the remodel?", a: "We keep the work area contained and clean up as we go, and our clients mention it in their reviews. We'll talk through the schedule with you so you can plan around it." },
+    ],
+    reviews: ["Melissa K.", "Sir Roger", "Kayla S."],
+    videos: [
+      "/videos/kitchen-modern-walkthrough.mp4",
+      "/videos/kitchen-white-navy-walkthrough.mp4",
+      "/videos/kitchen-cherry-walkthrough.mp4",
+      "/videos/kitchen-navy-farmhouse.mp4",
+    ],
   },
   {
-    slug: "bathrooms",
-    title: "Bathroom Renovation",
+    slug: "bathroom-remodeling",
+    category: "bathrooms",
+    title: "Bathroom Remodeling",
+    seoTitle: "Bathroom Remodeling in Atlanta, GA",
+    seoDescription:
+      "Bathroom remodeling in Atlanta and Georgia: walk-in showers, freestanding tubs, vanities and tile. See real before and after photos. Free estimates.",
+    heading: ["Bathroom remodeling", "in Atlanta, GA."],
     short: "Relaxing bathrooms designed for comfort.",
     text: "Modern upgrades or a complete renovation: walk-in showers, freestanding tubs, double vanities and tile work, handled with precision and care from demolition to the final fixture.",
     points: ["Walk-in and curbless showers", "Freestanding tubs and double vanities", "Tile, glass and fixtures"],
     image: photo("bathrooms", "gold-fixture-shower"),
+    intro: [
+      "A bathroom remodel is all about the details: tile lines that meet, glass that fits, fixtures that sit straight. We remodel primary bathrooms, hall baths and powder rooms across the Atlanta metro and Georgia, and we sweat every one of those details.",
+      "Many of our bathroom projects start with an old corner tub, a dated vanity and worn tile. We take them down to the studs and build them back with walk-in showers, freestanding soaking tubs, double vanities with stone tops, and tile from floor to ceiling. Drag through the before and afters below to see the difference.",
+    ],
+    includes: [
+      { title: "Walk-in showers", text: "Tiled walk-in and curbless showers with niches, benches, glass panels and rain heads." },
+      { title: "Tubs", text: "Old built-in and corner tubs replaced with freestanding soaking tubs or a bigger shower." },
+      { title: "Vanities & counters", text: "Single and double vanities with quartz or marble tops, lit mirrors and new faucets." },
+      { title: "Tile work", text: "Large-format, marble-look, subway and mosaic tile on floors, walls and shower pans." },
+      { title: "Fixtures & hardware", text: "Brushed gold, matte black or chrome fixtures, installed level and leak-free." },
+      { title: "Lighting & finishes", text: "Sconces, recessed lighting, paint and trim to finish the room." },
+    ],
+    faq: [
+      { q: "Can you turn my tub into a walk-in shower?", a: "Yes, it's one of our most common bathroom projects. We'll look at the space during your free estimate and walk you through the options." },
+      { q: "Do you remodel small bathrooms and powder rooms too?", a: "Yes. We remodel bathrooms of every size, from powder rooms to large primary baths." },
+      { q: "Can I see bathrooms you've already done?", a: "Yes: the photos and before and after sliders on this page are real bathrooms we remodeled. There are more in our portfolio." },
+    ],
+    reviews: ["Craig G.", "Tammy J.", "Shana V."],
+    videos: [],
   },
   {
-    slug: "basements",
+    slug: "basement-finishing",
+    category: "basements",
     title: "Basement Finishing",
+    seoTitle: "Basement Finishing in Atlanta, GA",
+    seoDescription:
+      "Basement finishing in Atlanta and Georgia: bars, media rooms, home spas with saunas, gyms and guest space. Framing to finish. Free estimates.",
+    heading: ["Basement finishing", "in Atlanta, GA."],
     short: "Turn the basement into real living space.",
     text: "A bar and kitchenette, a media room, a home spa with a sauna: we finish basements into rooms your family will actually use, with framing, lighting and finishes done right.",
     points: ["Bars, kitchenettes and media rooms", "Saunas and home gyms", "Framing, drywall, lighting and floors"],
     image: photo("basements", "basement-kitchen-bar"),
+    intro: [
+      "An unfinished basement is the biggest untapped space in most Georgia homes. We turn basements into rooms people actually want to spend time in: a bar with a kitchenette, a dark media room, a guest suite or a home spa with an infrared sauna.",
+      "We handle every stage: framing, drywall, electrical and lighting, flooring, trim and paint, and the details that set the mood, like LED tray ceilings and statement wall lights. One crew, from the first stud to the last coat of paint.",
+    ],
+    includes: [
+      { title: "Bars & kitchenettes", text: "Cabinets, counters and a place to entertain without going upstairs." },
+      { title: "Media & game rooms", text: "Dark walls, lit tray ceilings and space for the big screen." },
+      { title: "Home spas & gyms", text: "Room for a sauna, a workout space and glass doors to close it off." },
+      { title: "Guest space", text: "Extra bedrooms and living space for family and visitors." },
+      { title: "Framing & drywall", text: "New walls, ceilings and closets, framed and finished properly." },
+      { title: "Lighting & floors", text: "LED and recessed lighting, wall lights and durable plank flooring." },
+    ],
+    faq: [
+      { q: "What can my basement be turned into?", a: "Almost anything that fits the space: a living room, a bar, a media room, a gym, a spa with a sauna or guest rooms. We'll talk it through during your free estimate." },
+      { q: "Do you handle the whole basement, start to finish?", a: "Yes. Our crew does the framing, drywall, lighting, flooring, trim and paint, so you deal with one team the whole way." },
+      { q: "Can I see basements you've finished?", a: "Yes: the photos on this page are real basements we finished, including a home spa with an infrared sauna." },
+    ],
+    reviews: ["Marco L.", "Rich B.", "Kayla S."],
+    videos: [],
   },
   {
-    slug: "decks",
+    slug: "deck-building",
+    category: "outdoor",
     title: "Deck Building",
+    seoTitle: "Deck Builder in Atlanta, GA",
+    seoDescription:
+      "Custom decks in Atlanta and Georgia: composite and wood decks, stairs with step lights, railings, two-story decks and screened porches. Free estimates.",
+    heading: ["Decks & porches", "in Atlanta, GA."],
     short: "Custom decks for your outdoor space.",
     text: "High-grade timber and composite decks, screened porches and stairs, sized to your yard and finished to match your home's exterior.",
     points: ["Timber and composite materials", "Screened porches and railings", "Any size, style and finish"],
     image: photo("outdoor", "screened-porch-deck"),
+    intro: [
+      "A good deck turns the back yard into another room of the house. We build decks and screened porches across the Atlanta metro and Georgia, from a simple set of wide steps to two-story decks with stairs down to the yard.",
+      "We work in pressure-treated wood and low-maintenance composite, with black metal or cable railings and step lights for the evenings. Every deck is sized to your yard and finished to match your home.",
+    ],
+    includes: [
+      { title: "Composite decks", text: "Low-maintenance composite boards in wood tones that don't need staining." },
+      { title: "Wood decks", text: "Pressure-treated decks framed solid, with posts, beams and joists built to last." },
+      { title: "Stairs & step lights", text: "Wide and curved stairs, with built-in step lights for safe evenings." },
+      { title: "Railings", text: "Black metal balusters, cable railing or classic wood, matched to your home." },
+      { title: "Two-story decks", text: "Upper and lower decks with stairs connecting them to the yard." },
+      { title: "Screened porches", text: "Covered, screened outdoor rooms with a door, lighting and a ceiling fan." },
+    ],
+    faq: [
+      { q: "Do you build composite decks or wood decks?", a: "Both. Composite needs less upkeep; wood costs less up front. We'll explain the difference during your free estimate and help you choose." },
+      { q: "Can you add stairs, railings or lights to my existing deck?", a: "Often, yes. We'll take a look at your deck first and tell you honestly what makes sense." },
+      { q: "Do you build screened porches?", a: "Yes: you can see one of our screened porches with composite steps and step lights on this page." },
+    ],
+    reviews: ["Rob B.", "Marco L.", "Brennen H."],
+    videos: ["/videos/screened-porch-deck-walkthrough.mp4", "/videos/deck-night-walkthrough.mp4"],
   },
   {
-    slug: "interiors",
+    slug: "interior-remodeling",
+    category: "interiors",
     title: "Interior Remodeling",
+    seoTitle: "Interior Remodeling in Atlanta, GA",
+    seoDescription:
+      "Interior remodeling in Atlanta and Georgia: open floor plans, ceilings, flooring, tile, painting, drywall, built-ins and closets. Free estimates.",
+    heading: ["Interior remodeling", "in Atlanta, GA."],
     short: "Open floor plans, ceilings and stairs.",
     text: "Opening walls, raising and beaming ceilings, new flooring, stair upgrades and fireplaces: we reshape the rooms you live in every day.",
     points: ["Open floor plans and vaulted ceilings", "Stair upgrades and fireplaces", "Flooring, trim and paint"],
     image: photo("interiors", "vaulted-beam-dining"),
+    intro: [
+      "Sometimes the house is fine and the rooms just don't work. We reshape interiors across the Atlanta metro and Georgia: opening up closed-off rooms, raising and beaming ceilings, and running new floors through the whole level.",
+      "We also do the jobs that make a house feel finished: built-in shelves and TV walls, closets, painting inside and out, drywall and trim. Many of our clients have called us back for project after project over ten years and more.",
+    ],
+    includes: [
+      { title: "Open floor plans", text: "Opening walls between kitchen, dining and living for light and flow." },
+      { title: "Ceilings", text: "Vaulted ceilings, wood beams and tray ceilings with lighting." },
+      { title: "Flooring & tile", text: "Hardwood, plank and tile floors, installed and repaired." },
+      { title: "Built-ins & closets", text: "Built-in shelves, TV walls, bookcases and custom closets." },
+      { title: "Painting & drywall", text: "Interior painting, drywall repair and new walls, framing to finish." },
+      { title: "Trim & stairs", text: "Baseboards, crown molding and stair upgrades." },
+    ],
+    faq: [
+      { q: "Do you take on smaller jobs like painting or built-ins?", a: "Yes. Along with full remodels, we do painting, flooring, built-in shelves, closets and drywall. Many clients start small and call us back for more." },
+      { q: "Can you open up my floor plan?", a: "In many homes, yes. We'll look at the walls during your free estimate and explain what's possible and what it involves." },
+      { q: "Do you install flooring through the whole house?", a: "Yes, we install hardwood, plank and tile flooring room by room or across a whole level." },
+    ],
+    reviews: ["Melanie A.", "Craig G.", "Lara M."],
+    videos: ["/videos/vaulted-ceiling-chandelier.mp4"],
   },
   {
-    slug: "exteriors",
+    slug: "exterior-remodeling",
+    category: "exterior",
     title: "Exteriors & Additions",
+    seoTitle: "Exterior Remodeling in Atlanta, GA",
+    seoDescription:
+      "Exterior remodeling in Atlanta and Georgia: exterior painting, siding, trim, garage doors, sheds and outbuildings. See our before and after. Free estimates.",
+    heading: ["Exteriors & additions", "in Atlanta, GA."],
     short: "Curb appeal, sheds and outdoor buildings.",
     text: "Exterior repaints, garage doors, siding and new outbuildings that change how your home looks from the street.",
     points: ["Exterior paint and siding", "Garage doors and trim", "Sheds and outbuildings"],
     image: photo("exterior", "after-house"),
+    intro: [
+      "The outside of the house is the first thing everyone sees. We give Georgia homes a new face with exterior painting, siding and trim repairs, and new garage doors, and we build sheds and outbuildings for extra space.",
+      "Drag the slider below to see one of our exterior projects before and after: a full repaint, new garage doors and fresh trim on a two-story home.",
+    ],
+    includes: [
+      { title: "Exterior painting", text: "Full repaints of siding, trim and doors, prepped properly first." },
+      { title: "Siding & trim", text: "Repairing and replacing damaged siding, fascia and trim." },
+      { title: "Garage doors", text: "New garage doors that change the look of the whole front of the house." },
+      { title: "Sheds & outbuildings", text: "New sheds with board-and-batten siding, built on a solid base." },
+    ],
+    faq: [
+      { q: "Do you paint the outside of houses?", a: "Yes, we paint exteriors as well as interiors, including siding, trim and doors." },
+      { q: "Can you build a shed or outbuilding?", a: "Yes, you can see one of our sheds in the portfolio. We'll talk about size, style and placement during your free estimate." },
+    ],
+    reviews: ["Sir Roger", "Rob B.", "Tammy J."],
+    videos: [],
+  },
+  {
+    slug: "historic-restoration",
+    category: "restoration",
+    title: "Historic Restoration",
+    seoTitle: "Historic Home Restoration in Georgia",
+    seoDescription:
+      "Historic home restoration in Georgia: older houses repaired and remodeled with care, with built-ins, trim and bathrooms. See our late-1800s home.",
+    heading: ["Historic home", "restoration."],
+    short: "Older homes brought back with care.",
+    text: "Older homes need a careful hand: we open up old walls, repair what can be saved and rebuild with custom built-ins, trim and bathrooms that suit the house.",
+    points: ["Careful demolition and repair", "Custom built-ins and trim", "Bathrooms that suit the house"],
+    image: photo("restoration", "after-built-in-cabinets"),
+    intro: [
+      "Restoring an older home is slow, careful work. Behind the walls you find original boards, old framing and a hundred years of repairs, and every decision has to respect the house. Our biggest restoration so far is a home built in the late 1800s.",
+      "We opened up the old walls down to the original boards, then rebuilt with custom built-in cabinets, wainscoting and trim, and bathrooms finished the way the house deserves: subway tile, marble vanities, glass showers and classic black-and-white basketweave floors.",
+    ],
+    includes: [
+      { title: "Careful demolition", text: "Opening walls without damaging what's worth keeping." },
+      { title: "Custom built-ins", text: "Cabinets and storage built to fit old rooms and odd corners." },
+      { title: "Trim & wainscoting", text: "Wainscoting, molding and trim in keeping with the era of the house." },
+      { title: "Period bathrooms", text: "Subway tile, marble, pedestal sinks and basketweave floors." },
+    ],
+    faq: [
+      { q: "Do you work on old and historic houses?", a: "Yes. Our biggest restoration so far is a home built in the late 1800s; you can see it on this page and in our portfolio." },
+      { q: "Can you keep the character of my older home?", a: "That's the goal. We repair what can be saved and build new work, like trim, built-ins and bathrooms, to suit the house." },
+    ],
+    reviews: ["Rich B.", "Jessica S.", "Alesha H."],
+    videos: ["/videos/restoration-bath-shower.mp4", "/videos/restoration-bath-vanity.mp4"],
   },
 ];
+
+export const serviceUrl = (s: Pick<Service, "slug">) => `/services/${s.slug}/`;
 
 /* Real Google reviews (copied from the business's Google profile, November
    2026). Names are shortened to first name + last initial. Reviews that Google

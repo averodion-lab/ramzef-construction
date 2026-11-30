@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SERVICES, SITE } from "./site";
+import { SERVICES, serviceUrl, SITE } from "./site";
 
 /* Search and link-preview settings in one place.
 
@@ -90,13 +90,13 @@ export const businessLd = {
     { "@type": "AdministrativeArea", name: "South Georgia" },
     { "@type": "State", name: "Georgia" },
   ],
-  knowsAbout: [...SERVICES.map((s) => s.title), "Historic home restoration", "Flooring and tile", "Painting and drywall", "Built-ins and closets"],
+  knowsAbout: [...SERVICES.map((s) => s.title), "Flooring and tile", "Painting and drywall", "Built-ins and closets"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Remodeling services",
     itemListElement: SERVICES.map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.title, description: s.text, url: abs(`/services/#${s.slug}`) },
+      itemOffered: { "@type": "Service", name: s.title, description: s.text, url: abs(serviceUrl(s)) },
     })),
   },
 };
@@ -135,11 +135,11 @@ export function faqLd(faq: { q: string; a: string }[]) {
 export const servicesLd = SERVICES.map((s) => ({
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": abs(`/services/#${s.slug}`),
+  "@id": abs(`${serviceUrl(s)}#service`),
   name: s.title,
   serviceType: s.title,
   description: s.text,
-  url: abs(`/services/#${s.slug}`),
+  url: abs(serviceUrl(s)),
   image: abs(s.image.src),
   provider: { "@id": BUSINESS_ID },
   areaServed: { "@type": "State", name: "Georgia" },

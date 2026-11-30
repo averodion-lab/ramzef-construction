@@ -12,7 +12,8 @@ The new website for **Ramzef Construction LLC**, a family-owned remodeling compa
 | Page | What's on it |
 |---|---|
 | `/` Home | Full-screen hero on the old site's deck photo, the video showreel right under it (after kovsk.com), lit-up "who we are" line, 4-room pinned scroll (kitchens, bathrooms, basements, decks), rolling numbers, room-by-room collage, "what we do" icons, before/after slider, values circle, project timeline card (how it works), Google reviews with badges, service-area map, FAQ, call to action |
-| `/services/` | Six services, each with photos and a link to matching projects |
+| `/services/` | Overview of all seven services, each linking to its own page |
+| `/services/<slug>/` | One page per service (kitchen-remodeling, bathroom-remodeling, basement-finishing, deck-building, interior-remodeling, exterior-remodeling, historic-restoration): intro, what's included, photos, videos, before/after, matching Google reviews, FAQ. Content lives in `SERVICES` in `lib/site.ts` |
 | `/portfolio/` | Filterable photo grid (`?room=kitchens`, `bathrooms`, `basements`, `outdoor`, `interiors`, `exterior`) with a full-screen viewer, before/after slider and the showreel |
 | `/about/` | The founder's story with family photos, mission, vision and values |
 | `/design-ideas/` | Private preview of design ideas for the owner to pick from (not linked, not indexed). Delete before launch. |
@@ -38,7 +39,8 @@ npm start          # serves out/ on http://localhost:3220
 Almost everything lives in **`lib/site.ts`**:
 
 - Phone numbers, email and service area: `SITE`
-- Services and their text: `SERVICES`
+- Services and each service page's text (intro, what's included, FAQ, which reviews and videos): `SERVICES`
+- Before/after pairs: `lib/before-after.ts`
 - Photos: `PHOTOS`. To add one, put a `.jpg` in `public/images/<room>/` and add a line here.
 - Videos: `VIDEOS`, with files in `public/videos/`
 - Showreel slides (videos only; order and titles): `REEL`

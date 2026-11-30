@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, OG, pageMeta, servicesLd } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import InView from "@/components/motion/InView";
-import { PHOTOS, SERVICES, type Category } from "@/lib/site";
+import { PHOTOS, SERVICES, serviceUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Remodeling Services in Atlanta, GA",
@@ -16,16 +16,6 @@ export const metadata: Metadata = pageMeta({
   path: "/services/",
   image: OG.services,
 });
-
-/** Which photo category to show as the small extra photos for each service. */
-const EXTRA: Record<string, Category> = {
-  kitchens: "kitchens",
-  bathrooms: "bathrooms",
-  basements: "basements",
-  decks: "outdoor",
-  interiors: "interiors",
-  exteriors: "exterior",
-};
 
 export default function Services() {
   return (
@@ -41,7 +31,7 @@ export default function Services() {
       />
 
       {SERVICES.map((s, i) => {
-        const extras = PHOTOS.filter((p) => p.category === EXTRA[s.slug] && p.src !== s.image.src).slice(0, 2);
+        const extras = PHOTOS.filter((p) => p.category === s.category && p.src !== s.image.src).slice(0, 2);
         const flip = i % 2 === 1;
         return (
           <section key={s.slug} id={s.slug} className={`scroll-mt-20 ${flip ? "bg-sand" : ""}`}>
@@ -61,8 +51,12 @@ export default function Services() {
                 )}
               </div>
               <InView className="lux-rise">
-                <p className="font-display text-6xl italic text-brick">0{i + 1}</p>
-                <h2 className="mt-4 font-display text-5xl leading-[1.05] sm:text-6xl">{s.title}</h2>
+                <p className="font-display text-6xl italic text-brick">{String(i + 1).padStart(2, "0")}</p>
+                <h2 className="mt-4 font-display text-5xl leading-[1.05] sm:text-6xl">
+                  <Link href={serviceUrl(s)} className="hover:text-brick">
+                    {s.title}
+                  </Link>
+                </h2>
                 <p className="mt-3 font-display text-2xl italic text-muted">{s.short}</p>
                 <p className="mt-6 leading-relaxed text-muted">{s.text}</p>
                 <ul className="mt-8 space-y-3 border-t border-line pt-6">
@@ -74,10 +68,10 @@ export default function Services() {
                   ))}
                 </ul>
                 <div className="mt-10 flex flex-wrap gap-6">
-                  <Link href="/contact/" className="btn btn-dark">
-                    Free estimate
+                  <Link href={serviceUrl(s)} className="btn btn-dark">
+                    {s.title} details
                   </Link>
-                  <Link href={`/portfolio/?room=${EXTRA[s.slug]}`} className="tap lux-label self-center border-b border-ink pb-1">
+                  <Link href={`/portfolio/?room=${s.category}`} className="tap lux-label self-center border-b border-ink pb-1">
                     See projects
                   </Link>
                 </div>

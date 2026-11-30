@@ -101,7 +101,6 @@ export default function ContactForm() {
           {SERVICES.map((s) => (
             <option key={s.slug}>{s.title}</option>
           ))}
-          <option>Historic restoration</option>
           <option>Something else</option>
         </select>
       </div>

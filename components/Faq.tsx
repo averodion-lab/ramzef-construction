@@ -2,18 +2,28 @@ import InView from "./motion/InView";
 import TwoTone from "./motion/TwoTone";
 import { FAQ } from "@/lib/site";
 
+type Item = { q: string; a: string };
+
 /** "Good questions, straight answers": an accordion that opens smoothly
  *  (native <details>, so it works without JavaScript). */
-export default function Faq() {
+export default function Faq({
+  items = FAQ,
+  first = "Good questions.",
+  second = "Straight answers.",
+}: {
+  items?: Item[];
+  first?: string;
+  second?: string;
+}) {
   return (
     <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
       <InView className="lux-rise">
         <p className="lux-label text-brick">FAQ</p>
-        <TwoTone first="Good questions." second="Straight answers." className="mt-5 text-5xl sm:text-6xl" />
+        <TwoTone first={first} second={second} className="mt-5 text-5xl sm:text-6xl" />
         <p className="mt-6 max-w-sm leading-relaxed text-muted">Anything else on your mind? Call us, we&apos;re happy to talk it through.</p>
       </InView>
       <div className="divide-y divide-line border-y border-line">
-        {FAQ.map((f, i) => (
+        {items.map((f, i) => (
           <InView key={f.q} delay={i * 80} className="lux-rise">
             <details className="faq group" name="faq">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold sm:text-xl">

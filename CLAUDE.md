@@ -30,7 +30,7 @@ Live at https://averodion-lab.github.io/ramzef-construction/. Pushing to `main` 
 
 ## SEO
 
-Use `pageMeta()` from `lib/seo.ts` for every new page's metadata, add the page to `app/sitemap.ts`, and keep one keyword-bearing `<h1>` per page. Titles stay under about 60 characters, descriptions about 150. The preview is `noindex` on purpose; indexing is switched on with `NEXT_PUBLIC_INDEXABLE=true` only on the real domain. Never add review stars (aggregateRating) to the business schema: Google treats self-published review markup as spam.
+Each service has its own page (`app/services/[slug]/page.tsx`, content in `SERVICES`). Never add a fact to a service page that the owner hasn't confirmed (prices, timelines, warranties, licenses, permits). Use `pageMeta()` from `lib/seo.ts` for every new page's metadata, add the page to `app/sitemap.ts`, and keep one keyword-bearing `<h1>` per page. Titles stay under about 60 characters, descriptions about 150. The preview is `noindex` on purpose; indexing is switched on with `NEXT_PUBLIC_INDEXABLE=true` only on the real domain. Never add review stars (aggregateRating) to the business schema: Google treats self-published review markup as spam.
 
 ## Conventions
 
