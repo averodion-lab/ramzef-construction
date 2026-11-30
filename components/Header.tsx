@@ -8,7 +8,7 @@ import { NAV, SITE } from "@/lib/site";
 
 function Logo({ onClick, tabIndex }: { onClick?: () => void; tabIndex?: number }) {
   return (
-    <Link href="/" onClick={onClick} tabIndex={tabIndex} aria-label={`${SITE.name}, home`}>
+    <Link href="/" onClick={onClick} tabIndex={tabIndex}>
       <LogoArt />
     </Link>
   );

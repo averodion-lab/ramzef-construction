@@ -2,20 +2,25 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CtaBand from "@/components/CtaBand";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, OG, pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Values from "@/components/Values";
 import InView from "@/components/motion/InView";
 import LitStatement from "@/components/motion/LitStatement";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = pageMeta({
+  title: "About Our Family Business",
   description:
-    "The story of Ramzef Construction: a family business built on hard work, integrity and love for family, now remodeling homes across Georgia.",
-};
+    "Ramzef Construction is a family-owned remodeling company in Georgia, built on hard work, integrity and love for family. Meet the family behind the work.",
+  path: "/about/",
+  image: OG.about,
+});
 
 export default function About() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "About", path: "/about/" }])} />
       <Header overlay />
       <PageHero
         image="/images/interiors/vaulted-beam-dining.jpg"

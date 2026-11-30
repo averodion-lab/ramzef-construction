@@ -3,15 +3,19 @@ import Image from "next/image";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, OG, pageMeta, servicesLd } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import InView from "@/components/motion/InView";
 import { PHOTOS, SERVICES, type Category } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMeta({
+  title: "Remodeling Services in Atlanta, GA",
   description:
-    "Kitchen remodeling, bathroom renovation, basement finishing, deck building, interior remodeling and exteriors across the Atlanta metro, North and South Georgia.",
-};
+    "Kitchen remodeling, bathroom renovation, basement finishing, decks, interiors and exteriors by one family-owned crew across the Atlanta metro and Georgia.",
+  path: "/services/",
+  image: OG.services,
+});
 
 /** Which photo category to show as the small extra photos for each service. */
 const EXTRA: Record<string, Category> = {
@@ -26,12 +30,13 @@ const EXTRA: Record<string, Category> = {
 export default function Services() {
   return (
     <>
+      <JsonLd data={[breadcrumbLd([{ name: "Services", path: "/services/" }]), ...servicesLd]} />
       <Header overlay />
       <PageHero
         image="/images/kitchens/white-kitchen-navy-island.jpg"
         eyebrow="Our services"
-        title="Transform your home"
-        accent="with us."
+        title="Remodeling services"
+        accent="across Georgia."
         text="From one bathroom to a whole floor, one crew handles every detail with precision and care."
       />
 

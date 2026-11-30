@@ -28,6 +28,10 @@ Run all three checks before saying work is done. For anything visual, check it i
 
 Live at https://averodion-lab.github.io/ramzef-construction/. Pushing to `main` deploys via GitHub Actions. Files outside `<Image>` (videos, posters) must get the base path: see `asset()` in `components/Showreel.tsx`.
 
+## SEO
+
+Use `pageMeta()` from `lib/seo.ts` for every new page's metadata, add the page to `app/sitemap.ts`, and keep one keyword-bearing `<h1>` per page. Titles stay under about 60 characters, descriptions about 150. The preview is `noindex` on purpose; indexing is switched on with `NEXT_PUBLIC_INDEXABLE=true` only on the real domain. Never add review stars (aggregateRating) to the business schema: Google treats self-published review markup as spam.
+
 ## Conventions
 
 - **All business content lives in `lib/site.ts`** (phones, email, area, services, photos, videos, Google reviews in `REVIEWS`). Don't hard-code a phone number or email anywhere else.

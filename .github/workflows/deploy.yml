@@ -36,6 +36,8 @@ jobs:
       - name: Build static site
         env:
           NEXT_PUBLIC_BASE_PATH: /ramzef-construction
+          # Preview address; stays out of Google (no NEXT_PUBLIC_INDEXABLE) until the real domain is live.
+          NEXT_PUBLIC_SITE_URL: https://averodion-lab.github.io/ramzef-construction
         run: |
           npm run build
           touch out/.nojekyll

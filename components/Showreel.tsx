@@ -164,7 +164,7 @@ export default function Showreel({ slides, label = "Our work" }: { slides: ReelS
               type="button"
               tabIndex={on || far > 1 ? -1 : 0}
               aria-hidden={!on && far > 1}
-              aria-label={on ? `${s.title}, now playing` : `Show ${s.title}`}
+              aria-label={on ? undefined : `Show ${s.title}`}
               onClick={() => !on && go(d)}
               className="reel-card absolute left-1/2 top-1/2 aspect-[9/16] overflow-hidden rounded-2xl bg-coal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]"
               style={{

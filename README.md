@@ -66,6 +66,25 @@ Every push to `main` rebuilds and redeploys it automatically (`.github/workflows
 
 `npm run build` produces plain files in `out/`, so no server is needed. Any static host works, including Cloudflare Pages, Netlify or the current web host's `public_html`. To switch the domain from WordPress, point `ramzefconstructionllc.com` at the new host once the site is approved. Keep the WordPress backup until then.
 
+## SEO
+
+Everything search-related lives in `lib/seo.ts`:
+
+- **Per-page tags:** each page calls `pageMeta()` for its title, description, canonical link and link-preview image (Open Graph and Twitter).
+- **Structured data (JSON-LD):** business (`HomeAndConstructionBusiness`) and website on every page, FAQ on home, services on `/services/`, breadcrumbs on inner pages. Rendered by `components/JsonLd.tsx`.
+- **`/sitemap.xml` and `/robots.txt`:** generated from `app/sitemap.ts` and `app/robots.ts`. Add new pages to the sitemap list.
+- **Link-preview images:** 1200 × 630 in `public/og/`, made by `node scripts/og-images.mjs`. Rerun it after changing the photos or text there.
+
+**The GitHub Pages preview is deliberately `noindex`** so Google doesn't index the github.io copy and later treat the real domain as a duplicate. On launch day, build with:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://ramzefconstructionllc.com
+NEXT_PUBLIC_INDEXABLE=true
+# and no NEXT_PUBLIC_BASE_PATH
+```
+
+Then submit `https://ramzefconstructionllc.com/sitemap.xml` in Google Search Console. The page addresses (`/services/`, `/about/`, `/portfolio/`, `/contact/`) match the old WordPress site, so existing Google listings carry over.
+
 ## Contact form
 
 The estimate form (`components/ContactForm.tsx`) sends through **FormSubmit** (formsubmit.co), a free form-to-email service that needs no server or account. Requests arrive in ramzefconstruction@gmail.com as an email titled "New estimate request: …".

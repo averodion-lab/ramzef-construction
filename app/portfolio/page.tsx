@@ -4,19 +4,25 @@ import BeforeAfterTabs from "@/components/BeforeAfterTabs";
 import CtaBand from "@/components/CtaBand";
 import Gallery from "@/components/Gallery";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, OG, pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Showreel from "@/components/Showreel";
 import InView from "@/components/motion/InView";
 import { REEL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Kitchens, bathrooms, basements, decks and exteriors built and remodeled by Ramzef Construction in Georgia.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Projects: Before & After Photos",
+  description:
+    "Real kitchens, bathrooms, basements, decks and a late-1800s home restoration by Ramzef Construction in Georgia. Before and after photos and videos.",
+  path: "/portfolio/",
+  image: OG.portfolio,
+});
 
 export default function Portfolio() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Portfolio", path: "/portfolio/" }])} />
       <Header overlay />
       <PageHero
         image="/images/bathrooms/marble-shower-wide.jpg"

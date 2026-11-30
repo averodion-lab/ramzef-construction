@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy Policy",
-  description: `How ${SITE.name} handles the information you share through this website.`,
-};
+  description: `How ${SITE.name} handles the information you share through this website and the estimate form.`,
+  path: "/privacy/",
+});
 
 const UPDATED = "November 29, 2026";
 
@@ -22,6 +25,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export default function Privacy() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Privacy policy", path: "/privacy/" }])} />
       <Header />
       <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 sm:px-8 sm:pt-20">
         <p className="lux-label text-brick">Legal</p>

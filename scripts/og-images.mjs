@@ -1,0 +1,46 @@
+// Makes the 1200 × 630 link-preview images in public/og/ (what shows when the
+// site is shared in a text message, on Facebook, LinkedIn or Google). Each is
+// a real project photo with a dark gradient, the logo name and a page line.
+// Run by hand after changing them: node scripts/og-images.mjs
+import path from "node:path";
+import sharp from "sharp";
+
+const ROOT = path.resolve(import.meta.dirname, "..", "public");
+const W = 1200;
+const H = 630;
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+const PAGES = [
+  ["home", "images/kitchens/walnut-waterfall-island.jpg", "Home Remodeling in Atlanta, GA", "Kitchens · Bathrooms · Basements · Decks"],
+  ["services", "images/kitchens/white-kitchen-navy-island.jpg", "Remodeling Services", "Kitchens, bathrooms, basements, decks and more"],
+  ["portfolio", "images/bathrooms/black-vanity-marble.jpg", "Our Projects", "Real homes we remodeled across Georgia"],
+  ["about", "images/interiors/vaulted-beam-dining.jpg", "A Family Business", "Building homes, creating dreams"],
+  ["contact", "images/kitchens/cherry-kitchen-island.jpg", "Get a Free Estimate", "(678) 736-0315 · (678) 525-1010"],
+];
+
+for (const [name, src, title, line] of PAGES) {
+  const overlay = Buffer.from(`
+<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#111" stop-opacity="0.92"/>
+      <stop offset="0.55" stop-color="#111" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#111" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#g)"/>
+  <rect x="72" y="96" width="64" height="5" fill="#e53935"/>
+  <text x="72" y="168" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="9" fill="#d8c2a4">RAMZEF</text>
+  <text x="72" y="200" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="7" fill="#e53935">CONSTRUCTION</text>
+  <text x="72" y="356" font-family="Georgia, 'Times New Roman', serif" font-size="66" fill="#f7f4ef">${esc(title)}</text>
+  <text x="72" y="414" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#f7f4ef" fill-opacity="0.82">${esc(line)}</text>
+  <text x="72" y="546" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="3" fill="#f7f4ef" fill-opacity="0.65">FAMILY-OWNED · ATLANTA · NORTH &amp; SOUTH GEORGIA</text>
+</svg>`);
+  await sharp(path.join(ROOT, src))
+    .rotate()
+    .resize(W, H, { fit: "cover", position: "attention" })
+    .composite([{ input: overlay }])
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(path.join(ROOT, "og", `${name}.jpg`));
+  console.log("og/" + name + ".jpg");
+}

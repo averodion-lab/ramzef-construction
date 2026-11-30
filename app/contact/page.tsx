@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, OG, pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import InView from "@/components/motion/InView";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: `Get a free estimate from Ramzef Construction. Call ${SITE.phones[0].label} or ${SITE.phones[1].label}, or email ${SITE.email}.`,
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact Us for a Free Estimate",
+  description: `Request a free remodeling estimate in Atlanta and across Georgia. Call ${SITE.phones[0].label} or ${SITE.phones[1].label}, or send us your project.`,
+  path: "/contact/",
+  image: OG.contact,
+});
 
 export default function Contact() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Contact", path: "/contact/" }])} />
       <Header overlay />
       <PageHero
         image="/images/kitchens/black-shaker-kitchen.jpg"

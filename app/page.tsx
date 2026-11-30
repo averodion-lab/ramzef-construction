@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BeforeAfterTabs from "@/components/BeforeAfterTabs";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
 import ProcessCard from "@/components/ProcessCard";
 import RoomsCollage from "@/components/RoomsCollage";
 import ServiceArea from "@/components/ServiceArea";
@@ -16,7 +18,17 @@ import LitStatement from "@/components/motion/LitStatement";
 import RollingNumber from "@/components/motion/RollingNumber";
 import StepInside from "@/components/motion/StepInside";
 import TwoTone from "@/components/motion/TwoTone";
-import { REEL, SITE } from "@/lib/site";
+import { faqLd, OG, pageMeta } from "@/lib/seo";
+import { FAQ, REEL, SITE } from "@/lib/site";
+
+export const metadata: Metadata = pageMeta({
+  title: `Home Remodeling in Atlanta, GA | ${SITE.name}`,
+  absoluteTitle: true,
+  description:
+    "Family-owned contractor remodeling kitchens, bathrooms, basements and decks in Atlanta, North & South Georgia. See real projects. Free estimates.",
+  path: "/",
+  image: OG.home,
+});
 
 function Hero() {
   return (
@@ -35,10 +47,10 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/5" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/55" />
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
-        <p className="lux-label lux-fade text-stone" style={{ animationDelay: "0.2s" }}>
-          Remodeling across Georgia
-        </p>
-        <h1 className="mt-5 font-display text-[3.2rem] font-normal leading-[1.02] sm:text-[5.8rem]">
+        <h1 className="lux-label lux-fade text-stone" style={{ animationDelay: "0.2s" }}>
+          Home remodeling in Atlanta &amp; across Georgia
+        </h1>
+        <p className="mt-5 font-display text-[3.2rem] font-normal leading-[1.02] sm:text-[5.8rem]">
           <span className="lux-line">
             <span style={{ animationDelay: "0.35s" }}>Transform your home,</span>
           </span>
@@ -47,7 +59,7 @@ function Hero() {
               built with care.
             </em>
           </span>
-        </h1>
+        </p>
         <p className="lux-fade mt-6 max-w-lg leading-relaxed text-cream/85" style={{ animationDelay: "0.8s" }}>
           Kitchens, bathrooms, basements and decks by a family business that treats your home like our own.
         </p>
@@ -75,6 +87,7 @@ const STATS: [number, string, string][] = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqLd(FAQ)} />
       <Header overlay />
       <Hero />
 
