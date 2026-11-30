@@ -42,7 +42,7 @@ Almost everything lives in **`lib/site.ts`**:
 - Videos: `VIDEOS`, with files in `public/videos/`
 - Showreel slides (videos only; order and titles): `REEL`
 - Google reviews: `REVIEWS` (first name + last initial)
-- FAQ: `FAQ`; service-area map regions: `AREA_REGIONS`
+- FAQ: `FAQ`. Service-area map: `components/GeorgiaMap.tsx` (Leaflet with OpenStreetMap tiles; the state outline is `lib/georgia.json`). The map credit "© OpenStreetMap contributors" must stay visible.
 
 The section text on the home page is in `app/page.tsx`.
 

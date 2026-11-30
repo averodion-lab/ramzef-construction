@@ -338,10 +338,3 @@ export const FAQ: { q: string; a: string }[] = [
   },
 ];
 
-/** Regions for the service-area diagram (x, y in a 600 × 440 drawing).
- *  It is a schematic, not a real map. */
-export const AREA_REGIONS: { name: string; note: string; x: number; y: number; main?: boolean }[] = [
-  { name: "North Georgia", note: "Up to the mountains", x: 300, y: 70 },
-  { name: "Atlanta Metro", note: "The whole metro area", x: 300, y: 205, main: true },
-  { name: "South Georgia", note: "Down to the south", x: 300, y: 370 },
-];
