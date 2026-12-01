@@ -61,7 +61,7 @@ export default function Gallery() {
                 room === f ? "bg-ink text-cream" : "bg-sand hover:bg-line"
               }`}
             >
-              {f === "all" ? "All" : CATEGORY_LABEL[f]} <span className="text-brick-light">{count}</span>
+              {f === "all" ? "All" : CATEGORY_LABEL[f]} <span className="text-stone">{count}</span>
             </button>
           );
         })}

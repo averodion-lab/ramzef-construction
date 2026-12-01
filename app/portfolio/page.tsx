@@ -41,7 +41,7 @@ export default function Portfolio() {
       <section className="bg-sand">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <InView className="lux-rise">
-            <p className="lux-label text-brick">Before &amp; after</p>
+            <p className="lux-label text-muted">Before &amp; after</p>
             <h2 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
               Drag to <em>compare.</em>
             </h2>
@@ -55,7 +55,7 @@ export default function Portfolio() {
 
       <section className="mx-auto max-w-7xl px-3 py-16 sm:px-8 sm:py-24">
         <InView className="lux-rise px-2 text-center">
-          <p className="lux-label text-brick">Videos</p>
+          <p className="lux-label text-muted">Videos</p>
           <h2 className="mt-5 font-display text-5xl sm:text-6xl">
             Walk through <em>our work.</em>
           </h2>

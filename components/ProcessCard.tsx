@@ -111,7 +111,7 @@ export default function ProcessCard() {
                 </span>
                 <div className="flex-1">
                   <p className="font-semibold">
-                    <span className="mr-2 text-sm text-brick">0{i + 1}</span>
+                    <span className="mr-2 text-sm text-muted">0{i + 1}</span>
                     {t}
                   </p>
                   <p className="text-sm text-muted">{d}</p>
@@ -155,7 +155,7 @@ export default function ProcessCard() {
                   aria-pressed={i === project}
                   onClick={() => pick(i)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs backdrop-blur transition-colors ${
-                    i === project ? "border-brick bg-brick/25 text-white" : "border-white/20 bg-black/20 text-cream/75 hover:border-white/50"
+                    i === project ? "border-line bg-white/15 text-white" : "border-white/20 bg-black/20 text-cream/75 hover:border-white/50"
                   }`}
                 >
                   {x.tab}
@@ -165,7 +165,7 @@ export default function ProcessCard() {
           </div>
           {/* Progress bar */}
           <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/15">
-            <div className="h-full rounded-full bg-brick-light transition-[width] duration-700 ease-out" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-cream transition-[width] duration-700 ease-out" style={{ width: `${pct}%` }} />
           </div>
           <div className="mt-auto grid grid-cols-3 gap-2 pt-10 sm:gap-3">
             {TILES.map(([k, v]) => (

@@ -254,7 +254,7 @@ export default function Showreel({ slides, label = "Our work" }: { slides: ReelS
 
       {/* Overall progress along the bottom edge */}
       <span className="absolute inset-x-0 bottom-0 z-20 h-[3px] bg-white/10" aria-hidden="true">
-        <span className="block h-full bg-brick-light transition-[width] duration-200" style={{ width: `${((active + progress) / n) * 100}%` }} />
+        <span className="block h-full bg-cream/80 transition-[width] duration-200" style={{ width: `${((active + progress) / n) * 100}%` }} />
       </span>
     </section>
   );

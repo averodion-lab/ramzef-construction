@@ -40,7 +40,7 @@ function DriftPhoto({
 function Room({ n, plain, accent, text, href }: { n: string; plain: string; accent: string; text: string; href: string }) {
   return (
     <InView className="lux-rise">
-      <p className="text-xs text-brick">({n})</p>
+      <p className="text-xs text-muted">({n})</p>
       <h3 className="mt-2 font-display text-[1.7rem] leading-tight sm:text-4xl lg:mt-3 lg:text-5xl">
         {plain} <em>{accent}</em>
       </h3>
@@ -69,7 +69,7 @@ export default function RoomsCollage() {
     <section className="mx-auto max-w-7xl px-5 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
       <div className="flex flex-wrap items-end justify-between gap-5 sm:gap-8">
         <InView className="lux-rise">
-          <p className="lux-label text-brick">Room by room</p>
+          <p className="lux-label text-muted">Room by room</p>
           <h2 className="mt-6 font-display text-5xl leading-[1.02] sm:text-7xl">
             Every room
             <br />

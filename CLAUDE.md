@@ -35,7 +35,7 @@ Each service has its own page (`app/services/[slug]/page.tsx`, content in `SERVI
 ## Conventions
 
 - **All business content lives in `lib/site.ts`** (phones, email, area, services, photos, videos, Google reviews in `REVIEWS`). Don't hard-code a phone number or email anywhere else.
-- **Palette tokens** (in `app/globals.css` `@theme`): `cream` background, `sand` alternate sections, `ink` / `coal` dark, `brick` red accent (`brick-dark` hover, `brick-light` on dark backgrounds), `stone` logo beige for labels on dark, `muted` body grey, `line` borders. Don't introduce new colors.
+- **Palette tokens** (in `app/globals.css` `@theme`): `cream` background, `sand` alternate sections, `ink` / `coal` dark, `brick` red accent (`brick-dark` hover, `brick-light` on dark backgrounds) used ONLY for action buttons, hover feedback and the logo (owner asked for less red; labels are `text-muted`/`text-stone`, italic accent words have no color or `text-stone` on dark), `stone` logo beige for labels on dark, `muted` body grey, `line` borders. Don't introduce new colors.
 - **Type:** `font-display` (Cormorant Garamond) for headings with an `<em>` italic accent word; Montserrat for body; `.lux-label` for small spaced capitals.
 - **Motion classes:** wrap an element in `<InView>` and give it `lux-rise` (fade up), `lux-clip` (unveil from the bottom), `lux-settle` (slow zoom out) or `lux-grow` (line draws). Every effect must have a `prefers-reduced-motion` fallback.
 - Custom CSS classes go inside `@layer components` in `globals.css`, so Tailwind utilities like `hidden` or `sm:inline-flex` can override them.
@@ -44,6 +44,7 @@ Each service has its own page (`app/services/[slug]/page.tsx`, content in `SERVI
 - Videos are muted H.264 MP4s with a `.jpg` poster, under about 6 MB each (see README for the ffmpeg command). They play in the `Showreel` (slides in `REEL`), only while it is on screen.
 - **Logo:** use `components/Logo.tsx` (`<Logo />` with wordmark, `<Mark />` house only), a vector redraw of the original. Don't use the PNGs in `public/brand/` on the page: they have a white box behind the house.
 - Phones: keep sections compact (two-column icon grids, short lines). The footer has its own compact centred phone layout (`Footer`).
+- Reviews never move on their own: `ReviewRail` is a still row visitors swipe, drag or page with arrows.
 - Write site copy in plain, warm, confident English. No made-up claims, awards, licenses or reviews.
 
 ## Decisions made with the owner

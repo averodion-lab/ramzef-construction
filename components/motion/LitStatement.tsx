@@ -12,7 +12,7 @@ export default function LitStatement({ text, accentWords = 3 }: { text: string; 
     <p ref={ref} className="font-display text-[2rem] leading-[1.3] sm:text-[3.2rem]">
       {words.map((w, i) => (
         <span key={i} className="transition-opacity duration-500 motion-reduce:!opacity-100" style={{ opacity: i < lit ? 1 : 0.16 }}>
-          {i >= words.length - accentWords ? <em className="text-brick">{w}</em> : w}{" "}
+          {i >= words.length - accentWords ? <em>{w}</em> : w}{" "}
         </span>
       ))}
     </p>

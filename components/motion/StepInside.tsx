@@ -124,7 +124,7 @@ export default function StepInside({ rooms }: { rooms: Room[] }) {
             {rooms.map((room, i) => (
               <span
                 key={room.src}
-                className={`h-px transition-all duration-500 ${i === active ? "w-8 bg-brick-light" : "w-4 bg-cream/40"}`}
+                className={`h-px transition-all duration-500 ${i === active ? "w-8 bg-cream" : "w-4 bg-cream/40"}`}
               />
             ))}
           </span>

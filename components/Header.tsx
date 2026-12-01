@@ -55,14 +55,14 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
           }`}
         >
           <p className="flex items-center justify-center gap-3 px-4 py-2.5 text-xs sm:text-sm">
-            <span className="hidden h-6 w-6 items-center justify-center rounded-full bg-brick/25 text-brick-light sm:flex" aria-hidden="true">
+            <span className="hidden h-6 w-6 items-center justify-center rounded-full bg-white/10 text-stone sm:flex" aria-hidden="true">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 11 12 4l9 7M5 10v10h14V10" />
               </svg>
             </span>
             <span className="text-cream/85">Free estimates across Georgia.</span>
             <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
-            <Link href="/contact/" className="font-semibold text-brick-light hover:text-white">
+            <Link href="/contact/" className="font-semibold text-cream underline decoration-white/30 underline-offset-4 hover:decoration-white">
               Book yours today →
             </Link>
           </p>
@@ -146,7 +146,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                 transitionDelay: menu ? `${120 + i * 60}ms` : "0ms",
               }}
             >
-              <span className="w-7 font-sans text-xs text-brick-light">0{i + 1}</span>
+              <span className="w-7 font-sans text-xs text-stone">0{i + 1}</span>
               {item.label}
             </Link>
           ))}

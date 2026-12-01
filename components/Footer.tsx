@@ -27,7 +27,7 @@ export default function Footer() {
             </Link>
           ))}
         </nav>
-        <div className="mt-5 h-px w-14 bg-brick" />
+        <div className="mt-5 h-px w-14 bg-white/20" />
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {SITE.phones.map((ph) => (
             <a key={ph.href} href={ph.href} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm">

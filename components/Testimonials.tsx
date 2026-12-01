@@ -1,4 +1,5 @@
 import InView from "./motion/InView";
+import ReviewRail from "./ReviewRail";
 import TwoTone from "./motion/TwoTone";
 import { REVIEWS, type Review } from "@/lib/site";
 
@@ -27,7 +28,7 @@ function GoogleG() {
 
 function Card({ r }: { r: Review }) {
   return (
-    <figure className="flex w-[19rem] shrink-0 flex-col border-t-2 border-brick bg-cream p-7 sm:w-[24rem]">
+    <figure className="flex w-[19rem] shrink-0 snap-start flex-col rounded-2xl border-t-2 border-line bg-cream p-7 sm:w-[24rem]">
       <div className="flex items-center justify-between">
         <Stars />
         <GoogleG />
@@ -35,22 +36,20 @@ function Card({ r }: { r: Review }) {
       <blockquote className="mt-5 flex-1 font-display text-lg leading-snug sm:text-xl">&ldquo;{r.quote}&rdquo;</blockquote>
       <figcaption className="mt-6 flex items-baseline justify-between gap-3">
         <span className="text-sm font-semibold">{r.name}</span>
-        {r.tag && <span className="lux-label text-right text-[0.58rem] tracking-[0.2em] text-brick">{r.tag}</span>}
+        {r.tag && <span className="lux-label text-right text-[0.58rem] tracking-[0.2em] text-muted">{r.tag}</span>}
       </figcaption>
     </figure>
   );
 }
 
-/** Two rows of Google reviews drifting in opposite directions (they pause on
- *  hover). With reduced motion the rows become plain sideways-scrolling lists. */
+/** Google reviews in one row that stays still until the visitor swipes, drags
+ *  or uses the arrows (ReviewRail). */
 export default function Testimonials() {
-  const half = Math.ceil(REVIEWS.length / 2);
-  const rows = [REVIEWS.slice(0, half), REVIEWS.slice(half)];
   return (
     <section id="reviews" className="scroll-mt-20 overflow-hidden bg-sand py-20 sm:py-28">
       <InView className="lux-rise mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
         <div>
-          <p className="lux-label flex items-center gap-2 text-brick">
+          <p className="lux-label flex items-center gap-2 text-muted">
             <GoogleG /> Google reviews
           </p>
           <TwoTone first="Our clients" second="say it best." className="mt-5 text-5xl sm:text-7xl" />
@@ -60,22 +59,12 @@ export default function Testimonials() {
         </p>
       </InView>
 
-      <div className="reviews mt-12 space-y-6">
-        {rows.map((row, i) => (
-          <div key={i} className="reviews-row">
-            <div className={`reviews-track flex w-max gap-6 ${i === 1 ? "reviews-reverse" : ""}`}>
-              {/* The list twice, so the loop is seamless; the copy is hidden from screen readers. */}
-              {row.map((r) => (
-                <Card key={r.name} r={r} />
-              ))}
-              <div className="flex gap-6" aria-hidden="true">
-                {row.map((r) => (
-                  <Card key={r.name} r={r} />
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
+      <div className="mt-12">
+        <ReviewRail label="Google reviews">
+          {REVIEWS.map((r) => (
+            <Card key={r.name} r={r} />
+          ))}
+        </ReviewRail>
       </div>
 
       {/* Facts from the reviews, in laurel badges */}
@@ -83,7 +72,7 @@ export default function Testimonials() {
         {BADGES.map((b, i) => (
           <InView key={b.label} delay={i * 120} className="lux-rise flex flex-col items-center rounded-3xl bg-cream px-4 py-8 text-center">
             <span className="relative flex h-20 w-28 items-center justify-center">
-              <Laurel className="absolute inset-0 h-full w-full text-brick" />
+              <Laurel className="absolute inset-0 h-full w-full text-muted" />
               <span className="relative font-sans text-2xl font-bold">{b.value}</span>
             </span>
             {b.stars && <Stars className="mt-3" />}

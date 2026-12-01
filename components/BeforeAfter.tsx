@@ -44,7 +44,7 @@ export default function BeforeAfter({
         <Image src={before} alt={`Before: ${alt}`} fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" draggable={false} />
       </div>
       <span className="lux-label absolute left-4 top-4 bg-ink/80 px-3 py-2 text-cream">Before</span>
-      <span className="lux-label absolute right-4 top-4 bg-brick px-3 py-2 text-white">After</span>
+      <span className="lux-label absolute right-4 top-4 bg-ink px-3 py-2 text-white">After</span>
       <div className="absolute inset-y-0 w-px bg-white" style={{ left: `${pos}%` }}>
         <button
           type="button"

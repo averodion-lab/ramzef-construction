@@ -28,7 +28,7 @@ export default function Privacy() {
       <JsonLd data={breadcrumbLd([{ name: "Privacy policy", path: "/privacy/" }])} />
       <Header />
       <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 sm:px-8 sm:pt-20">
-        <p className="lux-label text-brick">Legal</p>
+        <p className="lux-label text-muted">Legal</p>
         <h1 className="mt-5 font-display text-5xl sm:text-6xl">Privacy policy</h1>
         <p className="mt-4 text-sm text-muted">Last updated {UPDATED}</p>
         <p className="mt-8 text-lg leading-relaxed text-bark">

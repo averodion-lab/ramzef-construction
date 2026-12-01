@@ -46,7 +46,7 @@ export default function About() {
 
         <div>
           <InView className="lux-rise">
-            <p className="lux-label text-brick">Our story</p>
+            <p className="lux-label text-muted">Our story</p>
             <h2 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
               Where it <em>all began.</em>
             </h2>
@@ -54,7 +54,7 @@ export default function About() {
           <div className="mt-10 space-y-6 text-lg leading-relaxed text-bark">
             <InView className="lux-rise">
               <p>
-                <span className="float-left mr-3 mt-1 font-display text-7xl leading-[0.8] text-brick">W</span>hen I first came to the
+                <span className="float-left mr-3 mt-1 font-display text-7xl leading-[0.8] text-muted">W</span>hen I first came to the
                 United States, I didn&apos;t know what to do or where to start. Like many Mexican immigrants, my opportunities were limited, and
                 the only work available was the hardest kind of labor. It wasn&apos;t easy: every day brought struggles and uncertainty.
                 Through all the struggles and sacrifices, I had only one thing in the back of my mind: my family.
@@ -74,7 +74,7 @@ export default function About() {
               </p>
             </InView>
           </div>
-          <InView className="lux-rise mt-12 border-l-2 border-brick pl-6">
+          <InView className="lux-rise mt-12 border-l-2 border-line pl-6">
             <p className="font-display text-3xl italic leading-snug">&ldquo;Building homes, creating dreams.&rdquo;</p>
             <p className="lux-label mt-4 text-muted">Our mission</p>
           </InView>
@@ -83,7 +83,7 @@ export default function About() {
 
       <section className="bg-sand">
         <div className="mx-auto max-w-5xl px-5 py-16 text-center sm:py-24">
-          <p className="lux-label text-brick">Our vision</p>
+          <p className="lux-label text-muted">Our vision</p>
           <div className="mt-8">
             <LitStatement text="We specialize in creating stunning spaces tailored to your needs, with unmatched craftsmanship and attention to detail." accentWords={4} />
           </div>

@@ -1,318 +1,378 @@
 "use client";
 
-/* Design ideas taken from kovsk.com, shown on Ramzef content so the owner can
-   pick which ones go on the real site. Only used by /design-ideas/. */
+/* Layout ideas, shown on Ramzef content so the owner can pick which ones go on
+   the real site. Only used by the private /design-ideas/ preview page. */
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Mark } from "@/components/Logo";
 import InView from "@/components/motion/InView";
-import { SITE } from "@/lib/site";
+import { PHOTOS, REVIEWS, SERVICES, serviceUrl, SITE } from "@/lib/site";
 
-function Check({ on = true }: { on?: boolean }) {
+function Stars() {
   return (
-    <span
-      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-700 ${on ? "bg-[#2e9d55] text-white" : "border border-line bg-white text-transparent"}`}
-    >
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-        <path d="m2.5 7.5 3 3 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+    <span className="flex gap-0.5 text-[#f4b400]" aria-label="5 out of 5 stars" role="img">
+      {Array.from({ length: 5 }, (_, i) => (
+        <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+        </svg>
+      ))}
     </span>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* A. Project timeline card (kovsk hero "growth plan" dashboard)        */
-/* ------------------------------------------------------------------ */
-const STEPS = [
-  ["Free estimate", "We visit, measure and listen"],
-  ["Design & materials", "Layout, finishes and timeline agreed"],
-  ["Build", "Our crew on site, cleaning up as we go"],
-  ["Final walkthrough", "Every detail checked with you"],
-];
-
-export function IdeaTimeline() {
-  const [step, setStep] = useState(4);
+/* ---------- 1. Trust strip under the top photo ---------- */
+export function IdeaTrustStrip() {
+  const items = [
+    <span key="g" className="flex items-center gap-2">
+      <Stars /> <strong className="font-semibold">{REVIEWS.length} Google reviews</strong>
+    </span>,
+    "Family-owned",
+    "Free estimates",
+    "Customers for 15+ years",
+    "Atlanta & all of Georgia",
+  ];
   return (
-    <InView className="lux-rise grid gap-3 rounded-[2rem] bg-white p-3 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.35)] lg:grid-cols-[0.9fr_1.4fr]">
-      <div className="rounded-3xl bg-cream p-6 sm:p-8">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xl font-semibold">Your remodel</p>
-            <p className="text-sm text-muted">One crew handles every step</p>
-          </div>
-          <span className="flex items-center gap-1.5 rounded-full bg-[#e3f4e8] px-3 py-1 text-xs font-semibold text-[#2e7d4a]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#2e9d55]" /> On track
+    <div className="overflow-hidden rounded-[2rem]">
+      <div className="relative h-56 sm:h-72">
+        <Image src="/images/hero/deck-house-forest.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20" />
+        <p className="absolute bottom-6 left-6 font-display text-3xl text-cream sm:bottom-10 sm:left-10 sm:text-5xl">
+          Transform your home, <em className="text-brick-light">built with care.</em>
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 bg-ink px-5 py-4 text-sm text-cream sm:gap-x-10">
+        {items.map((it, i) => (
+          <span key={i} className="flex items-center gap-6 sm:gap-10">
+            {i > 0 && <span className="hidden h-1 w-1 rounded-full bg-brick-light sm:block" aria-hidden="true" />}
+            {it}
           </span>
-        </div>
-        <ol className="relative mt-8 space-y-7">
-          <span className="absolute bottom-4 left-[17px] top-4 w-0.5 bg-line" aria-hidden="true" />
-          <span
-            className="absolute left-[17px] top-4 w-0.5 bg-[#2e9d55] transition-[height] duration-700"
-            style={{ height: `calc(${(Math.max(1, step) - 1) / (STEPS.length - 1)} * (100% - 2rem))` }}
-            aria-hidden="true"
-          />
-          {STEPS.map(([t, d], i) => (
-            <li key={t} className="relative flex items-center gap-4">
-              <Check on={i < step} />
-              <div className="flex-1">
-                <p className="font-semibold">{t}</p>
-                <p className="text-sm text-muted">{d}</p>
-              </div>
-              <span className={`text-sm font-semibold ${i < step ? "text-[#2e7d4a]" : "text-muted"}`}>{i < step ? "Done" : "Next"}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-8 flex gap-2">
-          {[1, 2, 3, 4].map((n) => (
-            <button key={n} type="button" onClick={() => setStep(n)} className={`rounded-full px-3 py-1.5 text-xs ${step === n ? "bg-ink text-cream" : "bg-sand"}`}>
-              Step {n}
-            </button>
-          ))}
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 2. Project story page ---------- */
+export function IdeaProjectStory() {
+  const imgs = PHOTOS.filter((p) => p.category === "restoration");
+  return (
+    <article className="overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_80px_-40px_rgba(0,0,0,0.35)]">
+      <div className="relative h-72 sm:h-96">
+        <Image src="/images/restoration/after-built-in-cabinets.jpg" alt="" fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+        <div className="absolute inset-x-6 bottom-6 text-cream sm:inset-x-10 sm:bottom-10">
+          <p className="lux-label text-stone">Project story · Historic restoration</p>
+          <h3 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">
+            A late-1800s home, <em className="text-brick-light">brought back.</em>
+          </h3>
         </div>
       </div>
-      <div className="relative overflow-hidden rounded-3xl bg-ink p-6 text-cream sm:p-8">
-        <Image src="/images/kitchens/walnut-waterfall-island.jpg" alt="" fill sizes="50vw" className="object-cover opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/20" />
-        <div className="relative flex h-full flex-col">
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-sm text-cream/60">Kitchen remodel</p>
-              <p className="mt-1 font-sans text-5xl font-bold">
-                {Math.round((step / STEPS.length) * 100)}
-                <span className="ml-1 text-xl font-normal text-cream/60">% complete</span>
-              </p>
+      <dl className="grid grid-cols-2 border-b border-line sm:grid-cols-4">
+        {[
+          ["Built", "Late 1800s"],
+          ["Location", "Georgia"],
+          ["Scope", "Restoration"],
+          ["Rooms", "Hall, bathrooms"],
+        ].map(([k, v]) => (
+          <div key={k} className="border-line p-5 even:border-l sm:border-l sm:first:border-l-0">
+            <dt className="lux-label text-[0.6rem] text-muted">{k}</dt>
+            <dd className="mt-1 font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-2">
+        <div>
+          <p className="lux-label text-brick">The challenge</p>
+          <p className="mt-3 leading-relaxed text-bark">
+            Behind the walls were original boards, old framing and a century of repairs. Every decision had to respect the house.
+          </p>
+        </div>
+        <div>
+          <p className="lux-label text-brick">What we did</p>
+          <p className="mt-3 leading-relaxed text-bark">
+            Opened the walls, then rebuilt with custom built-ins, wainscoting and bathrooms with subway tile, marble and basketweave floors.
+          </p>
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-2 px-6 pb-6 sm:gap-3 sm:px-10 sm:pb-10">
+        {imgs.slice(1, 4).map((p) => (
+          <div key={p.src} className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+            <Image src={p.src} alt={p.alt} fill sizes="25vw" className="object-cover" />
+          </div>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+/* ---------- 3. Services drop-down menu ---------- */
+const ICON: Record<string, string> = {
+  kitchens: "M4 10h16v10H4zM4 14h16M9 10v10M12 3v4M8 5h8l1 5H7z",
+  bathrooms: "M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2ZM6 12V6a2 2 0 0 1 4 0",
+  basements: "M3 10 12 4l9 7M5 10v10h14V10M9 20v-5h6v5",
+  outdoor: "M3 14h18M4 14V9M8 14V9M12 14V9M16 14V9M20 14V9M3 9h18",
+  interiors: "M4 20V8l8-5 8 5v12M4 20h16M9 20v-6h6v6",
+  exterior: "M3 11 12 4l9 7M5 10v10h14V10M8 20v-4h3v4",
+  restoration: "M4 21V9l8-6 8 6v12M4 21h16M8 21v-7h8v7",
+};
+
+export function IdeaServicesMenu() {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="overflow-hidden rounded-[2rem] bg-sand">
+      <div className="flex items-center justify-between bg-ink px-6 py-4 text-cream">
+        <span className="font-semibold tracking-[0.25em]">RAMZEF</span>
+        <nav className="flex items-center gap-7 text-xs tracking-[0.3em]">
+          <button type="button" onClick={() => setOpen((o) => !o)} onMouseEnter={() => setOpen(true)} className="flex items-center gap-1.5 text-brick-light" aria-expanded={open}>
+            SERVICES
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" className={`transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true">
+              <path d="m1 1 4 4 4-4" stroke="currentColor" strokeWidth="1.4" />
+            </svg>
+          </button>
+          <span className="hidden sm:inline">PORTFOLIO</span>
+          <span className="hidden sm:inline">ABOUT</span>
+          <span className="hidden sm:inline">CONTACT</span>
+        </nav>
+      </div>
+      <div className={`grid transition-[grid-template-rows] duration-500 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden">
+          <div className="grid gap-6 bg-white p-6 sm:p-8 lg:grid-cols-[1fr_17rem]">
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {SERVICES.map((s) => (
+                <li key={s.slug}>
+                  <Link href={serviceUrl(s)} className="group flex items-center gap-4 rounded-2xl p-3 transition-colors hover:bg-sand">
+                    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
+                      <Image src={s.image.src} alt="" fill sizes="56px" className="object-cover" />
+                    </span>
+                    <span>
+                      <span className="flex items-center gap-2 font-semibold group-hover:text-brick">
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 text-brick" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                          <path d={ICON[s.category]} />
+                        </svg>
+                        {s.title}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-muted">{s.short}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="relative hidden overflow-hidden rounded-2xl bg-ink p-6 text-cream lg:block">
+              <Image src="/images/kitchens/cherry-kitchen-island.jpg" alt="" fill sizes="17rem" className="object-cover opacity-40" />
+              <div className="relative">
+                <p className="lux-label text-stone">Free estimate</p>
+                <p className="mt-3 font-display text-2xl leading-tight">Not sure where to start?</p>
+                <p className="mt-2 text-sm text-cream/75">Call {SITE.phones[0].label}</p>
+              </div>
             </div>
-            <div className="flex gap-2">
-              {["Kitchen", "Bath", "Deck"].map((x, i) => (
-                <span key={x} className={`rounded-full border px-3 py-1 text-xs ${i === 0 ? "border-brick bg-brick/20 text-brick-light" : "border-white/15 text-cream/60"}`}>
-                  {x}
-                </span>
+          </div>
+        </div>
+      </div>
+      <p className="px-6 py-4 text-center text-xs text-muted">Hover or tap &ldquo;Services&rdquo; to open and close the menu.</p>
+    </div>
+  );
+}
+
+/* ---------- 4. Hover-reveal service list ---------- */
+export function IdeaHoverReveal() {
+  const box = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState<number | null>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  return (
+    <div
+      ref={box}
+      className="relative rounded-[2rem] bg-ink px-6 py-6 text-cream sm:px-10 sm:py-8"
+      onMouseMove={(e) => {
+        const r = box.current!.getBoundingClientRect();
+        setPos({ x: e.clientX - r.left, y: e.clientY - r.top });
+      }}
+      onMouseLeave={() => setHover(null)}
+    >
+      <ul>
+        {SERVICES.map((s, i) => (
+          <li key={s.slug} className="border-b border-white/10 last:border-0">
+            <Link href={serviceUrl(s)} onMouseEnter={() => setHover(i)} className="group flex items-center gap-4 py-4 sm:py-5">
+              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg sm:hidden">
+                <Image src={s.image.src} alt="" fill sizes="48px" className="object-cover" />
+              </span>
+              <span className="text-sm text-brick-light">0{i + 1}</span>
+              <span className={`font-display text-3xl transition-[color,transform] duration-300 sm:text-6xl ${hover === i ? "translate-x-3 text-brick-light" : ""}`}>
+                {s.title}
+              </span>
+              <span className="ml-auto hidden text-sm text-cream/50 lg:block">{s.short}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {/* Floating photo that follows the cursor (mouse only) */}
+      <div
+        className="pointer-events-none absolute z-10 hidden h-64 w-52 overflow-hidden rounded-2xl shadow-2xl transition-opacity duration-300 sm:block"
+        style={{ left: pos.x + 24, top: pos.y - 128, opacity: hover === null ? 0 : 1, transform: `rotate(${hover === null ? 0 : -4}deg)` }}
+        aria-hidden="true"
+      >
+        {SERVICES.map((s, i) => (
+          <Image key={s.slug} src={s.image.src} alt="" fill sizes="208px" className={`object-cover transition-opacity duration-300 ${hover === i ? "opacity-100" : "opacity-0"}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 5. Step-by-step estimate form ---------- */
+const ROOMS = ["Kitchen", "Bathroom", "Basement", "Deck / porch", "Interior", "Exterior", "Restoration", "Not sure yet"];
+const SIZES = [
+  ["Small update", "Paint, fixtures, repairs"],
+  ["Remodel", "New cabinets, tile, counters"],
+  ["Full renovation", "Down to the studs"],
+];
+
+export function IdeaStepForm() {
+  const [step, setStep] = useState(0);
+  const [rooms, setRooms] = useState<string[]>([]);
+  const [size, setSize] = useState<number | null>(null);
+  const labels = ["Your project", "Size", "Your details"];
+  return (
+    <div className="overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_80px_-40px_rgba(0,0,0,0.35)]">
+      <div className="flex items-center gap-3 border-b border-line px-6 py-5 sm:px-10">
+        {labels.map((l, i) => (
+          <span key={l} className="flex flex-1 items-center gap-2 text-xs sm:text-sm">
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${i <= step ? "bg-brick text-white" : "bg-sand text-muted"}`}>{i + 1}</span>
+            <span className={`hidden sm:inline ${i === step ? "font-semibold" : "text-muted"}`}>{l}</span>
+            {i < 2 && <span className={`h-px flex-1 ${i < step ? "bg-brick" : "bg-line"}`} />}
+          </span>
+        ))}
+      </div>
+      <div className="p-6 sm:p-10">
+        {step === 0 && (
+          <>
+            <p className="font-display text-3xl">What would you like to build?</p>
+            <p className="mt-1 text-sm text-muted">Pick one or more.</p>
+            <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {ROOMS.map((r) => {
+                const on = rooms.includes(r);
+                return (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setRooms((x) => (on ? x.filter((y) => y !== r) : [...x, r]))}
+                    className={`rounded-2xl border px-4 py-4 text-left text-sm font-medium transition-colors ${on ? "border-brick bg-brick/10 text-brick-dark" : "border-line hover:border-ink"}`}
+                  >
+                    {on ? "✓ " : ""}
+                    {r}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+        {step === 1 && (
+          <>
+            <p className="font-display text-3xl">How big is the job?</p>
+            <div className="mt-6 grid gap-2 sm:grid-cols-3">
+              {SIZES.map(([t, d], i) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setSize(i)}
+                  className={`rounded-2xl border p-5 text-left transition-colors ${size === i ? "border-brick bg-brick/10" : "border-line hover:border-ink"}`}
+                >
+                  <span className="block font-semibold">{t}</span>
+                  <span className="mt-1 block text-sm text-muted">{d}</span>
+                </button>
               ))}
             </div>
-          </div>
-          <div className="mt-auto grid grid-cols-3 gap-3 pt-10">
-            {[
-              ["Estimate", "Free"],
-              ["Clean-up", "Always"],
-              ["Contact", "One crew"],
-            ].map(([k, v]) => (
-              <div key={k} className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur">
-                <p className="text-xs text-cream/60">{k}</p>
-                <p className="mt-1 text-lg font-semibold">{v}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </InView>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* B. Project planner (kovsk "how many people would you hire" slider)   */
-/* ------------------------------------------------------------------ */
-const ROOMS = ["Kitchen", "Bathroom", "Basement", "Deck / porch", "Flooring", "Painting", "Built-ins", "Exterior"];
-const SCOPES = [
-  ["Refresh", "Paint, fixtures, hardware, small fixes"],
-  ["Remodel", "New cabinets, counters, tile, lighting"],
-  ["Full renovation", "Down to the studs, new layout"],
-];
-
-export function IdeaPlanner() {
-  const [rooms, setRooms] = useState<string[]>(["Kitchen", "Bathroom"]);
-  const [scope, setScope] = useState(1);
-  const toggle = (r: string) => setRooms((x) => (x.includes(r) ? x.filter((y) => y !== r) : [...x, r]));
-  const summary = `${rooms.join(" + ") || "Not sure yet"} · ${SCOPES[scope][0]}`;
-  return (
-    <InView className="lux-rise grid overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_80px_-40px_rgba(0,0,0,0.35)] lg:grid-cols-2">
-      <div className="p-7 sm:p-10">
-        <p className="text-2xl font-semibold">What would you like to build?</p>
-        <p className="mt-2 text-muted">Pick your rooms and how big the job is. We&apos;ll bring it to your free estimate.</p>
-        <div className="mt-7 flex flex-wrap gap-2">
-          {ROOMS.map((r) => {
-            const on = rooms.includes(r);
-            return (
-              <button
-                key={r}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggle(r)}
-                className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm transition-colors ${on ? "bg-brick/10 text-brick-dark" : "bg-sand text-muted"}`}
-              >
-                <span aria-hidden="true">{on ? "✓" : "+"}</span> {r}
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-9 font-sans text-6xl font-bold leading-none text-brick">
-          {scope + 1}
-          <span className="ml-3 font-sans text-xl text-ink">{SCOPES[scope][0]}</span>
-        </p>
-        <input
-          type="range"
-          min={0}
-          max={2}
-          value={scope}
-          onChange={(e) => setScope(Number(e.target.value))}
-          aria-label="Project size"
-          className="planner-range mt-6 w-full"
-          style={{ background: `linear-gradient(90deg, #c62828 ${scope * 50}%, #eee8e0 ${scope * 50}%)` }}
-        />
-        <div className="mt-3 flex justify-between text-sm text-muted">
-          {SCOPES.map(([s]) => (
-            <span key={s}>{s}</span>
-          ))}
-        </div>
-      </div>
-      <div className="relative bg-ink p-7 text-cream sm:p-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(198,40,40,0.35),transparent_60%)]" />
-        <div className="relative">
-          <p className="text-cream/60">Your project</p>
-          <p key={summary} className="values-text mt-2 font-display text-4xl leading-tight sm:text-5xl">
-            {summary}
-          </p>
-          <p className="mt-3 text-sm text-cream/70">{SCOPES[scope][1]}</p>
-          <ul className="mt-8 space-y-3 border-t border-white/10 pt-6">
-            {["Free on-site estimate", "Materials and timeline agreed up front", "One crew from start to finish"].map((x) => (
-              <li key={x} className="flex items-center gap-3">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2e9d55]/20 text-[#5fd08a]">✓</span>
-                {x}
-              </li>
-            ))}
-          </ul>
-          <Link href={`/contact/?project=${encodeURIComponent(summary)}`} className="btn btn-red lux-shine mt-9">
-            Send this to us →
-          </Link>
-        </div>
-      </div>
-    </InView>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* C. Project cards (kovsk Projects page)                               */
-/* ------------------------------------------------------------------ */
-const CASES = [
-  { title: "Cherry & stone kitchen", tag: "Kitchen", img: "/images/kitchens/cherry-kitchen-island.jpg", side: "/images/kitchens/cherry-kitchen-gas-range.jpg" },
-  { title: "Marble & gold bath", tag: "Bathroom", img: "/images/bathrooms/gold-fixture-shower.jpg", side: "/images/bathrooms/black-vanity-marble.jpg" },
-];
-
-export function IdeaCases() {
-  return (
-    <div className="grid gap-5 md:grid-cols-2">
-      {CASES.map((c, i) => (
-        <InView key={c.title} delay={i * 150} className="lux-rise">
-          <Link href="/portfolio/" className="group block overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_80px_-40px_rgba(0,0,0,0.35)]">
-            <div className="dot-grid relative aspect-[16/11] overflow-hidden bg-ink">
-              <div className="absolute left-[8%] top-[10%] h-[80%] w-[52%] overflow-hidden rounded-2xl shadow-2xl transition-transform duration-700 group-hover:-translate-y-2">
-                <Image src={c.img} alt="" fill sizes="30vw" className="object-cover" />
-              </div>
-              <div className="absolute right-[8%] top-[22%] h-[68%] w-[34%] overflow-hidden rounded-2xl shadow-2xl transition-transform duration-700 group-hover:translate-y-2">
-                <Image src={c.side} alt="" fill sizes="20vw" className="object-cover" />
-              </div>
-              <span className="lux-label absolute bottom-4 left-5 rounded-full bg-black/60 px-3 py-1.5 text-[0.6rem] text-stone backdrop-blur">{c.tag}</span>
+          </>
+        )}
+        {step === 2 && (
+          <>
+            <p className="font-display text-3xl">Where can we reach you?</p>
+            <p className="mt-1 text-sm text-muted">
+              {rooms.join(", ") || "Your project"}
+              {size !== null ? ` · ${SIZES[size][0]}` : ""}
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <input className="field" placeholder="Your name" aria-label="Your name" />
+              <input className="field" placeholder="Phone" aria-label="Phone" />
+              <input className="field sm:col-span-2" placeholder="City" aria-label="City" />
             </div>
-            <div className="flex items-center justify-between p-6 sm:p-8">
-              <div>
-                <p className="text-2xl font-semibold">{c.title}</p>
-                <p className="text-muted">View project</p>
-              </div>
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sand transition-colors group-hover:bg-brick group-hover:text-white">→</span>
-            </div>
-          </Link>
-        </InView>
-      ))}
+          </>
+        )}
+        <div className="mt-8 flex items-center justify-between">
+          <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} className={`text-sm font-medium underline ${step === 0 ? "invisible" : ""}`}>
+            Back
+          </button>
+          {step < 2 ? (
+            <button type="button" onClick={() => setStep((s) => s + 1)} className="btn btn-dark">
+              Next →
+            </button>
+          ) : (
+            <button type="button" onClick={() => setStep(0)} className="btn btn-red">
+              Send request (preview)
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* D. Moving strip (kovsk "brands we've worked with")                   */
-/* ------------------------------------------------------------------ */
-const WORDS = ["Kitchens", "Bathrooms", "Basements", "Decks", "Tile", "Flooring", "Painting", "Built-ins", "Closets", "Framing", "Drywall", "Additions"];
-
-export function IdeaStrip() {
-  const row = (
-    <div className="flex shrink-0 items-center gap-10 pr-10">
-      {WORDS.map((w) => (
-        <span key={w} className="flex items-center gap-10">
-          <span className="font-display text-5xl italic text-ink/80 sm:text-7xl">{w}</span>
-          <span className="text-2xl text-brick" aria-hidden="true">✦</span>
+/* ---------- 6. Founder quote band ---------- */
+export function IdeaFounderQuote() {
+  return (
+    <InView className="lux-rise grid overflow-hidden rounded-[2rem] bg-ink text-cream lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="relative aspect-[4/3] lg:aspect-auto">
+        <Image src="/images/story/family-early-days.jpg" alt="The founder with family in the early days" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+      </div>
+      <div className="flex flex-col justify-center p-8 sm:p-14">
+        <span className="font-display text-8xl leading-none text-brick-light" aria-hidden="true">
+          &ldquo;
         </span>
-      ))}
-    </div>
-  );
-  return (
-    <div className="overflow-hidden border-y border-line py-8">
-      <p className="mb-6 text-center text-muted">Everything we build, under one roof</p>
-      <div className="strip-track flex w-max">
-        {row}
-        <div aria-hidden="true" className="flex">
-          {row}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* E. Closing call to action (kovsk "Start with one conversation")      */
-/* ------------------------------------------------------------------ */
-export function IdeaFinalCta() {
-  return (
-    <InView className="lux-rise relative overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-center text-cream sm:px-10 sm:py-24">
-      <div className="dot-grid absolute inset-0" />
-      <div className="absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-brick/30 blur-[100px]" />
-      <div className="relative">
-        <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm">
-          <span className="h-2 w-2 rounded-full bg-[#34c759]" /> Free estimates across Georgia
-        </p>
-        <h2 className="mt-8 font-display text-5xl leading-[1.02] sm:text-8xl">
-          Start with
-          <br />
-          <span className="mt-2 inline-block rounded-2xl bg-brick px-5 pb-2">
-            <em>one phone call.</em>
-          </span>
-        </h2>
-        <p className="mx-auto mt-8 max-w-lg text-cream/70">Tell us about your project. We&apos;ll come out, take a look, and give you an honest price.</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          {SITE.phones.map((ph) => (
-            <a key={ph.href} href={ph.href} className="btn btn-glass">
-              {ph.label}
-            </a>
-          ))}
-          <Link href="/contact/" className="btn btn-red lux-shine">
-            Request an estimate
-          </Link>
-        </div>
+        <blockquote className="-mt-6 font-display text-3xl leading-snug sm:text-4xl">
+          My wife and my children were, and still are, <em className="text-brick-light">the reason I never gave up.</em>
+        </blockquote>
+        <p className="lux-label mt-8 text-stone">The founder · {SITE.name}</p>
+        <Link href="/about/" className="tap lux-label mt-6 self-start border-b border-cream/60 pb-1">
+          Read our story
+        </Link>
       </div>
     </InView>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* F. Floating call button on phones (kovsk "Talk with our team" pill)  */
-/* ------------------------------------------------------------------ */
-export function IdeaFloatingCall() {
+/* ---------- 7. Oversized footer name ---------- */
+export function IdeaBigFooter() {
   return (
-    <div className="mx-auto w-full max-w-sm rounded-[2.5rem] border-8 border-ink bg-cream p-3 shadow-2xl">
-      <div className="relative h-[26rem] overflow-hidden rounded-[1.8rem] bg-sand">
-        <Image src="/images/bathrooms/freestanding-tub-window.jpg" alt="" fill sizes="24rem" className="object-cover opacity-80" />
-        <div className="absolute inset-x-3 bottom-3 flex items-center gap-2 rounded-full bg-ink/90 p-1.5 text-cream shadow-2xl backdrop-blur">
-          <a href={SITE.phones[0].href} className="flex flex-1 items-center gap-2 rounded-full px-3 py-2 text-sm">
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
-              </svg>
-              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-ink bg-[#34c759]" />
-            </span>
-            Call us
-          </a>
-          <Link href="/contact/" className="rounded-full bg-brick px-4 py-2.5 text-sm font-semibold">
-            Free estimate
-          </Link>
+    <div className="overflow-hidden rounded-[2rem] bg-ink text-cream">
+      <div className="flex flex-wrap items-start justify-between gap-6 px-6 pt-10 sm:px-10">
+        <div className="flex items-center gap-3">
+          <Mark className="h-10 w-auto" />
+          <p className="font-display text-xl italic text-cream/75">Building homes, creating dreams.</p>
         </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/75">
+          {["Services", "Portfolio", "About", "Contact"].map((l) => (
+            <span key={l}>{l}</span>
+          ))}
+        </div>
+        <div className="text-sm">
+          {SITE.phones.map((p) => (
+            <p key={p.href}>{p.label}</p>
+          ))}
+        </div>
+      </div>
+      <p
+        className="select-none px-4 pb-2 pt-8 text-center font-sans font-bold leading-[0.8] tracking-[-0.02em] text-transparent [-webkit-text-stroke:1px_rgba(216,194,164,0.45)]"
+        style={{ fontSize: "clamp(4rem, 21vw, 19rem)" }}
+        aria-hidden="true"
+      >
+        RAMZEF
+      </p>
+      <div className="flex justify-between border-t border-white/10 px-6 py-4 text-xs text-cream/60 sm:px-10">
+        <span>
+          © {new Date().getFullYear()} {SITE.name} LLC
+        </span>
+        <span>{SITE.areaShort}</span>
       </div>
     </div>
   );

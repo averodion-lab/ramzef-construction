@@ -51,7 +51,7 @@ export default function Services() {
                 )}
               </div>
               <InView className="lux-rise">
-                <p className="font-display text-6xl italic text-brick">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-display text-6xl italic text-muted">{String(i + 1).padStart(2, "0")}</p>
                 <h2 className="mt-4 font-display text-5xl leading-[1.05] sm:text-6xl">
                   <Link href={serviceUrl(s)} className="hover:text-brick">
                     {s.title}
@@ -62,7 +62,7 @@ export default function Services() {
                 <ul className="mt-8 space-y-3 border-t border-line pt-6">
                   {s.points.map((pt) => (
                     <li key={pt} className="flex items-center gap-4 text-sm">
-                      <span className="h-px w-6 bg-brick" aria-hidden="true" />
+                      <span className="h-px w-6 bg-ink" aria-hidden="true" />
                       {pt}
                     </li>
                   ))}

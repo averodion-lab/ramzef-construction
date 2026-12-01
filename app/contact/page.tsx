@@ -29,7 +29,7 @@ export default function Contact() {
 
       <section className="mx-auto grid max-w-7xl gap-14 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <InView className="lux-rise">
-          <p className="lux-label text-brick">Reach us</p>
+          <p className="lux-label text-muted">Reach us</p>
           <h2 className="mt-5 font-display text-5xl leading-[1.05]">
             A free estimate, <em>no pressure.</em>
           </h2>

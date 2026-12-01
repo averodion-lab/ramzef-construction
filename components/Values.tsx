@@ -33,7 +33,7 @@ export default function Values() {
       <InView className="values relative w-full max-w-3xl">
         <p className="lux-label lux-rise text-stone">Our promise</p>
         <h2 className="lux-rise mt-5 font-display text-5xl leading-tight sm:text-7xl">
-          Built on <em className="text-brick-light">four things.</em>
+          Built on <em className="text-stone">four things.</em>
         </h2>
         <p className="lux-rise mt-4 text-cream/80">Unmatched craftsmanship and attention to detail, on every job.</p>
 
@@ -45,8 +45,8 @@ export default function Values() {
               const on = i === current;
               return (
                 <g key={pt.name} transform={`translate(${(R * Math.cos(a)).toFixed(2)} ${(R * Math.sin(a)).toFixed(2)})`}>
-                  {on && <circle r="11" fill="none" stroke="#e53935" strokeOpacity="0.7" className="values-pulse" />}
-                  <circle r={on ? 5 : 3.5} fill={on ? "#e53935" : "#f7f4ef"} className="transition-all duration-500" />
+                  {on && <circle r="11" fill="none" stroke="#d8c2a4" strokeOpacity="0.7" className="values-pulse" />}
+                  <circle r={on ? 5 : 3.5} fill={on ? "#d8c2a4" : "#f7f4ef"} className="transition-all duration-500" />
                 </g>
               );
             })}
@@ -66,7 +66,7 @@ export default function Values() {
                 onBlur={() => setPicked(null)}
                 onClick={() => setPicked(i)}
                 className={`lux-label absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-2 py-3 font-semibold transition-[opacity,color] duration-500 [text-shadow:0_1px_10px_rgba(0,0,0,0.75)] ${
-                  i === current ? "text-brick-light opacity-100" : "text-cream opacity-90"
+                  i === current ? "text-stone opacity-100" : "text-cream opacity-90"
                 }`}
                 style={{ left: `${x.toFixed(2)}%`, top: `${y.toFixed(2)}%` }}
               >

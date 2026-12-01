@@ -62,7 +62,7 @@ export default function WhatWeDo() {
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-20">
         <InView className="lux-rise flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="lux-label text-brick">What we do</p>
+            <p className="lux-label text-muted">What we do</p>
             <h2 className="mt-4 font-display text-4xl leading-tight sm:mt-5 sm:text-6xl">
               One crew, <em>every room.</em>
             </h2>
@@ -76,7 +76,7 @@ export default function WhatWeDo() {
           {ITEMS.map((it, i) => (
             <InView as="li" key={it.title} delay={(i % 4) * 100} className="lux-rise">
               <Link href={it.href} className="group block border-t border-line pt-4 sm:pt-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brick/10 text-brick transition-colors duration-300 group-hover:bg-brick group-hover:text-white sm:h-14 sm:w-14 sm:rounded-2xl">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-muted transition-colors duration-300 group-hover:bg-brick group-hover:text-white sm:h-14 sm:w-14 sm:rounded-2xl">
                   <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {it.icon}
                   </svg>
