@@ -98,6 +98,7 @@ export const businessLd = {
     "Family-owned home remodeling contractor serving the Atlanta metro, North Georgia and South Georgia: kitchens, bathrooms, basements, decks, interiors and historic restoration.",
   telephone: SITE.phones[0].href.replace("tel:", ""),
   email: SITE.email,
+  sameAs: SITE.social.map((s) => s.href),
   contactPoint: SITE.phones.map((ph) => ({
     "@type": "ContactPoint",
     telephone: ph.href.replace("tel:", ""),

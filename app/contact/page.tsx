@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import Social from "@/components/Social";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, OG, pageMeta } from "@/lib/seo";
@@ -63,6 +64,12 @@ export default function Contact() {
             <div className="border-t border-line pt-6">
               <dt className="lux-label text-muted">Service area</dt>
               <dd className="mt-2 text-lg">{SITE.area}</dd>
+            </div>
+            <div className="border-t border-line pt-6">
+              <dt className="lux-label text-muted">Follow our work</dt>
+              <dd className="mt-4">
+                <Social tone="light" />
+              </dd>
             </div>
           </dl>
 

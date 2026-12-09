@@ -13,6 +13,13 @@ export const SITE = {
   email: "ramzefconstruction@gmail.com",
   area: "Atlanta Metropolitan Area, North Georgia and South Georgia",
   areaShort: "Atlanta · North Georgia · South Georgia",
+  /** Official profiles. Shown as icons in the footer and on the contact page,
+   *  and listed as sameAs in the business structured data. */
+  social: [
+    { name: "Facebook", href: "https://www.facebook.com/Ramzefconstructionllc" },
+    { name: "Instagram", href: "https://www.instagram.com/ramzefconstruction/" },
+    { name: "Google", href: "https://www.google.com/search?kgmid=/g/11z9tw8r2b&q=Ramzef+Construction+LLC" },
+  ],
 };
 
 export const NAV = [

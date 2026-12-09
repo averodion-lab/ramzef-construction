@@ -1,7 +1,9 @@
 import InView from "./motion/InView";
 import ReviewRail from "./ReviewRail";
 import TwoTone from "./motion/TwoTone";
-import { REVIEWS, type Review } from "@/lib/site";
+import { REVIEWS, SITE, type Review } from "@/lib/site";
+
+const GOOGLE = SITE.social.find((s) => s.name === "Google");
 
 function Stars({ className = "" }: { className?: string }) {
   return (
@@ -54,9 +56,21 @@ export default function Testimonials() {
           </p>
           <TwoTone first="Our clients" second="say it best." className="mt-5 text-5xl sm:text-7xl" />
         </div>
-        <p className="max-w-sm leading-relaxed text-muted">
-          Many of our clients have trusted us for over a decade, with project after project. In their own words:
-        </p>
+        <div className="max-w-sm">
+          <p className="leading-relaxed text-muted">
+            Many of our clients have trusted us for over a decade, with project after project. In their own words:
+          </p>
+          {GOOGLE && (
+            <a
+              href={GOOGLE.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 border-b border-current pb-1 text-sm font-semibold transition-colors hover:text-brick"
+            >
+              <GoogleG /> See all our reviews on Google
+            </a>
+          )}
+        </div>
       </InView>
 
       <div className="mt-12">

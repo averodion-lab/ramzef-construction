@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mark } from "@/components/Logo";
+import Social from "@/components/Social";
 import { NAV, SERVICES, serviceUrl, SITE } from "@/lib/site";
 
 const LINKS = [{ href: "/", label: "Home" }, ...NAV];
@@ -38,7 +39,8 @@ export default function Footer() {
         <a href={`mailto:${SITE.email}`} className="mt-3 inline-block py-1 text-sm text-cream/75">
           {SITE.email}
         </a>
-        <p className="mt-3 text-[0.65rem] uppercase tracking-[0.16em] text-cream/60">{SITE.areaShort}</p>
+        <Social className="mt-5 justify-center" />
+        <p className="mt-5 text-[0.65rem] uppercase tracking-[0.16em] text-cream/60">{SITE.areaShort}</p>
       </div>
 
       {/* Computers */}
@@ -94,6 +96,7 @@ export default function Footer() {
             </li>
             <li className="text-cream/60">{SITE.area}</li>
           </ul>
+          <Social className="mt-6" />
         </div>
       </div>
 
