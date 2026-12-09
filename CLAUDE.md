@@ -28,9 +28,15 @@ Run all three checks before saying work is done. For anything visual, check it i
 
 Live at https://averodion-lab.github.io/ramzef-construction/. Pushing to `main` deploys via GitHub Actions. Files outside `<Image>` (videos, posters) must get the base path: see `asset()` in `components/Showreel.tsx`.
 
+**Switching to the real domain** (GitHub Pages): set the repo variable `SITE_DOMAIN` (e.g. `gh variable set SITE_DOMAIN --body ramzefconstructionllc.com`). The workflow then builds with no base path, `NEXT_PUBLIC_SITE_URL=https://<domain>`, `NEXT_PUBLIC_INDEXABLE=true`, and writes `out/CNAME`. Also set the custom domain in the repo's Pages settings and point DNS at GitHub Pages (A records 185.199.108-111.153, `www` CNAME to averodion-lab.github.io). Don't set `SITE_DOMAIN` before DNS is ready, or the preview redirects to a domain that doesn't answer. Optional variables `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` add the Search Console / Bing ownership tags. `public/faq/` and `public/reviews/` forward the old WordPress addresses to the home page sections.
+
 ## SEO
 
 Each service has its own page (`app/services/[slug]/page.tsx`, content in `SERVICES`). Never add a fact to a service page that the owner hasn't confirmed (prices, timelines, warranties, licenses, permits). Use `pageMeta()` from `lib/seo.ts` for every new page's metadata, add the page to `app/sitemap.ts`, and keep one keyword-bearing `<h1>` per page. Titles stay under about 60 characters, descriptions about 150. The preview is `noindex` on purpose; indexing is switched on with `NEXT_PUBLIC_INDEXABLE=true` only on the real domain. Never add review stars (aggregateRating) to the business schema: Google treats self-published review markup as spam.
+
+## Blog
+
+Posts live in `lib/blog.ts` (`POSTS`) and render at `/blog/<slug>/` with BlogPosting structured data. Each post links to its service page and has a mid-article estimate prompt. To add one: add it to `POSTS`, add an OG line to `scripts/og-images.mjs` (`blog-<slug>`) and run it. Same rule as the service pages: general advice only, no invented numbers, prices or claims about Ramzef.
 
 ## Conventions
 
@@ -52,13 +58,19 @@ Each service has its own page (`app/services/[slug]/page.tsx`, content in `SERVI
 - The owner removed the big dark service cards and the featured-restoration section from the home page; "What we do" is now a compact icon list (`WhatWeDo`). The late-1800s restoration lives in the portfolio (category `restoration`) and the showreel. The owner calls it a big, hard project; photos IMG_3107 (during) and IMG_3826 (after), videos IMG_3819 and IMG_3829.
 
 - Reviews in `REVIEWS` are real Google reviews pasted by the owner (Nov 2026). Never invent or edit their meaning; shortening at a sentence boundary is fine. The owner ("Emmanuel", also called "Manny" or "Manuel" in reviews) runs the crew.
+- The About page has no values circle (owner removed it there; it stays on the home page).
 - From the kovsk ideas preview (`/design-ideas/`), the owner picked **A, the project timeline card** (`ProcessCard`, now the home "How it works"). Ideas B–F are not approved yet; show new ideas on that preview page first and wait for the owner's pick.
 - No video at the top of the home page: the owner prefers the old site's deck photo there.
+
+## SEO notes
+
+Every page passes `keywords` to `pageMeta()` (services: `keywords` in `SERVICES`; posts: `keywords` in `POSTS`); `BASE_KEYWORDS` in `lib/seo.ts` are added to all. Blog posts use `article` for Open Graph. Layout adds geo tags (US-GA, Atlanta), verification tags from env, `app/manifest.ts` and `app/apple-icon.png`. Service pages link to their blog posts. With the company name, `<title>` must stay under ~60 characters: page titles ≤ ~38.
 
 ## Open questions for the owner
 
 - May the old site's hero photo be used (license)?
-- Contact form sends via FormSubmit to the business Gmail; the owner must click FormSubmit's one-time activation email after the first live submission.
+- Contact form sends via FormSubmit to the business Gmail. A test on 2026-12-09 returned "This form needs Activation": the activation email was sent to ramzefconstruction@gmail.com and must be clicked. After the domain switch, send one test request and check for another activation email.
+- The owner removed the (678) 736-0315 number (2026-12-09); the only phone is (678) 525-1010.
 - The owner declined the floating mobile call button (idea F).
 - Hosting and the domain switch from WordPress have not been decided.
 

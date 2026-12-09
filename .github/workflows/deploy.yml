@@ -33,14 +33,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Two modes, switched by the repository variable SITE_DOMAIN
+      # (Settings → Secrets and variables → Actions → Variables):
+      # - not set: preview at averodion-lab.github.io/ramzef-construction, hidden from Google
+      # - set (e.g. ramzefconstructionllc.com): served from that domain, indexable, with a CNAME file
+      # Optional variables GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION add the ownership tags.
       - name: Build static site
         env:
-          NEXT_PUBLIC_BASE_PATH: /ramzef-construction
-          # Preview address; stays out of Google (no NEXT_PUBLIC_INDEXABLE) until the real domain is live.
-          NEXT_PUBLIC_SITE_URL: https://averodion-lab.github.io/ramzef-construction
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.SITE_DOMAIN == '' && '/ramzef-construction' || '' }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_DOMAIN != '' && format('https://{0}', vars.SITE_DOMAIN) || 'https://averodion-lab.github.io/ramzef-construction' }}
+          NEXT_PUBLIC_INDEXABLE: ${{ vars.SITE_DOMAIN != '' && 'true' || 'false' }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
         run: |
           npm run build
           touch out/.nojekyll
+          if [ -n "$SITE_DOMAIN" ]; then echo "$SITE_DOMAIN" > out/CNAME; fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

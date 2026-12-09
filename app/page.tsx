@@ -19,7 +19,7 @@ import RollingNumber from "@/components/motion/RollingNumber";
 import StepInside from "@/components/motion/StepInside";
 import TwoTone from "@/components/motion/TwoTone";
 import { faqLd, OG, pageMeta } from "@/lib/seo";
-import { FAQ, REEL, SITE } from "@/lib/site";
+import { FAQ, REEL, REVIEWS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: `Home Remodeling in Atlanta, GA | ${SITE.name}`,
@@ -27,6 +27,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "Family-owned contractor remodeling kitchens, bathrooms, basements and decks in Atlanta, North & South Georgia. See real projects. Free estimates.",
   path: "/",
+  keywords: ["kitchen remodeling Atlanta", "bathroom remodeling Atlanta", "basement finishing Atlanta", "deck builder Atlanta", "home remodeling contractor near me"],
   image: OG.home,
 });
 
@@ -71,6 +72,24 @@ function Hero() {
             See our work
           </Link>
         </div>
+        {/* Trust line: only facts that are already confirmed (real reviews, family business, free estimates). */}
+        <a
+          href="#reviews"
+          className="lux-fade mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-cream/85 transition-colors hover:text-cream"
+          style={{ animationDelay: "1.1s" }}
+        >
+          <span className="flex gap-0.5 text-[#f4b400]" aria-hidden="true">
+            {Array.from({ length: 5 }, (_, i) => (
+              <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />
+              </svg>
+            ))}
+          </span>
+          <span>
+            <strong className="font-semibold text-cream">{REVIEWS.length} five-star Google reviews</strong>
+            <span className="text-cream/50"> · </span><span className="whitespace-nowrap">Family-owned</span><span className="text-cream/50"> · </span><span className="whitespace-nowrap">Free estimates</span>
+          </span>
+        </a>
       </div>
       <div className="lux-cue absolute bottom-6 right-10 hidden h-14 w-px bg-white/60 sm:block" />
     </section>

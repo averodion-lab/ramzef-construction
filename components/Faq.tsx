@@ -16,7 +16,7 @@ export default function Faq({
   second?: string;
 }) {
   return (
-    <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+    <section id="faq" className="scroll-mt-20 mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
       <InView className="lux-rise">
         <p className="lux-label text-muted">FAQ</p>
         <TwoTone first={first} second={second} className="mt-5 text-5xl sm:text-6xl" />

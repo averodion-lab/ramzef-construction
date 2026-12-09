@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, OG, pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
-import Values from "@/components/Values";
 import InView from "@/components/motion/InView";
 import LitStatement from "@/components/motion/LitStatement";
 
@@ -14,6 +13,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "Ramzef Construction is a family-owned remodeling company in Georgia, built on hard work, integrity and love for family. Meet the family behind the work.",
   path: "/about/",
+  keywords: ["family-owned contractor Georgia", "local remodeling company Atlanta", "about Ramzef Construction"],
   image: OG.about,
 });
 
@@ -90,7 +90,6 @@ export default function About() {
         </div>
       </section>
 
-      <Values />
       <CtaBand image="/images/kitchens/walnut-waterfall-island.jpg" />
     </>
   );

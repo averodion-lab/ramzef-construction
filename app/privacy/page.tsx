@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMeta({
   title: "Privacy Policy",
   description: `How ${SITE.name} handles the information you share through this website and the estimate form.`,
   path: "/privacy/",
+  keywords: [],
 });
 
 const UPDATED = "November 29, 2026";

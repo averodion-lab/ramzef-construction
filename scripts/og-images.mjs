@@ -15,7 +15,7 @@ const PAGES = [
   ["services", "images/kitchens/white-kitchen-navy-island.jpg", "Remodeling Services", "Kitchens, bathrooms, basements, decks and more"],
   ["portfolio", "images/bathrooms/black-vanity-marble.jpg", "Our Projects", "Real homes we remodeled across Georgia"],
   ["about", "images/interiors/vaulted-beam-dining.jpg", "A Family Business", "Building homes, creating dreams"],
-  ["contact", "images/kitchens/cherry-kitchen-island.jpg", "Get a Free Estimate", "(678) 736-0315 · (678) 525-1010"],
+  ["contact", "images/kitchens/cherry-kitchen-island.jpg", "Get a Free Estimate", "Call (678) 525-1010"],
   // One per service page (/services/<slug>/), named service-<slug>.
   ["service-kitchen-remodeling", "images/kitchens/walnut-waterfall-island.jpg", "Kitchen Remodeling", "Cabinets, islands, stone counters and lighting"],
   ["service-bathroom-remodeling", "images/bathrooms/gold-fixture-shower.jpg", "Bathroom Remodeling", "Walk-in showers, tubs, vanities and tile"],
@@ -24,6 +24,11 @@ const PAGES = [
   ["service-interior-remodeling", "images/interiors/vaulted-beam-dining.jpg", "Interior Remodeling", "Open plans, ceilings, floors and built-ins"],
   ["service-exterior-remodeling", "images/exterior/after-house.jpg", "Exteriors & Additions", "Exterior paint, siding, garage doors and sheds"],
   ["service-historic-restoration", "images/restoration/after-built-in-cabinets.jpg", "Historic Restoration", "Older homes brought back with care"],
+  // Blog index and one per post (/blog/<slug>/), named blog-<slug>.
+  ["blog", "images/interiors/open-plan-living.jpg", "Remodeling Blog", "Advice for Georgia homeowners"],
+  ["blog-how-historic-restoration-adds-value", "images/restoration/after-built-in-cabinets.jpg", "Restoration Adds Value", "Keep the character, fix what's hidden"],
+  ["blog-how-a-deck-adds-value", "images/outdoor/deck-stairs-step-lights.jpg", "How a Deck Adds Value", "More living space, built for Georgia weather"],
+  ["blog-planning-a-remodel-checklist", "images/kitchens/white-kitchen-navy-island.jpg", "Planning a Remodel?", "8 things to decide before your estimate"],
 ];
 
 for (const [name, src, title, line] of PAGES) {

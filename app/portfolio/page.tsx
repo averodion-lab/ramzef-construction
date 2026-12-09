@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "Real kitchens, bathrooms, basements, decks and a late-1800s home restoration by Ramzef Construction in Georgia. Before and after photos and videos.",
   path: "/portfolio/",
+  keywords: ["remodeling portfolio Atlanta", "kitchen remodel photos", "bathroom before and after", "basement finishing ideas", "deck ideas Georgia"],
   image: OG.portfolio,
 });
 

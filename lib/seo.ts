@@ -29,27 +29,48 @@ export const OG = {
   contact: "/og/contact.jpg",
 };
 
-/** Per-page metadata: title, description, canonical link and link preview. */
+/** Search phrases the whole site is about. Google ignores the keywords tag,
+ *  but Bing and other engines still read it, and it documents the targets. */
+export const BASE_KEYWORDS = [
+  "home remodeling Atlanta",
+  "remodeling contractor Atlanta GA",
+  "home renovation Georgia",
+  "general contractor North Georgia",
+  "family-owned remodeling company",
+  "free remodeling estimate",
+  SITE.name,
+];
+
+/** Per-page metadata: title, description, keywords, canonical link and link preview. */
 export function pageMeta({
   title,
   description,
   path,
   image = OG.home,
   absoluteTitle = false,
+  keywords = [],
+  article,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
   absoluteTitle?: boolean;
+  /** Page-specific search phrases, listed before the site-wide ones. */
+  keywords?: string[];
+  /** For blog posts: shown to link previews as an article with its date. */
+  article?: { published: string; section: string };
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
+    keywords: [...new Set([...keywords, ...BASE_KEYWORDS])],
     alternates: { canonical: abs(path) },
     openGraph: {
-      type: "website",
+      ...(article
+        ? { type: "article" as const, publishedTime: article.published, section: article.section, authors: [SITE.name] }
+        : { type: "website" as const }),
       siteName: SITE.name,
       locale: "en_US",
       url: abs(path),
@@ -75,7 +96,7 @@ export const businessLd = {
   slogan: SITE.tagline,
   description:
     "Family-owned home remodeling contractor serving the Atlanta metro, North Georgia and South Georgia: kitchens, bathrooms, basements, decks, interiors and historic restoration.",
-  telephone: "+1-678-736-0315",
+  telephone: SITE.phones[0].href.replace("tel:", ""),
   email: SITE.email,
   contactPoint: SITE.phones.map((ph) => ({
     "@type": "ContactPoint",

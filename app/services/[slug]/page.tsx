@@ -11,6 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import InView from "@/components/motion/InView";
 import { PAIRS } from "@/lib/before-after";
+import { POSTS, postUrl } from "@/lib/blog";
 import { abs, breadcrumbLd, BUSINESS_ID, faqLd, pageMeta } from "@/lib/seo";
 import { CATEGORY_LABEL, PHOTOS, REVIEWS, SERVICES, serviceUrl, SITE, VIDEOS } from "@/lib/site";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) return {};
-  return pageMeta({ title: s.seoTitle, description: s.seoDescription, path: serviceUrl(s), image: `/og/service-${s.slug}.jpg` });
+  return pageMeta({ title: s.seoTitle, description: s.seoDescription, path: serviceUrl(s), image: `/og/service-${s.slug}.jpg`, keywords: s.keywords });
 }
 
 const STEPS = [
@@ -59,6 +60,7 @@ export default async function ServicePage({ params }: Props) {
   const reviews = s.reviews.map((n) => REVIEWS.find((r) => r.name === n)).filter((r) => r !== undefined);
   const others = SERVICES.filter((x) => x.slug !== s.slug);
   const url = serviceUrl(s);
+  const posts = POSTS.filter((p) => p.service.href === url);
 
   const serviceLd = {
     "@context": "https://schema.org",
@@ -294,6 +296,20 @@ export default async function ServicePage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {posts.length > 0 && (
+            <>
+              <p className="lux-label mt-10 text-muted">From our blog</p>
+              <ul className="mt-4 space-y-2">
+                {posts.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={postUrl(p)} className="font-display text-2xl underline decoration-line underline-offset-4 transition-colors hover:text-brick">
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </section>
 

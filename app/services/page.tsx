@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "Kitchen remodeling, bathroom renovation, basement finishing, decks, interiors and exteriors by one family-owned crew across the Atlanta metro and Georgia.",
   path: "/services/",
+  keywords: ["remodeling services Atlanta", "kitchen and bathroom remodeling", "basement finishing and decks Georgia", "interior and exterior remodeling"],
   image: OG.services,
 });
 

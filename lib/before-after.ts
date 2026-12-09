@@ -6,6 +6,22 @@ export type Pair = { tab: string; category: Category; before: string; after: str
  *  matching before and after photos (same spot, similar angle). */
 export const PAIRS: Pair[] = [
   {
+    tab: "Spa bath: room",
+    category: "bathrooms",
+    before: "/images/before-after/spa-bath-room-before.jpg",
+    after: "/images/before-after/spa-bath-room-after.jpg",
+    alt: "a primary bathroom taken down to the studs",
+    text: "Taken down to the studs and rebuilt: a walnut double vanity with lit mirrors, and a walk-in glass shower with a freestanding tub inside.",
+  },
+  {
+    tab: "Spa bath: tub",
+    category: "bathrooms",
+    before: "/images/before-after/spa-bath-tub-before.jpg",
+    after: "/images/before-after/spa-bath-tub-after.jpg",
+    alt: "the tub corner of a gutted bathroom",
+    text: "The old tub and broken floor removed, replaced with a large-format tile wet room: a rain shower and a freestanding tub behind glass.",
+  },
+  {
     tab: "Marble & gold bath",
     category: "bathrooms",
     before: "/images/before-after/bath-marble-before.jpg",

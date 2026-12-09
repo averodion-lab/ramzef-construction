@@ -34,6 +34,15 @@ export const metadata: Metadata = {
     : { index: false, follow: true },
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US", images: [{ url: abs(OG.home), width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image" },
+  publisher: SITE.name,
+  referrer: "strict-origin-when-cross-origin",
+  // Search Console / Bing Webmaster ownership codes, set at build time on the real domain.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
+  // Local-search hints: the business is in Georgia, centred on Atlanta.
+  other: { "geo.region": "US-GA", "geo.placename": "Atlanta, Georgia", "geo.position": "33.749;-84.388", ICBM: "33.749, -84.388" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -5,12 +5,20 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, OG, pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import InView from "@/components/motion/InView";
-import { SITE } from "@/lib/site";
+import { REVIEWS, SITE } from "@/lib/site";
+
+const NEXT = [
+  "We call you back to hear about your project.",
+  "We visit your home, look at the space and listen to what you want.",
+  "You get a free, honest estimate before any work starts. No pressure.",
+];
+const quote = REVIEWS.find((r) => r.name === "Lara M.");
 
 export const metadata: Metadata = pageMeta({
   title: "Contact Us for a Free Estimate",
-  description: `Request a free remodeling estimate in Atlanta and across Georgia. Call ${SITE.phones[0].label} or ${SITE.phones[1].label}, or send us your project.`,
+  description: `Request a free remodeling estimate in Atlanta and across Georgia. Call ${SITE.phones[0].label} or send us your project details.`,
   path: "/contact/",
+  keywords: ["free remodeling estimate Atlanta", "remodeling contractor contact", "home renovation quote Georgia"],
   image: OG.contact,
 });
 
@@ -57,6 +65,30 @@ export default function Contact() {
               <dd className="mt-2 text-lg">{SITE.area}</dd>
             </div>
           </dl>
+
+          {/* What happens after they reach out: takes the fear out of the first call. No time promises until the owner confirms them. */}
+          <div className="mt-12 border-t border-line pt-6">
+            <h3 className="lux-label text-muted">What happens next</h3>
+            <ol className="mt-6 space-y-5">
+              {NEXT.map((step, i) => (
+                <li key={step} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-cream lining-nums">
+                    {i + 1}
+                  </span>
+                  <span className="pt-1 leading-relaxed">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {quote && (
+            <figure className="mt-12 rounded-2xl bg-sand p-6">
+              <blockquote className="font-display text-xl leading-snug">&ldquo;{quote.quote}&rdquo;</blockquote>
+              <figcaption className="mt-4 text-sm text-muted">
+                <span className="font-semibold text-ink">{quote.name}</span> · Google review
+              </figcaption>
+            </figure>
+          )}
         </InView>
 
         <InView className="lux-rise bg-sand p-6 sm:p-10" delay={150}>

@@ -8,7 +8,6 @@ export const SITE = {
   tagline: "Building homes, creating dreams.",
   url: "https://ramzefconstructionllc.com",
   phones: [
-    { label: "(678) 736-0315", href: "tel:+16787360315" },
     { label: "(678) 525-1010", href: "tel:+16785251010" },
   ],
   email: "ramzefconstruction@gmail.com",
@@ -20,6 +19,7 @@ export const NAV = [
   { href: "/services/", label: "Services" },
   { href: "/portfolio/", label: "Portfolio" },
   { href: "/about/", label: "About" },
+  { href: "/blog/", label: "Blog" },
   { href: "/contact/", label: "Contact" },
 ];
 
@@ -67,6 +67,7 @@ export const PHOTOS: Photo[] = [
   p("bathrooms", "marble-shower-wide", "Marble shower with gold fixtures and a white vanity", true),
   p("bathrooms", "walk-in-shower", "Curbless walk-in shower with large-format tile"),
   p("bathrooms", "black-fixture-vanity", "Double vanity with black fixtures and a tiled shower"),
+  p("bathrooms", "walnut-vanity-lit-mirrors", "Walnut double vanity with lit mirrors beside a glass shower"),
   p("basements", "basement-kitchen-bar", "Finished basement with a kitchen bar and LED ceiling"),
   p("basements", "sauna-red-lighting", "Basement spa with an infrared sauna and glass doors", true),
   p("basements", "media-room-green-ceiling", "Dark media room with a lit tray ceiling"),
@@ -146,10 +147,39 @@ export const VIDEOS: Video[] = [
     portrait: true,
   },
   {
-    src: "/videos/vaulted-ceiling-chandelier.mp4",
-    poster: "/videos/vaulted-ceiling-chandelier.jpg",
-    title: "Vaulted dining room",
-    text: "A raised ceiling and a bay of new windows.",
+    src: "/videos/basement-walkthrough.mp4",
+    poster: "/videos/basement-walkthrough.jpg",
+    title: "Finished basement",
+    text: "Down the stairs to a bar, a lounge with a gold chandelier and a dark green room.",
+    portrait: true,
+  },
+  {
+    src: "/videos/basement-black-bar.mp4",
+    poster: "/videos/basement-black-bar.jpg",
+    title: "Basement bar",
+    text: "Black cabinets, a waterfall counter, floating shelves and pendant lights.",
+    portrait: true,
+  },
+  {
+    src: "/videos/marble-bath-gold-shower.mp4",
+    poster: "/videos/marble-bath-gold-shower.jpg",
+    title: "Marble bathroom",
+    text: "Marble-look tile floor to ceiling, a glass shower with gold fixtures and a freestanding tub.",
+    portrait: true,
+  },
+  {
+    src: "/videos/porch-under-deck.mp4",
+    poster: "/videos/porch-under-deck.jpg",
+    title: "Porch under the deck",
+    text: "A screened porch built under a second-story deck, with stairs down to the yard.",
+    portrait: true,
+  },
+  {
+    src: "/videos/open-floor-stairs.mp4",
+    poster: "/videos/open-floor-stairs.jpg",
+    title: "Open floor & stairs",
+    text: "New plank floors through an open kitchen and living area, and refinished stairs.",
+    portrait: true,
   },
 ];
 
@@ -160,10 +190,14 @@ export const REEL: { title: string; kind: string; video?: string; poster?: strin
   { kind: "Deck", title: "Covered deck at night", video: "/videos/deck-night-walkthrough.mp4", poster: "/videos/deck-night-walkthrough.jpg" },
   { kind: "Kitchen", title: "White & navy kitchen", video: "/videos/kitchen-white-navy-walkthrough.mp4", poster: "/videos/kitchen-white-navy-walkthrough.jpg" },
   { kind: "Restoration", title: "1800s home: vanity & shower", video: "/videos/restoration-bath-vanity.mp4", poster: "/videos/restoration-bath-vanity.jpg" },
-  { kind: "Interior", title: "Vaulted dining room", video: "/videos/vaulted-ceiling-chandelier.mp4", poster: "/videos/vaulted-ceiling-chandelier.jpg" },
   { kind: "Kitchen", title: "Navy farmhouse kitchen", video: "/videos/kitchen-navy-farmhouse.mp4", poster: "/videos/kitchen-navy-farmhouse.jpg" },
   { kind: "Deck", title: "Screened porch & deck", video: "/videos/screened-porch-deck-walkthrough.mp4", poster: "/videos/screened-porch-deck-walkthrough.jpg" },
   { kind: "Kitchen", title: "Cherry kitchen walkthrough", video: "/videos/kitchen-cherry-walkthrough.mp4", poster: "/videos/kitchen-cherry-walkthrough.jpg" },
+  { kind: "Basement", title: "Finished basement walkthrough", video: "/videos/basement-walkthrough.mp4", poster: "/videos/basement-walkthrough.jpg" },
+  { kind: "Bathroom", title: "Marble bathroom & gold shower", video: "/videos/marble-bath-gold-shower.mp4", poster: "/videos/marble-bath-gold-shower.jpg" },
+  { kind: "Basement", title: "Black basement bar", video: "/videos/basement-black-bar.mp4", poster: "/videos/basement-black-bar.jpg" },
+  { kind: "Interior", title: "Open floor & stairs", video: "/videos/open-floor-stairs.mp4", poster: "/videos/open-floor-stairs.jpg" },
+  { kind: "Deck", title: "Screened porch under the deck", video: "/videos/porch-under-deck.mp4", poster: "/videos/porch-under-deck.jpg" },
 ];
 
 export type Service = {
@@ -176,6 +210,8 @@ export type Service = {
   seoTitle: string;
   /** Search description: about 150 characters. */
   seoDescription: string;
+  /** Search phrases this page targets (meta keywords). */
+  keywords: string[];
   /** Page headline: plain part, then the italic accent. */
   heading: [string, string];
   short: string;
@@ -196,6 +232,7 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "kitchen-remodeling",
+    keywords: ["kitchen remodeling Atlanta", "kitchen remodel Atlanta GA", "kitchen renovation Georgia", "custom kitchen cabinets Atlanta", "kitchen island installation", "quartz and granite countertops"],
     category: "kitchens",
     title: "Kitchen Remodeling",
     seoTitle: "Kitchen Remodeling in Atlanta, GA",
@@ -233,6 +270,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "bathroom-remodeling",
+    keywords: ["bathroom remodeling Atlanta", "bathroom remodel Atlanta GA", "walk-in shower installation", "tub to shower conversion", "master bathroom renovation Georgia", "bathroom tile contractor"],
     category: "bathrooms",
     title: "Bathroom Remodeling",
     seoTitle: "Bathroom Remodeling in Atlanta, GA",
@@ -261,10 +299,11 @@ export const SERVICES: Service[] = [
       { q: "Can I see bathrooms you've already done?", a: "Yes: the photos and before and after sliders on this page are real bathrooms we remodeled. There are more in our portfolio." },
     ],
     reviews: ["Craig G.", "Tammy J.", "Shana V."],
-    videos: [],
+    videos: ["/videos/marble-bath-gold-shower.mp4"],
   },
   {
     slug: "basement-finishing",
+    keywords: ["basement finishing Atlanta", "basement remodel Atlanta GA", "finished basement Georgia", "basement bar", "home sauna installation", "basement media room"],
     category: "basements",
     title: "Basement Finishing",
     seoTitle: "Basement Finishing in Atlanta, GA",
@@ -293,10 +332,11 @@ export const SERVICES: Service[] = [
       { q: "Can I see basements you've finished?", a: "Yes: the photos on this page are real basements we finished, including a home spa with an infrared sauna." },
     ],
     reviews: ["Marco L.", "Rich B.", "Kayla S."],
-    videos: [],
+    videos: ["/videos/basement-walkthrough.mp4", "/videos/basement-black-bar.mp4"],
   },
   {
     slug: "deck-building",
+    keywords: ["deck builder Atlanta", "deck building Atlanta GA", "composite deck installation", "screened porch builder Georgia", "deck stairs and railings", "two-story deck"],
     category: "outdoor",
     title: "Deck Building",
     seoTitle: "Deck Builder in Atlanta, GA",
@@ -325,10 +365,11 @@ export const SERVICES: Service[] = [
       { q: "Do you build screened porches?", a: "Yes: you can see one of our screened porches with composite steps and step lights on this page." },
     ],
     reviews: ["Rob B.", "Marco L.", "Brennen H."],
-    videos: ["/videos/screened-porch-deck-walkthrough.mp4", "/videos/deck-night-walkthrough.mp4"],
+    videos: ["/videos/screened-porch-deck-walkthrough.mp4", "/videos/deck-night-walkthrough.mp4", "/videos/porch-under-deck.mp4"],
   },
   {
     slug: "interior-remodeling",
+    keywords: ["interior remodeling Atlanta", "open floor plan renovation", "vaulted ceiling remodel", "flooring installation Atlanta", "built-in shelves contractor", "interior painting Georgia"],
     category: "interiors",
     title: "Interior Remodeling",
     seoTitle: "Interior Remodeling in Atlanta, GA",
@@ -357,10 +398,11 @@ export const SERVICES: Service[] = [
       { q: "Do you install flooring through the whole house?", a: "Yes, we install hardwood, plank and tile flooring room by room or across a whole level." },
     ],
     reviews: ["Melanie A.", "Craig G.", "Lara M."],
-    videos: ["/videos/vaulted-ceiling-chandelier.mp4"],
+    videos: ["/videos/open-floor-stairs.mp4"],
   },
   {
     slug: "exterior-remodeling",
+    keywords: ["exterior remodeling Atlanta", "exterior painting Atlanta GA", "siding and trim repair Georgia", "garage door replacement", "shed builder Atlanta", "home additions Georgia"],
     category: "exterior",
     title: "Exteriors & Additions",
     seoTitle: "Exterior Remodeling in Atlanta, GA",
@@ -390,6 +432,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "historic-restoration",
+    keywords: ["historic home restoration Georgia", "old house renovation Atlanta", "historic restoration contractor", "1800s home restoration", "period bathroom remodel", "historic home repair"],
     category: "restoration",
     title: "Historic Restoration",
     seoTitle: "Historic Home Restoration in Georgia",
@@ -529,7 +572,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I get started?",
-    a: "Call (678) 736-0315 or (678) 525-1010, or send the form on our contact page. We'll set up a visit at a time that works for you.",
+    a: "Call (678) 525-1010 or send the form on our contact page. We'll set up a visit at a time that works for you.",
   },
 ];
 
