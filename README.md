@@ -22,6 +22,7 @@ The website of **Ramzef Construction LLC**, a family-owned remodeling company se
 | `/contact/` | Phone, email, service area, social links, "what happens next" steps, a client quote and the estimate form |
 | `/privacy/` | Privacy policy |
 | `/faq/`, `/reviews/` | Forward the old WordPress addresses to the matching home page sections |
+| `/review/` | Forwards to Google's "write a review" form (the review card's QR code points here; not indexed) |
 | `/design-ideas/` | Private preview of design ideas (not linked, not indexed, blocked in robots.txt) |
 
 ## Run it
@@ -110,6 +111,16 @@ The estimate form (`components/ContactForm.tsx`) sends through **FormSubmit** (f
 - [ ] Confirm the home page numbers ("100% of projects finished", "6 services", "3 regions", "2 generations").
 - [ ] Owner facts for the sales points: license and insurance, years in business, number of projects, warranty, callback time, business hours.
 - [ ] Turn off Safari → Settings → Developer → "Allow JavaScript from Apple Events" (used once to set up the DNS).
+
+## Review card (marketing/review-card/)
+
+A printable card the owner hands out at the final walkthrough: QR code + "Loved your new space?" on the front, logo, thanks and phone on the back.
+
+- `review-card-print-shop.pdf`: 2 pages (front, back), 3.5 × 2 in business card with 0.125 in bleed, for Vistaprint or a local print shop.
+- `review-cards-letter-sheet.pdf`: 10 fronts on US Letter (Avery 8371-style) to print at home and cut.
+- `review-qr.png` / `review-qr.svg`: the QR code alone, for invoices, yard signs, truck magnets or texts.
+- The QR code points to **https://ramzefconstruction.com/review/**, which forwards to Google's "write a review" form (`SITE.reviewUrl` in `lib/site.ts`). If Google's link ever changes, update `SITE.reviewUrl` and the printed cards keep working.
+- Edit `card.html` / `sheet.html` and re-export with headless Chrome (`--print-to-pdf`) to change the text.
 
 ## Folders
 

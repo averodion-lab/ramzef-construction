@@ -95,7 +95,7 @@ export const businessLd = {
   image: abs(OG.home),
   slogan: SITE.tagline,
   description:
-    "Family-owned home remodeling contractor serving the Atlanta metro, North Georgia and South Georgia: kitchens, bathrooms, basements, decks, interiors and historic restoration.",
+    "Family-owned home remodeling contractor serving the Atlanta metro, North Georgia, South Georgia and the Alabama lakes: kitchens, bathrooms, basements, decks, interiors and historic restoration.",
   telephone: SITE.phones[0].href.replace("tel:", ""),
   email: SITE.email,
   sameAs: SITE.social.map((s) => s.href),
@@ -110,6 +110,7 @@ export const businessLd = {
     { "@type": "City", name: "Atlanta", containedInPlace: { "@type": "State", name: "Georgia" } },
     { "@type": "AdministrativeArea", name: "North Georgia" },
     { "@type": "AdministrativeArea", name: "South Georgia" },
+    { "@type": "State", name: "Alabama" },
     { "@type": "State", name: "Georgia" },
   ],
   knowsAbout: [...SERVICES.map((s) => s.title), "Flooring and tile", "Painting and drywall", "Built-ins and closets"],

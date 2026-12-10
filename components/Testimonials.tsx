@@ -70,6 +70,14 @@ export default function Testimonials() {
               <GoogleG /> See all our reviews on Google
             </a>
           )}
+          <a
+            href={SITE.reviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 block w-fit text-sm text-muted underline underline-offset-4 transition-colors hover:text-ink"
+          >
+            Worked with us? Leave a review
+          </a>
         </div>
       </InView>
 

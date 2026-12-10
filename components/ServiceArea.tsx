@@ -22,7 +22,7 @@ export default function ServiceArea() {
           <p className="lux-label text-stone">Where we work</p>
           <TwoTone first="Serving all" second="of Georgia." dark className="mt-5 text-5xl sm:text-7xl" />
           <p className="mt-6 max-w-md leading-relaxed text-cream/65">
-            From the Atlanta metro up into North Georgia and down through South Georgia, our crew comes to you.
+            From the Atlanta metro up into North Georgia, down through South Georgia and over to the Alabama lakes, our crew comes to you.
           </p>
           <ul className="mt-9 space-y-4">
             {SITE.phones.map((ph) => (

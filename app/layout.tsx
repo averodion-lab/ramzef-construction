@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(new URL(SITE_URL).origin),
   title: { default: `Home Remodeling in Atlanta, GA | ${SITE.name}`, template: `%s | ${SITE.name}` },
   description:
-    "Family-owned remodeling contractor for kitchens, bathrooms, basements and decks in the Atlanta metro, North and South Georgia. Real projects, free estimates.",
+    "Family-owned remodeling contractor for kitchens, bathrooms, basements and decks in the Atlanta metro, North and South Georgia and the Alabama lakes. Free estimates.",
   applicationName: SITE.name,
   authors: [{ name: SITE.name }],
   creator: SITE.name,

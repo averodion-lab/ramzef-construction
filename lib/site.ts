@@ -11,12 +11,16 @@ export const SITE = {
     { label: "(678) 525-1010", href: "tel:+16785251010" },
   ],
   email: "ramzefconstruction@gmail.com",
-  area: "Atlanta Metropolitan Area, North Georgia and South Georgia",
-  areaShort: "Atlanta · North Georgia · South Georgia",
+  area: "Atlanta Metropolitan Area, North Georgia, South Georgia and the Alabama lakes",
+  areaShort: "Atlanta · North & South Georgia · Alabama lakes",
   /** Review count shown on the Google Business Profile (all 5 stars, checked
    *  2026-12-09). Update it when the count on Google changes; REVIEWS only
    *  holds the ones whose text we show. */
   googleReviewCount: 17,
+  /** Google's "write a review" link for the business profile. The site's
+   *  /review/ page forwards here, and the printed review card's QR code points
+   *  at /review/, so if this link ever changes only this line needs updating. */
+  reviewUrl: "https://g.page/r/CXF2lM0XjrctEBM/review",
   /** Official profiles. Shown as icons in the footer and on the contact page,
    *  and listed as sameAs in the business structured data. */
   social: [
@@ -571,7 +575,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Where do you work?",
-    a: "Across the Atlanta metropolitan area, North Georgia and South Georgia. Not sure if you're in range? Just call and ask.",
+    a: "Across the Atlanta metropolitan area, North Georgia and South Georgia, plus lake homes in Alabama. Not sure if you're in range? Just call and ask.",
   },
   {
     q: "What kind of projects do you take on?",
