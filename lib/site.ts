@@ -13,6 +13,10 @@ export const SITE = {
   email: "ramzefconstruction@gmail.com",
   area: "Atlanta Metropolitan Area, North Georgia and South Georgia",
   areaShort: "Atlanta · North Georgia · South Georgia",
+  /** Review count shown on the Google Business Profile (all 5 stars, checked
+   *  2026-12-09). Update it when the count on Google changes; REVIEWS only
+   *  holds the ones whose text we show. */
+  googleReviewCount: 17,
   /** Official profiles. Shown as icons in the footer and on the contact page,
    *  and listed as sameAs in the business structured data. */
   social: [

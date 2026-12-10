@@ -100,7 +100,7 @@ export default function Testimonials() {
 }
 
 const BADGES: { value: string; label: string; note: string; stars?: boolean }[] = [
-  { value: String(REVIEWS.length), label: "Google reviews", note: "5 stars from real clients", stars: true },
+  { value: String(SITE.googleReviewCount), label: "Google reviews", note: "5 stars from real clients", stars: true },
   { value: "15", label: "Years with one client", note: "Our longest relationship" },
   { value: "7", label: "Homes for one client", note: "And counting" },
   { value: "GA", label: "Family-owned", note: "Local to Georgia" },

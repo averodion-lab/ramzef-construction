@@ -19,7 +19,7 @@ import RollingNumber from "@/components/motion/RollingNumber";
 import StepInside from "@/components/motion/StepInside";
 import TwoTone from "@/components/motion/TwoTone";
 import { faqLd, OG, pageMeta } from "@/lib/seo";
-import { FAQ, REEL, REVIEWS, SITE } from "@/lib/site";
+import { FAQ, REEL, SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: `Home Remodeling in Atlanta, GA | ${SITE.name}`,
@@ -86,7 +86,7 @@ function Hero() {
             ))}
           </span>
           <span>
-            <strong className="font-semibold text-cream">{REVIEWS.length} five-star Google reviews</strong>
+            <strong className="font-semibold text-cream">{SITE.googleReviewCount} five-star Google reviews</strong>
             <span className="text-cream/50"> · </span><span className="whitespace-nowrap">Family-owned</span><span className="text-cream/50"> · </span><span className="whitespace-nowrap">Free estimates</span>
           </span>
         </a>
