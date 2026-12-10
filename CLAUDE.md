@@ -73,7 +73,7 @@ Static site, no server or login. `app/layout.tsx` sets a Content Security Policy
 ## Open questions for the owner
 
 - May the old site's hero photo be used (license)?
-- Contact form sends via FormSubmit to the business Gmail. A test on 2026-12-09 returned "This form needs Activation": the activation email was sent to ramzefconstruction@gmail.com and must be clicked. After the domain switch, send one test request and check for another activation email.
+- Contact form: FormSubmit, activated for https://ramzefconstruction.com/contact/ (2026-12-09), posts to the private ID `4ab77abce661841a6055c069262a8c82`. Activation is per website address; a new domain needs a new activation (click the newest email only).
 - Social profiles (Facebook, Instagram, Google Business Profile) are in `SITE.social`; shown by `Social` in the footer and contact page, and as `sameAs` in the business schema.
 - The owner removed the (678) 736-0315 number (2026-12-09); the only phone is (678) 525-1010.
 - The owner declined the floating mobile call button (idea F).

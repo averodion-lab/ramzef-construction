@@ -98,11 +98,10 @@ The site is a **static site**: plain files on GitHub's servers, with no database
 
 The estimate form (`components/ContactForm.tsx`) sends through **FormSubmit** (formsubmit.co), a free form-to-email service. Requests arrive in ramzefconstruction@gmail.com as "New estimate request: …".
 
-**Activation pending:** a test on 2026-12-09 returned "This form needs Activation". FormSubmit emailed an "Activate Form" link to ramzefconstruction@gmail.com (check Spam); the owner must click it once. Until then, visitors who send the form see an error message with the phone number. After activation, send one test from the live site to confirm. Optionally, swap the email in the form address for FormSubmit's random alias afterwards, so the address isn't visible in the page code.
+**Activated and working** (2026-12-09) for https://ramzefconstruction.com/contact/; a live test was delivered. The form posts to FormSubmit's private ID for the inbox (`4ab77abce661841a6055c069262a8c82`), so the Gmail address isn't in the page code. FormSubmit activates each website address separately: if the domain ever changes, the first request from the new address triggers a new activation email. Each new request before activation replaces the previous link, so click the newest email and don't send tests in between.
 
 ## Open items
 
-- [ ] Owner clicks FormSubmit's activation email; then send a test request.
 - [ ] Forward ramzefconstructionllc.com (and ramzefconstruction.net) to https://ramzefconstruction.com.
 - [ ] Google Search Console: verify the domain, submit the sitemap.
 - [ ] Update the website link on the Google Business Profile, Facebook and Instagram.

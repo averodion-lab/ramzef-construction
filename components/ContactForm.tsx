@@ -9,7 +9,9 @@ import { SERVICES, SITE } from "@/lib/site";
    emailed to the business inbox. The very first submission makes FormSubmit
    send an activation email to that inbox; requests are delivered once the
    owner clicks the link in it. A hidden "_honey" field catches spam bots. */
-const ENDPOINT = `https://formsubmit.co/ajax/${SITE.email}`;
+// FormSubmit's private ID for ramzefconstruction@gmail.com (from the activation
+// email), so the inbox address isn't visible in the page code to spam bots.
+const ENDPOINT = "https://formsubmit.co/ajax/4ab77abce661841a6055c069262a8c82";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
