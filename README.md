@@ -65,7 +65,7 @@ Keep videos under about 6 MB (trim with `-t 30` or raise `-crf`). Photos with an
 
 - **Host:** GitHub Pages, repo `averodion-lab/ramzef-construction`. Every push to `main` rebuilds and redeploys (`.github/workflows/deploy.yml`).
 - **Domain:** `ramzefconstruction.com`, registered at GoDaddy (bought 2026-12-09). The repo variable `SITE_DOMAIN=ramzefconstruction.com` makes the workflow build for the domain (no base path, indexable, writes `out/CNAME`). Without that variable it builds the old github.io preview (hidden from Google).
-- **DNS at GoDaddy:** four A records `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `averodion-lab.github.io`. NS, SOA, `_domainconnect` and `_dmarc` records are untouched.
+- **DNS at GoDaddy:** four A records `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME → `averodion-lab.github.io`. NS, SOA, `_domainconnect` and `_dmarc` records are untouched. TXT `@` `google-site-verification=TNnUHAPD2xfHv7fmv180FsrzFVjSYwsfHyGVoANqSVU` keeps Google Search Console verified: don't delete it.
 - **HTTPS:** GitHub's free certificate, "Enforce HTTPS" on. `http://` and `www.` both redirect to `https://ramzefconstruction.com/`; the old github.io address redirects there too.
 - **Other domains:** `ramzefconstructionllc.com` (in another GoDaddy account, still shows the old WordPress site) should be forwarded with a permanent 301 to `https://ramzefconstruction.com`. `ramzefconstruction.net` (same account as the .com) can be forwarded the same way.
 
@@ -80,7 +80,9 @@ Everything search-related lives in `lib/seo.ts`:
 - **Internal links:** service pages link to their blog posts; posts link back to the service and to a free estimate.
 - **Link-preview images:** 1200 × 630 in `public/og/`, made by `node scripts/og-images.mjs`.
 
-**Next SEO steps (off the site):** verify the domain in Google Search Console and submit the sitemap; set the Google Business Profile's website to the new domain, add categories, services, service area and weekly photos; collect reviews after every job; list the business with the same name, phone and website on Bing Places, Apple Business Connect, Yelp, Angi, Houzz, Nextdoor and BBB; town pages once the owner names his main towns; a new blog post each month.
+**Google Search Console** (set up 2026-12-09): Domain property `ramzefconstruction.com`, owned by ramzefconstruction@gmail.com, verified by the DNS TXT record. Sitemap submitted (17 pages found); indexing requested for the home, kitchen, bathroom, basement, deck and contact pages. Check it at search.google.com/search-console for indexing, search queries and errors.
+
+**Next SEO steps (off the site):** set the Google Business Profile's website to the new domain, add categories, services, service area and weekly photos; collect reviews after every job; list the business with the same name, phone and website on Bing Places, Apple Business Connect, Yelp, Angi, Houzz, Nextdoor and BBB; town pages once the owner names his main towns; a new blog post each month.
 
 ## Security
 
@@ -103,7 +105,6 @@ The estimate form (`components/ContactForm.tsx`) sends through **FormSubmit** (f
 ## Open items
 
 - [ ] Forward ramzefconstructionllc.com (and ramzefconstruction.net) to https://ramzefconstruction.com.
-- [ ] Google Search Console: verify the domain, submit the sitemap.
 - [ ] Update the website link on the Google Business Profile, Facebook and Instagram.
 - [ ] Confirm the hero photo may be used (it came from the old site's template).
 - [ ] Confirm the home page numbers ("100% of projects finished", "6 services", "3 regions", "2 generations").
