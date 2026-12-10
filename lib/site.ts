@@ -6,7 +6,7 @@ export const SITE = {
   name: "Ramzef Construction",
   short: "Ramzef",
   tagline: "Building homes, creating dreams.",
-  url: "https://ramzefconstructionllc.com",
+  url: "https://ramzefconstruction.com",
   phones: [
     { label: "(678) 525-1010", href: "tel:+16785251010" },
   ],

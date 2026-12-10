@@ -26,7 +26,7 @@ Run all three checks before saying work is done. For anything visual, check it i
 
 ## Deploy
 
-Live at https://averodion-lab.github.io/ramzef-construction/. Pushing to `main` deploys via GitHub Actions. Files outside `<Image>` (videos, posters) must get the base path: see `asset()` in `components/Showreel.tsx`.
+Live at **https://ramzefconstruction.com** (GitHub Pages, custom domain; repo variable `SITE_DOMAIN=ramzefconstruction.com`, DNS at GoDaddy: 4 A records to 185.199.108-111.153, `www` CNAME to averodion-lab.github.io). The old domain ramzefconstructionllc.com should forward to it. Pushing to `main` deploys via GitHub Actions. Files outside `<Image>` (videos, posters) must get the base path: see `asset()` in `components/Showreel.tsx`.
 
 **Switching to the real domain** (GitHub Pages): set the repo variable `SITE_DOMAIN` (e.g. `gh variable set SITE_DOMAIN --body ramzefconstructionllc.com`). The workflow then builds with no base path, `NEXT_PUBLIC_SITE_URL=https://<domain>`, `NEXT_PUBLIC_INDEXABLE=true`, and writes `out/CNAME`. Also set the custom domain in the repo's Pages settings and point DNS at GitHub Pages (A records 185.199.108-111.153, `www` CNAME to averodion-lab.github.io). Don't set `SITE_DOMAIN` before DNS is ready, or the preview redirects to a domain that doesn't answer. Optional variables `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` add the Search Console / Bing ownership tags. `public/faq/` and `public/reviews/` forward the old WordPress addresses to the home page sections.
 

@@ -7,7 +7,7 @@ import { SERVICES, serviceUrl, SITE } from "./site";
    canonical links, the sitemap, link previews and structured data.
    - GitHub Pages preview: the deploy workflow sets
      NEXT_PUBLIC_SITE_URL=https://averodion-lab.github.io/ramzef-construction
-   - Real launch: set NEXT_PUBLIC_SITE_URL=https://ramzefconstructionllc.com and
+   - Real launch: set NEXT_PUBLIC_SITE_URL=https://ramzefconstruction.com and
      NEXT_PUBLIC_INDEXABLE=true (and remove the base path).
 
    INDEXABLE stays false on the preview, so Google does not index the
