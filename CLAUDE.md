@@ -66,6 +66,10 @@ Posts live in `lib/blog.ts` (`POSTS`) and render at `/blog/<slug>/` with BlogPos
 
 Every page passes `keywords` to `pageMeta()` (services: `keywords` in `SERVICES`; posts: `keywords` in `POSTS`); `BASE_KEYWORDS` in `lib/seo.ts` are added to all. Blog posts use `article` for Open Graph. Layout adds geo tags (US-GA, Atlanta), verification tags from env, `app/manifest.ts` and `app/apple-icon.png`. Service pages link to their blog posts. With the company name, `<title>` must stay under ~60 characters: page titles ≤ ~38.
 
+## Security
+
+Static site, no server or login. `app/layout.tsx` sets a Content Security Policy meta tag (production only): only this site, OpenStreetMap tiles and FormSubmit are allowed. Add any new outside service to `CSP` or it will be blocked. GitHub Pages can't send security headers; Cloudflare in front is the upgrade path.
+
 ## Open questions for the owner
 
 - May the old site's hero photo be used (license)?

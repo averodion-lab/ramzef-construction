@@ -45,9 +45,35 @@ export const metadata: Metadata = {
   other: { "geo.region": "US-GA", "geo.placename": "Atlanta, Georgia", "geo.position": "33.749;-84.388", ICBM: "33.749, -84.388" },
 };
 
+/* Content Security Policy. GitHub Pages can't send security headers, so it is
+   set in a meta tag: the page may only load code, styles, fonts and videos from
+   this site, map tiles from OpenStreetMap, and send the form to FormSubmit.
+   Anything injected from elsewhere is blocked. Inline scripts stay allowed
+   because Next.js needs them on a static export. Production only (the dev
+   server needs eval). When adding a new outside service, add it here. */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://tile.openstreetmap.org",
+  "media-src 'self'",
+  "font-src 'self' data:",
+  "connect-src 'self' https://formsubmit.co",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https://formsubmit.co",
+  "upgrade-insecure-requests",
+].join("; ");
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-US" className={`${cormorant.variable} ${montserrat.variable} h-full antialiased`}>
+      {process.env.NODE_ENV === "production" && (
+        <head>
+          <meta httpEquiv="Content-Security-Policy" content={CSP} />
+        </head>
+      )}
       <body className="film-grain flex min-h-full flex-col">
         <JsonLd data={[businessLd, websiteLd]} />
         {/* Without JavaScript nothing scrolls into view, so show everything. */}
