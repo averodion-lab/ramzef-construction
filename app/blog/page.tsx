@@ -33,7 +33,7 @@ export default function Blog() {
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <h2 className="sr-only">Latest articles</h2>
         <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-          {POSTS.map((p, i) => (
+          {[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).map((p, i) => (
             <InView key={p.slug} delay={i * 120} className="lux-rise">
               <PostCard post={p} priority={i === 0} />
             </InView>

@@ -28,6 +28,7 @@ const PAGES = [
   ["blog", "images/interiors/open-plan-living.jpg", "Remodeling Blog", "Advice for Georgia homeowners"],
   ["blog-how-historic-restoration-adds-value", "images/restoration/after-built-in-cabinets.jpg", "Restoration Adds Value", "Keep the character, fix what's hidden"],
   ["blog-how-a-deck-adds-value", "images/outdoor/deck-stairs-step-lights.jpg", "How a Deck Adds Value", "More living space, built for Georgia weather"],
+  ["blog-bathroom-remodel-ideas-that-add-value", "images/before-after/spa-bath-room-after.jpg", "Bathroom Ideas That Add Value", "Walk-in showers, vanities, light and tile"],
   ["blog-planning-a-remodel-checklist", "images/kitchens/white-kitchen-navy-island.jpg", "Planning a Remodel?", "8 things to decide before your estimate"],
 ];
 

@@ -13,11 +13,11 @@ The website of **Ramzef Construction LLC**, a family-owned remodeling company se
 
 | Page | What's on it |
 |---|---|
-| `/` Home | Full-screen hero on the deck photo with a trust line (5-star Google reviews · family-owned · free estimates), the video showreel (13 videos), "who we are" line, 4-room pinned scroll, rolling numbers, room collage, "what we do" icons, before/after slider, values circle, how-it-works card, Google reviews (a still row visitors swipe or page with arrows, plus "See all our reviews on Google"), service-area map, FAQ, call to action |
+| `/` Home | Full-screen hero on the deck photo with a trust line (5 stars + Google logo · family-owned · free estimates; no review count, per the owner), the video showreel (13 videos), "who we are" line, 4-room pinned scroll, rolling numbers, room collage, "what we do" icons, before/after slider, values circle, how-it-works card, Google reviews (a still row visitors swipe or page with arrows, plus "See all our reviews on Google"), service-area map, FAQ, call to action |
 | `/services/` | Overview of all seven services |
 | `/services/<slug>/` | One page per service (kitchen-remodeling, bathroom-remodeling, basement-finishing, deck-building, interior-remodeling, exterior-remodeling, historic-restoration): intro, what's included, photos, videos, before/after, matching reviews, FAQ, links to related blog posts |
 | `/portfolio/` | Filterable photo grid (`?room=kitchens`, `bathrooms`, …) with a full-screen viewer, before/after and the showreel |
-| `/blog/` | Blog index; posts at `/blog/<slug>/`: how restoration adds value (Dec 7, 2026), how a deck adds value (Dec 8), planning a remodel checklist (Dec 9). Content in `lib/blog.ts` |
+| `/blog/` | Blog index; posts at `/blog/<slug>/`: how restoration adds value (Dec 7, 2026), how a deck adds value (Dec 8), planning a remodel checklist (Dec 9), bathroom remodel ideas that add value (Dec 13). Newest first. Content in `lib/blog.ts` |
 | `/about/` | The founder's story with family photos, mission and vision |
 | `/contact/` | Phone, email, service area, social links, "what happens next" steps, a client quote and the estimate form |
 | `/privacy/` | Privacy policy |

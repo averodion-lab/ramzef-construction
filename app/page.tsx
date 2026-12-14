@@ -75,7 +75,7 @@ function Hero() {
         {/* Trust line: only facts that are already confirmed (real reviews, family business, free estimates). */}
         <a
           href="#reviews"
-          className="lux-fade mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-cream/85 transition-colors hover:text-cream"
+          className="lux-fade mt-8 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-cream/85 transition-colors hover:text-cream"
           style={{ animationDelay: "1.1s" }}
         >
           <span className="flex gap-0.5 text-[#f4b400]" aria-hidden="true">
@@ -85,9 +85,15 @@ function Hero() {
               </svg>
             ))}
           </span>
+          {/* Google "G": the stars are Google reviews (no count, per the owner) */}
+          <svg width="18" height="18" viewBox="0 0 48 48" role="img" aria-label="5-star rating on Google" className="-ml-0.5">
+            <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.6 9.5 24 9.5z" />
+            <path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z" />
+            <path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.8-6.1z" />
+            <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.4 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z" />
+          </svg>
           <span>
-            <strong className="font-semibold text-cream">{SITE.googleReviewCount} five-star Google reviews</strong>
-            <span className="text-cream/50"> · </span><span className="whitespace-nowrap">Family-owned</span><span className="text-cream/50"> · </span><span className="whitespace-nowrap">Free estimates</span>
+            <span className="text-cream/50">· </span><span className="whitespace-nowrap">Family-owned</span><span className="text-cream/50"> · </span><span className="whitespace-nowrap">Free estimates</span>
           </span>
         </a>
       </div>

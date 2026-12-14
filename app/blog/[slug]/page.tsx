@@ -37,7 +37,10 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
 
   const url = postUrl(post);
-  const others = POSTS.filter((x) => x.slug !== post.slug);
+  // Newest first, at most three.
+  const others = POSTS.filter((x) => x.slug !== post.slug)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
   // Put a short call to action halfway through the article.
   const middle = Math.ceil(post.sections.length / 2);
 
@@ -136,7 +139,7 @@ export default async function PostPage({ params }: Props) {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center gap-6 border-t border-line pt-8">
-          <Link href={post.service.href} className="btn btn-red">
+          <Link href={post.service.href} className="btn btn-red max-w-full whitespace-normal text-center">
             {post.service.href === "/contact/" ? "Get a free estimate" : `See our ${post.service.label.toLowerCase()} work`}
           </Link>
           <Link href="/blog/" className="tap lux-label border-b border-current pb-1">
@@ -151,7 +154,7 @@ export default async function PostPage({ params }: Props) {
           <h2 className="mt-5 font-display text-4xl sm:text-5xl">
             More from <em>the blog.</em>
           </h2>
-          <div className="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2">
+          <div className="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (
               <PostCard key={p.slug} post={p} />
             ))}

@@ -257,6 +257,81 @@ export const POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "bathroom-remodel-ideas-that-add-value",
+    seoTitle: "Bathroom Remodel Ideas That Add Value",
+    description:
+      "Bathroom remodel ideas that add comfort and value to a Georgia home: walk-in showers, double vanities, lighting, tile and the hidden work that matters most.",
+    heading: ["Bathroom ideas", "that add value."],
+    title: "Bathroom remodel ideas that add value to your home",
+    excerpt:
+      "A bathroom is small, but buyers and families judge a home by it. These are the upgrades that make the biggest difference, from walk-in showers to the waterproofing nobody sees.",
+    topic: "Bathrooms",
+    date: "2026-12-13",
+    minutes: 6,
+    image: { src: "/images/before-after/spa-bath-room-after.jpg", alt: "Remodeled primary bathroom with a walnut double vanity, lit mirrors and a glass shower with a freestanding tub" },
+    keywords: ["bathroom remodel ideas", "bathroom remodel that adds value", "walk-in shower remodel Atlanta", "tub to shower conversion Georgia", "master bathroom renovation", "bathroom remodeling Canton GA"],
+    service: { href: "/services/bathroom-remodeling/", label: "Bathroom remodeling" },
+    sections: [
+      {
+        paragraphs: [
+          "Bathrooms are some of the smallest rooms in a house, but they carry a lot of weight. Buyers open the bathroom door and decide within seconds whether a home has been cared for. Families feel it every morning. That's why a bathroom remodel is one of the most common projects we're asked about.",
+          "You don't need to do everything at once. These are the upgrades that make the biggest difference, and the ones worth getting right.",
+        ],
+      },
+      {
+        heading: "1. A walk-in shower that's easy to use",
+        paragraphs: [
+          "Turning an old tub or a cramped shower stall into a walk-in shower is one of the most requested bathroom projects. A low or curbless entry, a glass panel instead of a curtain, a built-in niche for bottles and a bench make a shower feel bigger and work better as you get older.",
+          "One tip: if this is the only tub in the house, think twice before removing it. Families with small children often look for at least one bathtub. In a primary bathroom, a freestanding tub next to the shower, or inside a glass wet room, gives you both.",
+        ],
+        image: { src: "/images/bathrooms/gold-fixture-shower.jpg", alt: "Walk-in shower with marble tile and brushed gold fixtures" },
+      },
+      {
+        heading: "2. A vanity with room for two",
+        paragraphs: [
+          "In a primary bathroom, a double vanity is near the top of most buyers' wish lists. Two sinks, a stone or quartz top and real drawer space end the morning traffic jam. Even in a smaller bathroom, a vanity with drawers instead of an open cabinet makes the room easier to keep tidy.",
+        ],
+        image: { src: "/images/bathrooms/walnut-vanity-lit-mirrors.jpg", alt: "Walnut double vanity with lit mirrors beside a glass shower" },
+      },
+      {
+        heading: "3. Light it properly",
+        paragraphs: ["Bad lighting makes even a new bathroom feel dated. A good plan has layers:"],
+        list: [
+          "Recessed ceiling lights for the whole room, including one over the shower rated for wet areas.",
+          "Light at face level, from lit mirrors or sconces on either side of the mirror, so there are no shadows when you shave or do makeup.",
+          "A window or a quiet exhaust fan, so the room dries out after every shower.",
+        ],
+      },
+      {
+        heading: "4. Tile that will still look good in ten years",
+        paragraphs: [
+          "Large-format tile, marble-look porcelain and simple patterns age well. Fewer grout lines mean less cleaning. If you want personality, put it in one place, like a feature wall, the shower niche or the fixtures, and keep the rest calm. Brushed gold and matte black fixtures are popular right now and look great against white or marble tile.",
+        ],
+      },
+      {
+        heading: "5. The work you never see matters most",
+        paragraphs: [
+          "The most important part of a bathroom remodel is behind the tile: waterproofing the shower, sloping the floor to the drain, solid backing for grab bars and glass, and plumbing that's done right. Water damage from a shower that wasn't sealed properly is one of the most expensive problems a homeowner can face, and it often doesn't show until years later.",
+          "When you compare contractors, ask how they waterproof a shower. A clear answer is a good sign.",
+        ],
+      },
+      {
+        heading: "6. When to take it down to the studs",
+        paragraphs: [
+          "Sometimes a refresh isn't enough. If the layout doesn't work, the floor is damaged or you want to move the shower, tub or vanity, it's often better to start over. That means removing everything down to the framing, fixing what's underneath and rebuilding the room the way you want it.",
+          "That's what we did in the primary bathroom pictured at the top of this article. The room was taken down to the studs, the old tub and broken floor came out, and it was rebuilt with a walnut double vanity, lit mirrors and a walk-in glass shower with a freestanding tub inside. You can compare the before and after on our bathroom remodeling page.",
+        ],
+        image: { src: "/images/before-after/spa-bath-room-before.jpg", alt: "The same bathroom before the remodel, taken down to the studs" },
+      },
+      {
+        heading: "Planning your bathroom",
+        paragraphs: [
+          "Start with what bothers you today: no storage, a tub nobody uses, bad light, a shower that leaks. Then decide what you'd love to have. Bring both lists to a free estimate, and a good contractor will tell you what's possible in your space and what it involves before any work starts.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const postUrl = (p: BlogPost) => `/blog/${p.slug}/`;
