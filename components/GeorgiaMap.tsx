@@ -33,10 +33,13 @@ export default function GeorgiaMap({ className = "" }: { className?: string }) {
         zoomSnap: 0.25,
         attributionControl: true,
       });
+      // No "Leaflet" link or flag; only the OpenStreetMap credit, which its
+      // licence requires to stay visible on the map.
+      map.attributionControl.setPrefix(false);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 12,
         minZoom: 5,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         className: "ga-tiles",
       }).addTo(map);
 

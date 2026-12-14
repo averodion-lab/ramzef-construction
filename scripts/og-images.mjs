@@ -20,7 +20,7 @@ const PAGES = [
   ["service-kitchen-remodeling", "images/kitchens/walnut-waterfall-island.jpg", "Kitchen Remodeling", "Cabinets, islands, stone counters and lighting"],
   ["service-bathroom-remodeling", "images/bathrooms/gold-fixture-shower.jpg", "Bathroom Remodeling", "Walk-in showers, tubs, vanities and tile"],
   ["service-basement-finishing", "images/basements/basement-kitchen-bar.jpg", "Basement Finishing", "Bars, media rooms, saunas and guest space"],
-  ["service-deck-building", "images/outdoor/screened-porch-deck.jpg", "Decks & Porches", "Composite decks, stairs and screened porches"],
+  ["service-deck-building", "images/outdoor/composite-deck-steps.jpg", "Decks & Porches", "Composite decks, stairs and screened porches"],
   ["service-interior-remodeling", "images/interiors/vaulted-beam-dining.jpg", "Interior Remodeling", "Open plans, ceilings, floors and built-ins"],
   ["service-exterior-remodeling", "images/exterior/after-house.jpg", "Exteriors & Additions", "Exterior paint, siding, garage doors and sheds"],
   ["service-historic-restoration", "images/restoration/after-built-in-cabinets.jpg", "Historic Restoration", "Older homes brought back with care"],

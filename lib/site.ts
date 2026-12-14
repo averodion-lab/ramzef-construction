@@ -361,7 +361,7 @@ export const SERVICES: Service[] = [
     short: "Custom decks for your outdoor space.",
     text: "High-grade timber and composite decks, screened porches and stairs, sized to your yard and finished to match your home's exterior.",
     points: ["Timber and composite materials", "Screened porches and railings", "Any size, style and finish"],
-    image: photo("outdoor", "screened-porch-deck"),
+    image: photo("outdoor", "composite-deck-steps"),
     intro: [
       "A good deck turns the back yard into another room of the house. We build decks and screened porches across the Atlanta metro and Georgia, from a simple set of wide steps to two-story decks with stairs down to the yard.",
       "We work in pressure-treated wood and low-maintenance composite, with black metal or cable railings and step lights for the evenings. Every deck is sized to your yard and finished to match your home.",
