@@ -83,6 +83,8 @@ Everything search-related lives in `lib/seo.ts`:
 
 **Google Search Console** (set up 2026-12-09): Domain property `ramzefconstruction.com`, owned by ramzefconstruction@gmail.com, verified by the DNS TXT record. Sitemap submitted (17 pages found); indexing requested for the home, kitchen, bathroom, basement, deck and contact pages. Check it at search.google.com/search-console for indexing, search queries and errors.
 
+**Bing and video search:** Bing Webmaster Tools is verified (meta tag from `BING_SITE_VERIFICATION`) with the sitemap submitted, and every deploy pings IndexNow (key file `public/e80fa67fcd81e1d3722e56a2d727119e.txt`). Each project video has a watch page at `/project-videos/<name>/` with VideoObject markup; the sitemap lists the videos and project photos.
+
 **Next SEO steps (off the site):** set the Google Business Profile's website to the new domain, add categories, services, service area and weekly photos; collect reviews after every job; list the business with the same name, phone and website on Bing Places, Apple Business Connect, Yelp, Angi, Houzz, Nextdoor and BBB; town pages once the owner names his main towns; a new blog post each month.
 
 ## Security

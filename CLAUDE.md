@@ -70,6 +70,8 @@ Every page passes `keywords` to `pageMeta()` (services: `keywords` in `SERVICES`
 
 Every video in `VIDEOS` has a watch page at `/project-videos/<file name>/` with VideoObject markup (`videoLd` in `lib/seo.ts`) and a video sitemap entry; `/project-videos/` lists them by service. A new video needs `name` (search title), `date` and `seconds` (`ffprobe`), and must be in a service's `videos` list. `app/sitemap.ts` also lists project photos (image sitemap). After each deploy on the real domain the workflow pings IndexNow (Bing, ChatGPT search) with every sitemap URL; the key file is `public/e80fa67fcd81e1d3722e56a2d727119e.txt` (keep it).
 
+Bing Webmaster Tools: site verified 2026-12-19 (ramzefconstruction@gmail.com, via the `BING_SITE_VERIFICATION` repo variable meta tag; keep it) and sitemap submitted.
+
 ## Search Console
 
 Domain property `ramzefconstruction.com` in ramzefconstruction@gmail.com's Search Console, verified by a TXT record at GoDaddy (keep it). Sitemap submitted 2026-12-09.
