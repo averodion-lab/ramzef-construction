@@ -13,7 +13,7 @@ import InView from "@/components/motion/InView";
 import { PAIRS } from "@/lib/before-after";
 import { POSTS, postUrl } from "@/lib/blog";
 import { abs, breadcrumbLd, BUSINESS_ID, faqLd, pageMeta } from "@/lib/seo";
-import { CATEGORY_LABEL, PHOTOS, REVIEWS, SERVICES, serviceUrl, SITE, VIDEOS } from "@/lib/site";
+import { CATEGORY_LABEL, PHOTOS, REVIEWS, SERVICES, serviceUrl, SITE, VIDEOS, videoUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -212,7 +212,11 @@ export default async function ServicePage({ params }: Props) {
                   <div className="relative aspect-[9/14] overflow-hidden rounded-2xl bg-coal">
                     <AutoClip src={v.src} poster={v.poster} label={v.title} />
                   </div>
-                  <h3 className="mt-3 font-semibold">{v.title}</h3>
+                  <h3 className="mt-3 font-semibold">
+                    <Link href={videoUrl(v)} className="hover:text-brick-light">
+                      {v.title} <span aria-hidden="true">→</span>
+                    </Link>
+                  </h3>
                   <p className="mt-1 text-sm text-cream/65">{v.text}</p>
                 </InView>
               ))}

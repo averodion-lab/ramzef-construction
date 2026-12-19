@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SERVICES, serviceUrl, SITE } from "./site";
+import { SERVICES, serviceUrl, SITE, videoUrl, type Video } from "./site";
 
 /* Search and link-preview settings in one place.
 
@@ -144,6 +144,25 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
       name: it.name,
       item: abs(it.path),
     })),
+  };
+}
+
+/** VideoObject for a project video's watch page (Google and Bing video results). */
+export function videoLd(v: Video) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": abs(`${videoUrl(v)}#video`),
+    name: v.name,
+    description: `${v.text} A ${v.title.toLowerCase()} project by ${SITE.name}, a family-owned remodeling company in Georgia.`,
+    thumbnailUrl: [abs(v.poster)],
+    uploadDate: `${v.date}T12:00:00-05:00`,
+    duration: `PT${v.seconds}S`,
+    contentUrl: abs(v.src),
+    url: abs(videoUrl(v)),
+    inLanguage: "en-US",
+    isFamilyFriendly: true,
+    publisher: { "@id": BUSINESS_ID },
   };
 }
 

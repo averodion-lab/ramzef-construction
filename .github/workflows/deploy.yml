@@ -62,3 +62,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # IndexNow: tell Bing (and Yandex, Seznam, Naver) right away which pages
+      # exist, so new posts and pages show up in Bing and ChatGPT search fast.
+      # The key file public/e80fa67fcd81e1d3722e56a2d727119e.txt proves we own the site. Real domain only;
+      # a failed ping never fails the deploy.
+      - name: Notify search engines (IndexNow)
+        if: ${{ vars.SITE_DOMAIN != '' }}
+        env:
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+          INDEXNOW_KEY: e80fa67fcd81e1d3722e56a2d727119e
+        run: |
+          urls=$(grep -o '<loc>[^<]*</loc>' out/sitemap.xml | sed -e 's/<loc>//' -e 's/<\/loc>//' | sort -u | jq -R . | jq -s .)
+          jq -n --arg host "$SITE_DOMAIN" --arg key "$INDEXNOW_KEY" --argjson urls "$urls" \
+            '{host: $host, key: $key, keyLocation: ("https://" + $host + "/" + $key + ".txt"), urlList: $urls}' > indexnow.json
+          echo "Sending $(jq '.urlList | length' indexnow.json) URLs"
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" --data @indexnow.json || true
+

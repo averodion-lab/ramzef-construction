@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import BeforeAfterTabs from "@/components/BeforeAfterTabs";
 import CtaBand from "@/components/CtaBand";
@@ -64,6 +65,9 @@ export default function Portfolio() {
         <InView className="lux-rise mt-10 sm:mt-14">
           <Showreel slides={REEL} label="Our work 2026" />
         </InView>
+        <Link href="/project-videos/" className="tap lux-label mt-10 inline-block border-b border-ink pb-1">
+          Watch every project video
+        </Link>
       </section>
 
       <CtaBand />

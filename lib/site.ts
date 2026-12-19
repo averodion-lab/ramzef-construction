@@ -103,17 +103,38 @@ export const PHOTOS: Photo[] = [
 export const photo = (category: Category, file: string) =>
   PHOTOS.find((x) => x.src === `/images/${category}/${file}.jpg`)!;
 
-export type Video = { src: string; poster: string; title: string; text: string; portrait?: boolean };
+export type Video = {
+  src: string;
+  /** Search title for its watch page (/project-videos/<file name>/), under ~38 characters. */
+  name: string;
+  /** Date the clip was added to the site (yyyy-mm-dd), and its length in seconds (ffprobe). */
+  date: string;
+  seconds: number;
+  poster: string;
+  title: string;
+  text: string;
+  portrait?: boolean;
+};
+
+/** Each video has its own watch page, so it can show up in Google video results. */
+export const videoSlug = (v: Pick<Video, "src">) => v.src.replace(/^\/videos\//, "").replace(/\.mp4$/, "");
+export const videoUrl = (v: Pick<Video, "src">) => `/project-videos/${videoSlug(v)}/`;
 
 export const VIDEOS: Video[] = [
   {
     src: "/videos/kitchen-modern-walkthrough.mp4",
+    name: "Modern Kitchen Remodel Walkthrough",
+    date: "2026-11-29",
+    seconds: 23,
     poster: "/videos/kitchen-modern-walkthrough.jpg",
     title: "Modern kitchen",
     text: "Marble waterfall island and a lit floating ceiling.",
   },
   {
     src: "/videos/deck-night-walkthrough.mp4",
+    name: "Covered Wraparound Deck at Night",
+    date: "2026-11-29",
+    seconds: 42,
     poster: "/videos/deck-night-walkthrough.jpg",
     title: "Covered deck",
     text: "A long wraparound deck with cable railing, lit for the evening.",
@@ -121,6 +142,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/kitchen-cherry-walkthrough.mp4",
+    name: "Cherry Kitchen Remodel Walkthrough",
+    date: "2026-11-29",
+    seconds: 21,
     poster: "/videos/kitchen-cherry-walkthrough.jpg",
     title: "Cherry kitchen",
     text: "A stone island, crystal pendants and hardwood throughout.",
@@ -128,6 +152,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/kitchen-white-navy-walkthrough.mp4",
+    name: "White and Navy Kitchen Remodel",
+    date: "2026-11-29",
+    seconds: 26,
     poster: "/videos/kitchen-white-navy-walkthrough.jpg",
     title: "White & navy kitchen",
     text: "White shaker cabinets, a navy island, marble backsplash and double wall ovens.",
@@ -135,6 +162,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/kitchen-navy-farmhouse.mp4",
+    name: "Navy Farmhouse Kitchen Remodel",
+    date: "2026-11-29",
+    seconds: 6,
     poster: "/videos/kitchen-navy-farmhouse.jpg",
     title: "Navy farmhouse kitchen",
     text: "Navy cabinets, a farmhouse sink, floating shelves and a herringbone wall.",
@@ -142,6 +172,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/restoration-bath-shower.mp4",
+    name: "1800s Home Restoration: Bathroom",
+    date: "2026-11-29",
+    seconds: 15,
     poster: "/videos/restoration-bath-shower.jpg",
     title: "1800s home: bathroom",
     text: "Subway-tile shower, pedestal sink and a black-and-white basketweave floor.",
@@ -149,6 +182,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/restoration-bath-vanity.mp4",
+    name: "1800s Home Restoration: Vanity",
+    date: "2026-11-29",
+    seconds: 11,
     poster: "/videos/restoration-bath-vanity.jpg",
     title: "1800s home: vanity & shower",
     text: "A marble vanity under a tall window, wainscoting and a glass shower.",
@@ -156,6 +192,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/screened-porch-deck-walkthrough.mp4",
+    name: "Screened Porch and Composite Deck",
+    date: "2026-11-29",
+    seconds: 16,
     poster: "/videos/screened-porch-deck-walkthrough.jpg",
     title: "Screened porch & deck",
     text: "Composite steps with step lights, a screened porch and black railings.",
@@ -163,6 +202,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/basement-walkthrough.mp4",
+    name: "Finished Basement Walkthrough",
+    date: "2026-12-09",
+    seconds: 34,
     poster: "/videos/basement-walkthrough.jpg",
     title: "Finished basement",
     text: "Down the stairs to a bar, a lounge with a gold chandelier and a dark green room.",
@@ -170,6 +212,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/basement-black-bar.mp4",
+    name: "Basement Bar with Black Cabinets",
+    date: "2026-12-09",
+    seconds: 21,
     poster: "/videos/basement-black-bar.jpg",
     title: "Basement bar",
     text: "Black cabinets, a waterfall counter, floating shelves and pendant lights.",
@@ -177,6 +222,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/marble-bath-gold-shower.mp4",
+    name: "Marble Bathroom with Gold Shower",
+    date: "2026-12-09",
+    seconds: 18,
     poster: "/videos/marble-bath-gold-shower.jpg",
     title: "Marble bathroom",
     text: "Marble-look tile floor to ceiling, a glass shower with gold fixtures and a freestanding tub.",
@@ -184,6 +232,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/porch-under-deck.mp4",
+    name: "Screened Porch Under a Deck",
+    date: "2026-12-09",
+    seconds: 32,
     poster: "/videos/porch-under-deck.jpg",
     title: "Porch under the deck",
     text: "A screened porch built under a second-story deck, with stairs down to the yard.",
@@ -191,6 +242,9 @@ export const VIDEOS: Video[] = [
   },
   {
     src: "/videos/open-floor-stairs.mp4",
+    name: "Open Floor Plan and Stairs Remodel",
+    date: "2026-12-09",
+    seconds: 16,
     poster: "/videos/open-floor-stairs.jpg",
     title: "Open floor & stairs",
     text: "New plank floors through an open kitchen and living area, and refinished stairs.",

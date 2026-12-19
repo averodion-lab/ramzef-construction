@@ -66,6 +66,10 @@ Posts live in `lib/blog.ts` (`POSTS`) and render at `/blog/<slug>/` with BlogPos
 
 Every page passes `keywords` to `pageMeta()` (services: `keywords` in `SERVICES`; posts: `keywords` in `POSTS`); `BASE_KEYWORDS` in `lib/seo.ts` are added to all. Blog posts use `article` for Open Graph. Layout adds geo tags (US-GA, Atlanta), verification tags from env, `app/manifest.ts` and `app/apple-icon.png`. Service pages link to their blog posts. With the company name, `<title>` must stay under ~60 characters: page titles ≤ ~38.
 
+## Video pages, Bing and IndexNow
+
+Every video in `VIDEOS` has a watch page at `/project-videos/<file name>/` with VideoObject markup (`videoLd` in `lib/seo.ts`) and a video sitemap entry; `/project-videos/` lists them by service. A new video needs `name` (search title), `date` and `seconds` (`ffprobe`), and must be in a service's `videos` list. `app/sitemap.ts` also lists project photos (image sitemap). After each deploy on the real domain the workflow pings IndexNow (Bing, ChatGPT search) with every sitemap URL; the key file is `public/e80fa67fcd81e1d3722e56a2d727119e.txt` (keep it).
+
 ## Search Console
 
 Domain property `ramzefconstruction.com` in ramzefconstruction@gmail.com's Search Console, verified by a TXT record at GoDaddy (keep it). Sitemap submitted 2026-12-09.
