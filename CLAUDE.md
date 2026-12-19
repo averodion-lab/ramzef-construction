@@ -72,6 +72,11 @@ Every video in `VIDEOS` has a watch page at `/project-videos/<file name>/` with 
 
 Bing Webmaster Tools: site verified 2026-12-19 (ramzefconstruction@gmail.com, via the `BING_SITE_VERIFICATION` repo variable meta tag; keep it) and sitemap submitted.
 
+## Google Business Profile and Bing Places (2026-12-19)
+
+GBP (location 4818994398371132544, managed by ramzefconstruction@gmail.com, edited in Safari as /u/5): primary category Remodeler; additional Kitchen remodeler, Bathroom remodeler, Deck builder, General contractor. Service area: Georgia, Atlanta, Blue Ridge, Canton, Woodstock, Alpharetta, Roswell, Marietta, Kennesaw, Cumming. Street address hidden (service-area business; it is the owner's home). Roofing and concrete services removed (owner: concrete only as part of a deck). Deck, porch, basement and restoration services added. New description (family-owned remodeler and general contractor in Canton). 21 project photos uploaded from `marketing/gbp-photos/`. Facebook link set to facebook.com/Ramzefconstructionllc.
+Bing Places listing imported from GBP with weekly sync (edit GBP, not Bing); address hidden there too.
+
 ## Search Console
 
 Domain property `ramzefconstruction.com` in ramzefconstruction@gmail.com's Search Console, verified by a TXT record at GoDaddy (keep it). Sitemap submitted 2026-12-09.
