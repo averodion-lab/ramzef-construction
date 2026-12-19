@@ -23,7 +23,7 @@ export type BlogPost = {
   title: string;
   excerpt: string;
   topic: string;
-  date: string; // ISO yyyy-mm-dd
+  date: string; // ISO yyyy-mm-dd, or a full time with zone (2026-12-18T14:00:00-05:00)
   minutes: number;
   image: { src: string; alt: string };
   /** Search phrases this post targets (meta keywords). */
@@ -332,9 +332,207 @@ export const POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-much-does-a-remodel-cost",
+    seoTitle: "How Much Does a Remodel Cost?",
+    description:
+      "What really sets the price of a kitchen, bathroom, basement or deck project in Georgia, how to set a realistic budget and how to compare estimates.",
+    heading: ["What sets the cost", "of a remodel."],
+    title: "How much does a remodel cost? What really sets the price",
+    excerpt:
+      "It's the first question everyone asks. Here's what actually moves the price of a kitchen, bathroom, basement or deck, how to plan a budget that holds, and how to compare estimates fairly.",
+    topic: "Planning",
+    date: "2026-12-16T15:00:00-05:00",
+    minutes: 7,
+    image: { src: "/images/kitchens/white-kitchen-wall-ovens.jpg", alt: "White shaker kitchen with double wall ovens, a black range hood and gray plank floors" },
+    keywords: [
+      "how much does a kitchen remodel cost",
+      "how much does a bathroom remodel cost",
+      "cost to finish a basement",
+      "how much does a deck cost",
+      "remodeling cost Atlanta",
+      "remodel budget",
+      "comparing contractor estimates",
+    ],
+    service: { href: "/contact/", label: "Free estimate" },
+    sections: [
+      {
+        paragraphs: [
+          "\"How much will it cost?\" is the first thing almost every homeowner asks, and it's the right question. The honest answer is that it depends on your home and what you want, which is why the averages you find online are so far apart: they mix small refreshes with full rebuilds.",
+          "What you can know before anyone gives you a number is what moves the price. Once you understand that, you can set a budget that holds, decide where to spend and where to save, and read an estimate with confidence.",
+        ],
+      },
+      {
+        heading: "1. Size and scope: refresh or rebuild?",
+        paragraphs: [
+          "The biggest factor is how much changes. Painting cabinets, new counters and new fixtures is one kind of project. Taking a room down to the studs, moving walls and changing the layout is a very different one. Keeping the layout you have is the single easiest way to keep the cost down.",
+        ],
+      },
+      {
+        heading: "2. Moving plumbing, gas and electrical",
+        paragraphs: [
+          "Moving a sink, toilet, shower or range means opening walls and floors and running new lines. Adding lighting, outlets or appliances can mean new circuits, and some older homes need an electrical panel upgrade to carry the load. None of this shows when the room is finished, but it is a real part of the price.",
+        ],
+      },
+      {
+        heading: "3. Materials and finishes",
+        paragraphs: ["Two rooms with the same layout can be priced very differently because of what goes into them:"],
+        list: [
+          "Cabinets: stock, semi-custom or fully custom.",
+          "Counters: laminate, quartz or natural stone like marble and granite.",
+          "Tile: large simple tile installs faster than small mosaics or detailed patterns, so the pattern affects labor as well as material.",
+          "Fixtures: faucets, shower systems, lighting and hardware range from basic to designer.",
+          "Decking: pressure-treated wood costs less up front; composite costs more but needs far less upkeep.",
+        ],
+        image: { src: "/images/bathrooms/gold-fixture-shower.jpg", alt: "Walk-in shower with marble tile and brushed gold fixtures" },
+      },
+      {
+        heading: "4. What's behind the walls",
+        paragraphs: [
+          "Older homes often hide surprises: rotted subfloor under a toilet, old wiring, past water damage or floors that aren't level. A good contractor will tell you what's likely in a home like yours, but nobody can see through drywall. That's why many homeowners keep 10 to 20 percent of their budget aside for the unexpected. If you don't need it, it's a nice bonus.",
+        ],
+      },
+      {
+        heading: "5. Permits, access and the site",
+        paragraphs: [
+          "Structural, plumbing and electrical work, new decks and finished basements usually need a permit and inspections from your county or city. A deck on a steep North Georgia lot needs taller posts and deeper footings than one on flat ground, and a basement with tight access takes more time to get materials in and out. These details are part of an honest price.",
+        ],
+      },
+      {
+        heading: "6. What drives the price, room by room",
+        paragraphs: [],
+        list: [
+          "Kitchens: cabinets and counters are usually the biggest share, followed by appliances and any layout changes.",
+          "Bathrooms: a small room still needs plumbing, electrical, waterproofing, tile and glass, so the skilled labor adds up. The shower is often the biggest single item.",
+          "Basements: dealing with moisture comes first. Bedrooms need egress windows, and adding a bathroom or a bar means new plumbing.",
+          "Decks: size, height, material, stairs and railings set the price. A roof or screened porch adds more.",
+        ],
+        image: { src: "/images/basements/basement-kitchen-bar.jpg", alt: "Finished basement with a kitchen bar and LED ceiling" },
+      },
+      {
+        heading: "7. How to compare estimates fairly",
+        paragraphs: [
+          "The lowest number isn't always the lowest price. Before you compare, make sure each estimate covers the same work:",
+        ],
+        list: [
+          "Is everything included: demolition, hauling away debris, permits, cleanup?",
+          "Are materials specified, or are there \"allowances\"? An allowance that's too low makes an estimate look cheaper than the job will really be.",
+          "Is it in writing, with a clear payment schedule tied to work that's finished?",
+          "How are changes handled if you decide to add or change something along the way?",
+        ],
+      },
+      {
+        heading: "Getting a real number for your home",
+        paragraphs: [
+          "The fastest way to a real price is an estimate in your home. Have a few photos ready of rooms you like, a list of what bothers you about your space today, and a budget range you're comfortable with. Sharing the range isn't a trap: it helps a good contractor show you what's possible and where your money does the most.",
+          "Our estimates are free, and we'll walk you through what's included line by line.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-long-does-a-remodel-take",
+    seoTitle: "How Long Does a Remodel Take?",
+    description:
+      "What decides how long a kitchen, bathroom, basement or deck project takes, step by step, plus permits, common delays and how to live through it.",
+    heading: ["How long a remodel", "really takes."],
+    title: "How long does a remodel take? A step-by-step look",
+    excerpt:
+      "After cost, it's the question we hear most. Here's where the time really goes, from choices and permits to tile and final inspection, and how to keep your project on schedule.",
+    topic: "Planning",
+    date: "2026-12-18T14:00:00-05:00",
+    minutes: 7,
+    image: { src: "/images/interiors/open-plan-kitchen-view.jpg", alt: "Open living space with new flooring and a kitchen island" },
+    keywords: [
+      "how long does a kitchen remodel take",
+      "how long does a bathroom remodel take",
+      "how long does it take to finish a basement",
+      "how long does it take to build a deck",
+      "do I need a permit to remodel",
+      "remodel timeline",
+    ],
+    service: { href: "/contact/", label: "Free estimate" },
+    sections: [
+      {
+        paragraphs: [
+          "Right after \"how much?\" comes \"how long?\" It's a fair question: you'll be living around the work. The surprise for most people is that the work in your home is often the shorter part. A lot of the time goes into decisions, ordering and permits before anyone picks up a hammer.",
+          "Knowing the steps helps you plan around them, and it's the best way to keep a project from dragging on.",
+        ],
+      },
+      {
+        heading: "1. Decisions come first",
+        paragraphs: [
+          "Layout, cabinets, counters, tile, fixtures, paint colors, decking material: every choice should be made before demolition starts. Changing your mind once the room is open is the most common reason projects run long. A few extra weeks of planning can save many more later.",
+        ],
+      },
+      {
+        heading: "2. Ordering materials",
+        paragraphs: [
+          "Custom cabinets, special-order tile, windows and some fixtures can take weeks to arrive. Good contractors order these early and start demolition only once the key items are on their way, so your room isn't torn apart while everyone waits for a delivery.",
+        ],
+      },
+      {
+        heading: "3. Do I need a permit?",
+        paragraphs: [
+          "Often, yes. In Georgia, permits are handled by your county or city, so the rules in Cherokee County can differ from Fulton or Cobb. As a general rule, structural changes, new plumbing or electrical work, new decks and finished basements need a permit, while painting, new flooring or swapping a vanity usually don't. Your contractor normally applies for it.",
+          "Permits come with inspections at set stages, such as footings for a deck, framing, and rough plumbing and electrical before the walls are closed. Each one is a short pause in the work, and it protects you: it's a second set of eyes on the parts you'll never see again.",
+        ],
+        image: { src: "/images/outdoor/two-story-deck-framing.jpg", alt: "Two-story deck being framed behind a house" },
+      },
+      {
+        heading: "4. The order of work in your home",
+        paragraphs: ["Once work starts, most interior remodels follow the same steps:"],
+        list: [
+          "Protect the rest of the house, then demolition.",
+          "Framing and any structural repairs.",
+          "Rough plumbing and electrical, then inspection.",
+          "Insulation and drywall.",
+          "Tile and flooring.",
+          "Cabinets, then counters, which are usually measured after the cabinets are in and made to fit.",
+          "Fixtures, trim and paint.",
+          "Final inspection and a walk-through to catch the last details.",
+        ],
+      },
+      {
+        heading: "5. What it means for each project",
+        paragraphs: [],
+        list: [
+          "Kitchens: the wait between installing cabinets and getting counters made to measure is often the longest single pause. Plan a temporary kitchen with a microwave and a fridge in another room.",
+          "Bathrooms: a small room, but many trades. Waterproofing and tile need time to cure, and glass shower doors are measured after the tile is done.",
+          "Basements: any moisture problem is fixed first. Framing, egress windows for bedrooms and more inspections add steps.",
+          "Decks: footings are inspected before framing starts, and outdoor work depends on the weather.",
+        ],
+        image: { src: "/images/bathrooms/walk-in-shower.jpg", alt: "Curbless walk-in shower with large-format tile" },
+      },
+      {
+        heading: "6. What causes delays (and how to avoid them)",
+        paragraphs: [],
+        list: [
+          "Late or changed selections: decide early and put it in writing.",
+          "Hidden damage: older homes can hide rot or old wiring. Fixing it right takes a little time.",
+          "Back-ordered items: order early, and have a second choice ready.",
+          "Weather: rain and cold slow outdoor work like decks and exteriors.",
+          "Inspection scheduling: your county sets the calendar, so a good contractor plans around it.",
+        ],
+      },
+      {
+        heading: "Ask for a schedule with your estimate",
+        paragraphs: [
+          "At your estimate, ask what happens week by week, when you'll be without a kitchen or bathroom, and who to call with questions. If you have a holiday, a graduation or guests coming, say so up front so the work can be planned around it.",
+          "We're happy to walk you through how a project like yours would go, step by step, at a free estimate.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const postUrl = (p: BlogPost) => `/blog/${p.slug}/`;
 
+/** Dates are "yyyy-mm-dd" or a full ISO time ("2026-12-18T14:00:00-05:00"); shown as Georgia's date. */
 export const formatDate = (iso: string) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  new Date(iso.includes("T") ? iso : `${iso}T12:00:00`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "America/New_York",
+  });
