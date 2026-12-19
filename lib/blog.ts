@@ -494,13 +494,15 @@ export const POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "5. What it means for each project",
-        paragraphs: [],
+        heading: "5. Typical time frames for each project",
+        paragraphs: [
+          "Every home is different, but home-improvement guides and contractors across the country give fairly similar ranges for the work on site. Planning, choices and ordering come on top of these.",
+        ],
         list: [
-          "Kitchens: the wait between installing cabinets and getting counters made to measure is often the longest single pause. Plan a temporary kitchen with a microwave and a fridge in another room.",
-          "Bathrooms: a small room, but many trades. Waterproofing and tile need time to cure, and glass shower doors are measured after the tile is done.",
-          "Basements: any moisture problem is fixed first. Framing, egress windows for bedrooms and more inspections add steps.",
-          "Decks: footings are inspected before framing starts, and outdoor work depends on the weather.",
+          "Kitchens: about 1 to 2 weeks for a cosmetic refresh (paint, backsplash, hardware), 4 to 8 weeks when cabinets, counters and appliances are replaced, and 8 to 12 weeks or more for a full remodel that moves walls. From first plans to a finished kitchen, 3 to 6 months is common, mostly because custom cabinets can take weeks to make. The wait between installing cabinets and getting counters made to measure is often the longest single pause, so plan a temporary kitchen with a microwave and a fridge in another room.",
+          "Bathrooms: about 1 to 3 weeks for a light refresh, 3 to 6 weeks for a moderate remodel, and 6 to 10 weeks for a full remodel down to the studs, especially when the shower, tub or toilet moves. It's a small room with many trades: waterproofing and tile need time to cure, and glass shower doors are measured after the tile is done.",
+          "Basements: about 4 to 8 weeks for most finished basements, longer for large spaces or ones with a bathroom, bar or kitchen. Any moisture problem is fixed first, and framing, egress windows for bedrooms and inspections add steps.",
+          "Decks: a few days for a small, simple deck and about 1 to 3 weeks for a standard deck with stairs and railings. Two-story, multi-level or covered decks and screened porches take longer. Footings are inspected before framing starts, and outdoor work depends on the weather.",
         ],
         image: { src: "/images/bathrooms/walk-in-shower.jpg", alt: "Curbless walk-in shower with large-format tile" },
       },
