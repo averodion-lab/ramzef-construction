@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { trackContactClicks } from "@/lib/analytics";
 
 /* Cookie choice. Nothing that tracks visitors loads until they press Accept.
    The choice is kept in this browser (localStorage) and can be changed with
@@ -54,7 +55,9 @@ export default function CookieConsent() {
     const t = choice ? 0 : window.setTimeout(() => setOpen(true), 600);
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_EVENT, reopen);
+    const stopTracking = trackContactClicks(); // no-op until analytics is accepted
     return () => {
+      stopTracking();
       window.clearTimeout(t);
       window.removeEventListener(OPEN_EVENT, reopen);
     };

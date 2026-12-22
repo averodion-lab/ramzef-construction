@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 import { SERVICES, SITE } from "@/lib/site";
 
 /* The estimate form sends through FormSubmit (https://formsubmit.co), a free
@@ -60,7 +61,9 @@ export default function ContactForm() {
             }),
           });
           const data = await res.json().catch(() => ({}));
-          setStatus(res.ok && String(data.success) !== "false" ? "sent" : "error");
+          const sent = res.ok && String(data.success) !== "false";
+          if (sent) track("generate_lead", { form: "estimate", project: get("service") || "not chosen" });
+          setStatus(sent ? "sent" : "error");
         } catch {
           setStatus("error");
         }

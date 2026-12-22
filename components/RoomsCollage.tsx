@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import InView from "./motion/InView";
-import useScrollProgress from "./motion/useScrollProgress";
 import { photo } from "@/lib/site";
 
 /* The room each card shows, with the line the floating boxes show while that
@@ -48,11 +47,15 @@ function ring(d: number) {
   return { y: lerp(RING[i].y, RING[i + 1].y, t), s: lerp(RING[i].s, RING[i + 1].s, t) };
 }
 
-/** "Every room of your home": the room photos as a fan of tilted cards that
- *  turns as the page scrolls. The floating boxes name the room of the card in
- *  the middle. Reduced motion: the fan stands still on the kitchen. */
+/** "Every room of your home": the room photos as a fan of tilted cards.
+ *  Visitors turn it sideways: swipe or drag, scroll sideways on a trackpad,
+ *  use the arrow buttons or the arrow keys. It never moves on its own and
+ *  page scrolling up and down leaves it alone. The floating boxes name the
+ *  room of the card in the middle. */
 export default function RoomsCollage() {
-  const [ref, p] = useScrollProgress<HTMLDivElement>();
+  const fan = useRef<HTMLDivElement>(null);
+  const [turn, setTurn] = useState(4); // index of the card in the middle (fractional while dragging)
+  const [dragging, setDragging] = useState(false);
   const [phone, setPhone] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 639px)");
@@ -62,9 +65,52 @@ export default function RoomsCollage() {
     return () => mq.removeEventListener("change", set);
   }, []);
 
-  // One full turn of the fan while the section passes through the screen;
-  // the white kitchen is in the middle when the fan is centred on screen.
-  const turn = (p - 0.5) * N * 1.2 + 4;
+  // Sideways trackpad / mouse-wheel scrolling turns the fan; up-and-down
+  // scrolling passes through to the page. It settles on a card after a pause.
+  useEffect(() => {
+    const el = fan.current;
+    if (!el) return;
+    let settle = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const step = el.querySelector<HTMLElement>(".fan-card")?.offsetWidth || 200;
+      setTurn((t) => t + e.deltaX / (step * 0.7));
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => setTurn((t) => Math.round(t)), 140);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      window.clearTimeout(settle);
+    };
+  }, []);
+
+  // Drag with a mouse or swipe with a finger.
+  const drag = useRef<{ x: number; start: number; step: number; moved: boolean } | null>(null);
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const step = (fan.current?.querySelector<HTMLElement>(".fan-card")?.offsetWidth || 200) * 0.7;
+    drag.current = { x: e.clientX, start: turn, step, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) < 6) return;
+    if (!d.moved) setDragging(true);
+    d.moved = true;
+    setTurn(d.start - dx / d.step);
+  };
+  const onPointerUp = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    setDragging(false);
+    setTurn((t) => Math.round(t));
+  };
+  const go = (by: number) => setTurn((t) => Math.round(t) + by);
+
   const active = ((Math.round(turn) % N) + N) % N;
   const room = ROOM[CARDS[active].room];
   const maxD = phone ? 2 : 4;
@@ -90,7 +136,22 @@ export default function RoomsCollage() {
         </InView>
       </div>
 
-      <div ref={ref} className="fan relative mx-auto mt-12 max-w-7xl sm:mt-16">
+      <div
+        ref={fan}
+        className={`fan relative mx-auto mt-12 max-w-7xl sm:mt-16 ${dragging ? "is-dragging" : ""}`}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Room photos: swipe, drag or use the arrow keys to turn"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") go(-1);
+          if (e.key === "ArrowRight") go(1);
+        }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+      >
         {CARDS.map((c, i) => {
           // Signed distance from the middle, wrapped so the fan loops.
           let off = (((i - turn) % N) + N) % N;
@@ -111,7 +172,7 @@ export default function RoomsCollage() {
               }}
             >
               <div className="fan-face relative h-full w-full overflow-hidden rounded-2xl bg-sand">
-                <Image src={ph.src} alt={ph.alt} fill sizes="(min-width:640px) 15vw, 30vw" className="object-cover" />
+                <Image src={ph.src} alt={ph.alt} fill draggable={false} sizes="(min-width:640px) 18vw, 40vw" className="pointer-events-none object-cover" />
               </div>
             </div>
           );
@@ -135,13 +196,28 @@ export default function RoomsCollage() {
       </div>
 
       {/* Phones: one box under the fan. */}
-      <div className="mx-5 mt-2 rounded-2xl bg-ink px-5 py-4 text-center text-cream sm:hidden" aria-live="polite">
+      <div className="mx-5 mt-4 rounded-2xl bg-ink px-5 py-4 text-center text-cream sm:hidden" aria-live="polite">
         <span key={active} className="chip-swap block">
           <span className="block font-display text-2xl leading-tight">
             {room.plain} <em>{room.accent}</em>
           </span>
           <span className="mt-1 block text-sm text-cream/70">{room.text}</span>
         </span>
+      </div>
+
+      {/* Arrow buttons: turn the fan one card at a time. */}
+      <div className="mt-6 flex items-center justify-center gap-4">
+        <button type="button" onClick={() => go(-1)} aria-label="Previous room" className="fan-arrow">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <p className="lux-label text-muted">Swipe to explore</p>
+        <button type="button" onClick={() => go(1)} aria-label="Next room" className="fan-arrow">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </section>
   );
