@@ -84,7 +84,7 @@ Domain property `ramzefconstruction.com` in ramzefconstruction@gmail.com's Searc
 
 ## Cookies and analytics
 
-`components/CookieConsent.tsx` asks every new visitor to Accept or Decline analytics cookies (choice in localStorage, reopened by "Cookie settings" in the footer). Nothing tracking loads before Accept. Analytics is off until the repo variable `GA_MEASUREMENT_ID` (a GA4 `G-...` ID) is set; then it loads only for visitors who accepted, and `layout.tsx` adds the Google hosts to the CSP. The privacy page describes this; keep it in step.
+`components/CookieConsent.tsx` asks every new visitor to Accept or Decline analytics cookies (choice in localStorage, reopened by "Cookie settings" in the footer). Nothing tracking loads before Accept. Google Analytics 4: account "Ramzef Construction", property ramzefconstruction.com (New York time), web stream ID `G-EV0L7YCJH0`, created 2026-12-22 in ramzefconstruction@gmail.com (Safari /u/5). It is the repo variable `GA_MEASUREMENT_ID`; it loads only for visitors who accepted, and `layout.tsx` adds the Google hosts to the CSP. The privacy page describes this; keep it in step.
 
 ## Security
 

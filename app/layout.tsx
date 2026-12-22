@@ -54,7 +54,7 @@ export const metadata: Metadata = {
    server needs eval). When adding a new outside service, add it here. */
 // Google Analytics hosts, allowed only when an analytics ID is set (it still
 // loads only after the visitor accepts cookies: components/CookieConsent.tsx).
-const GA = process.env.NEXT_PUBLIC_GA_ID ? " https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" : "";
+const GA = process.env.NEXT_PUBLIC_GA_ID ? " https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" : "";
 const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${GA}`,
