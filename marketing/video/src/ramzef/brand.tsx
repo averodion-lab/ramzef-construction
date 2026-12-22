@@ -268,7 +268,7 @@ export const EndCard: React.FC<{ line?: string }> = ({ line = "Family-owned · C
         >
           Free in-home estimate
         </div>
-        <div style={{ fontFamily: SERIF, fontSize: 78, color: C.cream, marginTop: 36 }}>{PHONE}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 60, letterSpacing: "0.04em", fontVariantNumeric: "lining-nums tabular-nums", color: C.cream, marginTop: 40 }}>{PHONE}</div>
       </div>
       <div style={{ ...d, marginTop: 30 }}>
         <Label style={{ fontSize: 24, color: "rgba(247,244,239,.75)" }}>ramzefconstruction.com</Label>

@@ -20,6 +20,7 @@ Look: warm, premium, calm. Dark charcoal + cream + stone beige, one red call-to-
 
 - **Headlines:** Cormorant Garamond (serif), regular weight, one *italic* accent word ("Every room *of your home*").
 - **Body / labels:** Montserrat. Small labels in spaced capitals (`letter-spacing ~0.3em`, uppercase), e.g. "FREE ESTIMATE".
+- **Phone numbers and other figures in Montserrat** (lining, straight numbers), never in Cormorant: its old-style numbers look crooked (owner's agency feedback 2026-12-22).
 - Fonts are free on Google Fonts; for renders load them locally or via Google Fonts.
 
 ## Logo

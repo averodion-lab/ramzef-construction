@@ -55,7 +55,7 @@ h1 em{font-style:italic;color:#d8c2a4}
 .tag.after{background:#f7f4ef;color:#1a1a1a;border-color:#f7f4ef}
 .cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .pill{background:#c62828;color:#fff;border-radius:999px;padding:24px 40px;font-size:19px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
-.phone{font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1;color:#f7f4ef;white-space:nowrap}
+.phone{font-family:Montserrat,sans-serif;font-weight:600;font-size:34px;letter-spacing:.04em;line-height:1;color:#f7f4ef;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 .url{font-size:17px;letter-spacing:.18em;color:rgba(247,244,239,.7);text-transform:uppercase}
 .divider{position:absolute;background:#f7f4ef}
 .stars{color:#f5b301;letter-spacing:.12em}
