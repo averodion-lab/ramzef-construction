@@ -75,6 +75,7 @@ Bing Webmaster Tools: site verified 2026-12-19 (ramzefconstruction@gmail.com, vi
 ## Google Business Profile and Bing Places (2026-12-19)
 
 GBP (location 4818994398371132544, managed by ramzefconstruction@gmail.com, edited in Safari as /u/5): primary category Remodeler; additional Kitchen remodeler, Bathroom remodeler, Deck builder, General contractor. Service area: Georgia, Atlanta, Blue Ridge, Canton, Woodstock, Alpharetta, Roswell, Marietta, Kennesaw, Cumming. Street address hidden (service-area business; it is the owner's home). Roofing and concrete services removed (owner: concrete only as part of a deck). Deck, porch, basement and restoration services added. New description (family-owned remodeler and general contractor in Canton). 21 project photos uploaded from `marketing/gbp-photos/`. Facebook link set to facebook.com/Ramzefconstructionllc.
+`/service-areas/` (2026-12-22) lists the GBP towns from `TOWNS` in `lib/site.ts` (Canton home base, `BASE_TOWN`); the business schema uses them as `areaServed` and Canton as `addressLocality` (town only, never the street). Keep `TOWNS` in step with the GBP service area. Separate town pages only once the owner says which projects were in which town.
 Bing Places listing imported from GBP with weekly sync (edit GBP, not Bing); address hidden there too.
 
 ## Search Console

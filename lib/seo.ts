@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SERVICES, serviceUrl, SITE, videoUrl, type Video } from "./site";
+import { BASE_TOWN, SERVICES, serviceUrl, SITE, TOWNS, videoUrl, type Video } from "./site";
 
 /* Search and link-preview settings in one place.
 
@@ -95,7 +95,7 @@ export const businessLd = {
   image: abs(OG.home),
   slogan: SITE.tagline,
   description:
-    "Family-owned home remodeling contractor serving the Atlanta metro, North Georgia, South Georgia and the Alabama lakes: kitchens, bathrooms, basements, decks, interiors and historic restoration.",
+    "Family-owned home remodeling contractor based in Canton, Georgia, serving the Atlanta metro, North Georgia, South Georgia and the Alabama lakes: kitchens, bathrooms, basements, decks, interiors and historic restoration.",
   telephone: SITE.phones[0].href.replace("tel:", ""),
   email: SITE.email,
   sameAs: SITE.social.map((s) => s.href),
@@ -105,9 +105,9 @@ export const businessLd = {
     contactType: "customer service",
     areaServed: "US-GA",
   })),
-  address: { "@type": "PostalAddress", addressRegion: "GA", addressCountry: "US" },
+  address: { "@type": "PostalAddress", addressLocality: BASE_TOWN, addressRegion: "GA", addressCountry: "US" },
   areaServed: [
-    { "@type": "City", name: "Atlanta", containedInPlace: { "@type": "State", name: "Georgia" } },
+    ...TOWNS.map((t) => ({ "@type": "City", name: t.name, containedInPlace: { "@type": "State", name: "Georgia" } })),
     { "@type": "AdministrativeArea", name: "North Georgia" },
     { "@type": "AdministrativeArea", name: "South Georgia" },
     { "@type": "State", name: "Alabama" },

@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       (s) => [serviceUrl(s), 0.9, "monthly", PHOTOS.filter((p) => p.category === s.category).map((p) => abs(p.src))] as [string, number, "monthly", string[]],
     ),
     ["/portfolio/", 0.9, "weekly", PHOTOS.map((p) => abs(p.src))],
+    ["/service-areas/", 0.8, "monthly"],
     ["/project-videos/", 0.7, "monthly"],
     ["/about/", 0.7, "monthly"],
     ["/blog/", 0.7, "weekly"],

@@ -30,6 +30,22 @@ export const SITE = {
   ],
 };
 
+/** Home base and the towns on the Google Business Profile's service area
+ *  (approved with the owner 2026-12-19). Used on /service-areas/ and in the
+ *  business structured data. Only the town is public, never the street. */
+export const BASE_TOWN = "Canton";
+export const TOWNS: { name: string; county: string }[] = [
+  { name: "Canton", county: "Cherokee County" },
+  { name: "Woodstock", county: "Cherokee County" },
+  { name: "Alpharetta", county: "Fulton County" },
+  { name: "Roswell", county: "Fulton County" },
+  { name: "Cumming", county: "Forsyth County" },
+  { name: "Marietta", county: "Cobb County" },
+  { name: "Kennesaw", county: "Cobb County" },
+  { name: "Atlanta", county: "Fulton and DeKalb counties" },
+  { name: "Blue Ridge", county: "Fannin County" },
+];
+
 export const NAV = [
   { href: "/services/", label: "Services" },
   { href: "/portfolio/", label: "Portfolio" },

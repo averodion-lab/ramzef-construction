@@ -3,7 +3,7 @@ import { Mark } from "@/components/Logo";
 import Social from "@/components/Social";
 import { NAV, SERVICES, serviceUrl, SITE } from "@/lib/site";
 
-const LINKS = [{ href: "/", label: "Home" }, ...NAV];
+const LINKS = [{ href: "/", label: "Home" }, ...NAV.slice(0, -1), { href: "/service-areas/", label: "Areas" }, ...NAV.slice(-1)];
 
 /** Phones and tablets: compact and centred (logo, tagline, one row of links,
  *  phones, email), like the travel site's footer. Computers (lg): four

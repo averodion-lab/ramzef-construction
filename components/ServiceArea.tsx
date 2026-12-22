@@ -41,7 +41,9 @@ export default function ServiceArea() {
             </li>
             <li className="flex items-center gap-4">
               <Icon d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12ZM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-              <span className="text-lg text-cream/85">{SITE.area}</span>
+              <Link href="/service-areas/" className="text-lg text-cream/85 underline decoration-white/25 underline-offset-4 transition-colors hover:text-brick-light">
+                Based in Canton · {SITE.area}
+              </Link>
             </li>
           </ul>
           <Link href="/contact/" className="btn btn-red lux-shine mt-10">

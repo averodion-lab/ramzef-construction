@@ -16,6 +16,7 @@ const PAGES = [
   ["portfolio", "images/bathrooms/black-vanity-marble.jpg", "Our Projects", "Real homes we remodeled across Georgia"],
   ["about", "images/interiors/vaulted-beam-dining.jpg", "A Family Business", "Building homes, creating dreams"],
   ["contact", "images/kitchens/cherry-kitchen-island.jpg", "Get a Free Estimate", "Call (678) 525-1010"],
+  ["service-areas", "images/outdoor/deck-stairs-step-lights.jpg", "Remodeling Near Canton, GA", "Cherokee, Cobb, Fulton and Forsyth counties"],
   // One per service page (/services/<slug>/), named service-<slug>.
   ["service-kitchen-remodeling", "images/kitchens/walnut-waterfall-island.jpg", "Kitchen Remodeling", "Cabinets, islands, stone counters and lighting"],
   ["service-bathroom-remodeling", "images/bathrooms/gold-fixture-shower.jpg", "Bathroom Remodeling", "Walk-in showers, tubs, vanities and tile"],
