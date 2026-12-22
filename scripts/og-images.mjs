@@ -32,6 +32,7 @@ const PAGES = [
   ["blog-bathroom-remodel-ideas-that-add-value", "images/before-after/spa-bath-room-after.jpg", "Bathroom Ideas That Add Value", "Walk-in showers, vanities, light and tile"],
   ["blog-how-much-does-a-remodel-cost", "images/kitchens/white-kitchen-wall-ovens.jpg", "What Sets the Cost of a Remodel", "Kitchens, baths, basements and decks"],
   ["blog-how-long-does-a-remodel-take", "images/interiors/open-plan-kitchen-view.jpg", "How Long a Remodel Takes", "Step by step, from choices to final inspection"],
+  ["blog-kitchen-remodel-ideas-guide", "images/kitchens/walnut-waterfall-island.jpg", "Kitchen Remodel Ideas", "Layout, island, cabinets, counters, lighting"],
   ["blog-planning-a-remodel-checklist", "images/kitchens/white-kitchen-navy-island.jpg", "Planning a Remodel?", "8 things to decide before your estimate"],
 ];
 

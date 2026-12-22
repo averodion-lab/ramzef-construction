@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   keywords: [],
 });
 
-const UPDATED = "November 29, 2026";
+const UPDATED = "December 22, 2026";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -66,7 +66,15 @@ export default function Privacy() {
           </Section>
 
           <Section title="Cookies and tracking">
-            <p>This website does not use advertising cookies or analytics tracking. If that changes, we will update this page first.</p>
+            <p>
+              This website does not use advertising cookies. When you first visit, we ask whether you accept analytics cookies. Only if you press
+              Accept may we use an analytics service (such as Google Analytics) to count visits and see which pages are useful. It gets
+              information like the pages you view and your approximate location, not your name. If you press Decline, no analytics cookies are
+              set.
+            </p>
+            <p>
+              Your choice is saved in your browser. You can change it any time with &ldquo;Cookie settings&rdquo; at the bottom of every page.
+            </p>
           </Section>
 
           <Section title="How long we keep it">

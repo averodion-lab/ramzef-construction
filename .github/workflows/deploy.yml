@@ -46,6 +46,7 @@ jobs:
           NEXT_PUBLIC_INDEXABLE: ${{ vars.SITE_DOMAIN != '' && 'true' || 'false' }}
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_MEASUREMENT_ID }}
         run: |
           npm run build
           touch out/.nojekyll

@@ -526,6 +526,120 @@ export const POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "kitchen-remodel-ideas-guide",
+    seoTitle: "Kitchen Remodel Ideas: A Planning Guide",
+    description:
+      "Kitchen remodel ideas that work: layout, island size, cabinets, quartz vs granite counters, lighting and floors, plus what to ask before you hire.",
+    heading: ["Kitchen remodel ideas", "that really work."],
+    title: "Kitchen remodel ideas: layout, island, cabinets, counters and lighting",
+    excerpt:
+      "The kitchen is the room people search for most before they remodel. Here's how to plan one that works every day: the layout, the island, cabinets, quartz or granite, lighting and floors, and what to ask your contractor.",
+    topic: "Kitchens",
+    date: "2026-12-22T09:00:00-05:00",
+    minutes: 8,
+    image: { src: "/images/kitchens/walnut-waterfall-island.jpg", alt: "Walnut kitchen with a marble waterfall island" },
+    keywords: [
+      "kitchen remodel ideas",
+      "kitchen remodel Atlanta",
+      "kitchen island ideas",
+      "quartz vs granite countertops",
+      "kitchen cabinet ideas",
+      "kitchen lighting ideas",
+      "kitchen remodel Canton GA",
+    ],
+    service: { href: "/services/kitchen-remodeling/", label: "Kitchen remodeling" },
+    sections: [
+      {
+        paragraphs: [
+          "Of all the rooms in a house, the kitchen is the one people research most before they remodel, and for good reason. It's where you cook, eat, help with homework and end up standing with guests at every party. It also has the most moving parts: plumbing, gas, electrical, cabinets, stone, lighting and appliances all have to fit together.",
+          "Pretty photos are a good start, but the kitchens people love years later are the ones that were planned around how the family actually lives. Here's how to think it through, one decision at a time.",
+        ],
+      },
+      {
+        heading: "1. Start with how you use the kitchen",
+        paragraphs: [
+          "Before picking a single finish, make a short list. Who cooks, and how often? Do two people cook at once? Do the kids do homework at the counter? Do you host big holidays, or is it mostly weeknight dinners? Where do the groceries land, and where does the mail pile up?",
+          "Then write down what bothers you today: not enough counter space, a corner cabinet nobody can reach, a dark work area, a fridge door that blocks the walkway. A good remodel fixes those first. The answers shape everything else on this list.",
+        ],
+      },
+      {
+        heading: "2. Layout: plan zones, and keep the plumbing if you can",
+        paragraphs: [
+          "Most kitchen layouts are some version of a galley, an L, a U or an open plan with an island. Whatever the shape, think in zones: a place to prep, a place to cook, a place to clean up and a place to store food, with the sink, range and fridge close enough to move between easily but not crowding each other.",
+          "One of the biggest choices is whether to keep the sink, range and dishwasher where they are. Leaving plumbing and gas in place keeps a project simpler. Moving them is often worth it, especially when you open a wall to the living room, but it should be a deliberate decision, not a surprise.",
+        ],
+        image: { src: "/images/kitchens/white-kitchen-navy-island.jpg", alt: "White shaker kitchen with a navy island and double wall ovens" },
+      },
+      {
+        heading: "3. The island: size it for the room, not the photo",
+        paragraphs: [
+          "An island is on almost every wish list, and it earns its place: extra prep space, storage, seating and somewhere for people to gather without being in the cook's way. The mistake is making it too big for the room.",
+          "The National Kitchen & Bath Association's planning guidelines are a useful check. They recommend walkways of at least 42 inches around a work area for one cook and 48 inches for two, and about 24 inches of counter width for each seat. If the island you want leaves less room than that, a smaller island, a peninsula or a table may work better.",
+        ],
+        list: [
+          "Decide what the island is for: prep, cleanup (with a sink), cooking (with a cooktop), seating or storage.",
+          "Plan outlets on the island; it's where small appliances end up.",
+          "A waterfall edge, where the stone runs down the sides, makes the island the centerpiece of the room.",
+        ],
+      },
+      {
+        heading: "4. Cabinets: more drawers, taller uppers",
+        paragraphs: [
+          "Cabinets take up most of the space and most of what you see. Shaker doors stay the most popular because they suit almost any style, from white and classic to navy, green or black. Wood tones like walnut and cherry are back too, often paired with a lighter counter.",
+        ],
+        list: [
+          "Deep drawers for pots and dishes are easier to use than base cabinets with shelves.",
+          "Cabinets that go up to the ceiling add storage and avoid a dusty gap on top.",
+          "Pull-outs for trash and recycling, a spice drawer and a tray divider over the oven make daily life easier.",
+          "Open shelves look great in a section or two; full walls of them need more dusting and tidying.",
+        ],
+        image: { src: "/images/kitchens/navy-farmhouse-sink-shelves.jpg", alt: "Navy cabinets with brass pulls, a farmhouse sink, floating wood shelves and a white herringbone wall" },
+      },
+      {
+        heading: "5. Countertops: quartz or granite?",
+        paragraphs: [
+          "It's one of the most searched kitchen questions, and both are excellent choices. The difference is in how they're made and how you live with them.",
+        ],
+        list: [
+          "Quartz is engineered from crushed quartz and resin. It isn't porous, so it doesn't need sealing and resists stains, and the color is consistent from slab to slab. It doesn't like direct heat, so use trivets for hot pans.",
+          "Granite is natural stone, cut from the earth, so every slab is one of a kind. It handles heat well. Because it's porous, it should be sealed from time to time to keep stains out.",
+          "Marble and marble-look quartz give the classic white veined look; real marble is softer and shows etching from acids like lemon juice and wine.",
+        ],
+      },
+      {
+        heading: "6. Lighting in layers",
+        paragraphs: [
+          "Lighting is the upgrade people most often wish they'd spent more on. A single ceiling fixture leaves you working in your own shadow. Plan three layers: general light from recessed fixtures, task light under the upper cabinets right over the counters, and pendants over the island or sink that double as decoration. Put them on separate switches or dimmers so the kitchen works for cooking at noon and for dinner at night.",
+        ],
+        image: { src: "/images/kitchens/cherry-kitchen-island.jpg", alt: "Cherry kitchen with a stone island and crystal pendants" },
+      },
+      {
+        heading: "7. Floors, backsplash and the finishing touches",
+        paragraphs: [
+          "Kitchen floors take water, dropped pans and a lot of foot traffic. Tile and luxury vinyl plank both hold up well; hardwood is beautiful and works when spills are wiped up quickly. If the kitchen opens to the living room, running the same floor through both makes the space feel bigger.",
+          "The backsplash is where you can have fun: subway tile, herringbone, zellige-style tile or a full slab of the counter stone. Hardware, faucet and light fixtures are the jewelry of the room; matching their finish (black, brass or nickel) ties it together.",
+        ],
+      },
+      {
+        heading: "8. Questions to ask before you hire",
+        paragraphs: ["A kitchen is a big project, so ask every contractor the same questions and compare the answers:"],
+        list: [
+          "Will you visit my home and measure before you give me a price?",
+          "What exactly does the estimate include: demolition, plumbing, electrical, drywall, paint, cleanup?",
+          "Who orders the cabinets, counters and appliances, and how long do they take to arrive?",
+          "What will the schedule look like, and how long will I be without a working kitchen?",
+          "How will you protect the rest of my home from dust, and who do I call with questions?",
+        ],
+      },
+      {
+        heading: "Ready to plan your kitchen?",
+        paragraphs: [
+          "Bring your wish list, your photos and the things that bother you about your kitchen today. We'll visit your home, talk through the layout, the island, cabinets and counters, and give you a free, honest estimate.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const postUrl = (p: BlogPost) => `/blog/${p.slug}/`;

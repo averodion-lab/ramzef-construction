@@ -9,7 +9,7 @@ Marketing website for **Ramzef Construction LLC**, a family-owned home remodelin
 - **Look and motion** are taken from the owner's other project, `/Users/rodionaverianov/TravelWebSite/frontend` (components in `components/lux/`, CSS in `app/globals.css`). When the owner asks for "the animation from the travel site", look there first and port it.
 - **Colors, business name and logo** come from the old WordPress site. Keep them.
 - kovsk.com is the second design reference (owner's pick): announcement bar, pill buttons, two-tone headings that fill with colour on scroll (`TwoTone`), review badges, service area on a real map (`ServiceArea` + `GeorgiaMap`: Leaflet, darkened OpenStreetMap tiles, Georgia outline from `lib/georgia.json`), FAQ (`Faq`).
-- The owner likes: the showreel from https://kovsk.com (`Showreel`: coverflow of portrait cards, centre one plays with story dashes, auto-advances), placed directly under the full-screen hero, videos only. The hero stays the original left-aligned deck-photo design: the owner rejected a centred kovsk-style hero. Also liked: the pinned scroll where four room photos change with their text (`StepInside`), the room photos (`RoomsCollage`, now a kovsk-style fan of tilted cards with the four rooms underneath; owner asked for it 2026-12-22), the values circle (`Values`), and the rolling numbers.
+- The owner likes: the showreel from https://kovsk.com (`Showreel`: coverflow of portrait cards, centre one plays with story dashes, auto-advances), placed directly under the full-screen hero, videos only. The hero stays the original left-aligned deck-photo design: the owner rejected a centred kovsk-style hero. Also liked: the pinned scroll where four room photos change with their text (`StepInside`), the room photos (`RoomsCollage`, now a kovsk-style fan of tilted cards that turns with the page scroll, its floating boxes naming the room in the middle card; cards are not links, owner's request 2026-12-22), the values circle (`Values`), and the rolling numbers.
 
 ## Stack
 
@@ -81,6 +81,10 @@ Bing Places listing imported from GBP with weekly sync (edit GBP, not Bing); add
 ## Search Console
 
 Domain property `ramzefconstruction.com` in ramzefconstruction@gmail.com's Search Console, verified by a TXT record at GoDaddy (keep it). Sitemap submitted 2026-12-09.
+
+## Cookies and analytics
+
+`components/CookieConsent.tsx` asks every new visitor to Accept or Decline analytics cookies (choice in localStorage, reopened by "Cookie settings" in the footer). Nothing tracking loads before Accept. Analytics is off until the repo variable `GA_MEASUREMENT_ID` (a GA4 `G-...` ID) is set; then it loads only for visitors who accepted, and `layout.tsx` adds the Google hosts to the CSP. The privacy page describes this; keep it in step.
 
 ## Security
 

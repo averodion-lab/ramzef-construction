@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import CookieConsent from "@/components/CookieConsent";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { abs, businessLd, INDEXABLE, OG, SITE_URL, websiteLd } from "@/lib/seo";
@@ -51,14 +52,17 @@ export const metadata: Metadata = {
    Anything injected from elsewhere is blocked. Inline scripts stay allowed
    because Next.js needs them on a static export. Production only (the dev
    server needs eval). When adding a new outside service, add it here. */
+// Google Analytics hosts, allowed only when an analytics ID is set (it still
+// loads only after the visitor accepts cookies: components/CookieConsent.tsx).
+const GA = process.env.NEXT_PUBLIC_GA_ID ? " https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" : "";
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${GA}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://tile.openstreetmap.org",
+  `img-src 'self' data: blob: https://tile.openstreetmap.org${GA}`,
   "media-src 'self'",
   "font-src 'self' data:",
-  "connect-src 'self' https://formsubmit.co",
+  `connect-src 'self' https://formsubmit.co${GA}`,
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -82,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </noscript>
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mark } from "@/components/Logo";
 import Social from "@/components/Social";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 import { NAV, SERVICES, serviceUrl, SITE } from "@/lib/site";
 
 const LINKS = [{ href: "/", label: "Home" }, ...NAV.slice(0, -1), { href: "/service-areas/", label: "Areas" }, ...NAV.slice(-1)];
@@ -105,9 +106,12 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {SITE.name} LLC. All rights reserved.
           </p>
-          <Link href="/privacy/" className="inline-block py-1 hover:text-cream">
-            Privacy policy
-          </Link>
+          <span className="flex gap-6">
+            <Link href="/privacy/" className="inline-block py-1 hover:text-cream">
+              Privacy policy
+            </Link>
+            <CookieSettingsButton className="inline-block cursor-pointer py-1 hover:text-cream" />
+          </span>
         </div>
       </div>
     </footer>

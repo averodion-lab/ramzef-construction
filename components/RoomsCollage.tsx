@@ -1,51 +1,73 @@
-import type { CSSProperties } from "react";
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import InView from "./motion/InView";
-import { photo, SITE } from "@/lib/site";
+import useScrollProgress from "./motion/useScrollProgress";
+import { photo } from "@/lib/site";
 
-function Room({ n, plain, accent, text, href }: { n: string; plain: string; accent: string; text: string; href: string }) {
-  return (
-    <InView className="lux-rise">
-      <p className="text-xs text-muted">({n})</p>
-      <h3 className="mt-2 font-display text-[1.7rem] leading-tight sm:text-4xl lg:mt-3">
-        {plain} <em>{accent}</em>
-      </h3>
-      <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm lg:mt-3">{text}</p>
-      <Link href={href} className="tap lux-label mt-4 inline-block border-b border-ink pb-1 text-[0.62rem]">
-        See projects
-      </Link>
-    </InView>
-  );
+/* The room each card shows, with the line the floating boxes show while that
+   card is in the middle. */
+const ROOM = {
+  kitchens: { plain: "Kitchens", accent: "to gather in.", text: "Islands, stone counters and custom cabinets." },
+  bathrooms: { plain: "Bathrooms", accent: "to unwind.", text: "Walk-in showers, freestanding tubs, tile and glass." },
+  basements: { plain: "Basements", accent: "to live in.", text: "Bars, media rooms and a home spa with a sauna." },
+  outdoor: { plain: "Decks", accent: "to step out on.", text: "Decks, screened porches and railings, built to last." },
+  interiors: { plain: "Interiors", accent: "to open up.", text: "Open floor plans, ceilings, floors and stairs." },
+} as const;
+type Room = keyof typeof ROOM;
+
+const CARDS: { room: Room; file: string }[] = [
+  { room: "basements", file: "sauna-red-lighting" },
+  { room: "interiors", file: "open-plan-living" },
+  { room: "outdoor", file: "composite-deck-steps" },
+  { room: "kitchens", file: "black-shaker-kitchen" },
+  { room: "kitchens", file: "white-kitchen-navy-island" },
+  { room: "bathrooms", file: "freestanding-tub-window" },
+  { room: "basements", file: "media-room-green-ceiling" },
+  { room: "bathrooms", file: "soaking-tub-black-fixtures" },
+  { room: "outdoor", file: "two-story-deck-framing" },
+];
+const N = CARDS.length;
+
+/* Shape of the fan by distance from the middle (after kovsk.com's hero cards):
+   each step out tilts 5° more, sits lower and is a little smaller. */
+const RING = [
+  { y: 0, s: 1 },
+  { y: 5, s: 0.9 },
+  { y: 13, s: 0.82 },
+  { y: 24, s: 0.76 },
+  { y: 36, s: 0.7 },
+  { y: 50, s: 0.64 },
+];
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+function ring(d: number) {
+  const i = Math.min(Math.floor(d), RING.length - 2);
+  const t = Math.min(d - i, 1);
+  return { y: lerp(RING[i].y, RING[i + 1].y, t), s: lerp(RING[i].s, RING[i + 1].s, t) };
 }
 
-/* Position in the fan, centre outwards (after kovsk.com's hero cards): each
-   step out tilts 5° more, sits lower and is a little smaller. */
-const RING = [
-  { r: 0, y: 0, s: 1 },
-  { r: 5, y: 5, s: 0.9 },
-  { r: 10, y: 13, s: 0.82 },
-  { r: 15, y: 24, s: 0.76 },
-  { r: 20, y: 36, s: 0.7 },
-];
-
-/** "Every room of your home": the room photos as a fan of tilted portrait
- *  cards that spreads out from the centre when it scrolls into view (after
- *  kovsk.com's hero), with the four rooms and their lines underneath. */
+/** "Every room of your home": the room photos as a fan of tilted cards that
+ *  turns as the page scrolls. The floating boxes name the room of the card in
+ *  the middle. Reduced motion: the fan stands still on the kitchen. */
 export default function RoomsCollage() {
-  // Left to right; the middle one is in front. Phones show the middle five.
-  const cards = [
-    { ...photo("basements", "sauna-red-lighting"), href: "/portfolio/?room=basements" },
-    { ...photo("interiors", "open-plan-living"), href: "/portfolio/?room=interiors" },
-    { ...photo("outdoor", "composite-deck-steps"), href: "/portfolio/?room=outdoor" },
-    { ...photo("kitchens", "black-shaker-kitchen"), href: "/portfolio/?room=kitchens" },
-    { ...photo("kitchens", "white-kitchen-navy-island"), href: "/portfolio/?room=kitchens" },
-    { ...photo("bathrooms", "freestanding-tub-window"), href: "/portfolio/?room=bathrooms" },
-    { ...photo("basements", "media-room-green-ceiling"), href: "/portfolio/?room=basements" },
-    { ...photo("bathrooms", "soaking-tub-black-fixtures"), href: "/portfolio/?room=bathrooms" },
-    { ...photo("outdoor", "two-story-deck-framing"), href: "/portfolio/?room=outdoor" },
-  ];
-  const mid = (cards.length - 1) / 2;
+  const [ref, p] = useScrollProgress<HTMLDivElement>();
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const set = () => setPhone(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+
+  // One full turn of the fan while the section passes through the screen;
+  // the white kitchen is in the middle when the fan is centred on screen.
+  const turn = (p - 0.5) * N * 1.2 + 4;
+  const active = ((Math.round(turn) % N) + N) % N;
+  const room = ROOM[CARDS[active].room];
+  const maxD = phone ? 2 : 4;
 
   return (
     <section className="overflow-hidden pb-14 pt-16 sm:pb-20 sm:pt-24">
@@ -68,62 +90,58 @@ export default function RoomsCollage() {
         </InView>
       </div>
 
-      <InView className="fan relative mx-auto mt-12 max-w-7xl sm:mt-16">
-        {cards.map((c, i) => {
-          const off = i - mid;
+      <div ref={ref} className="fan relative mx-auto mt-12 max-w-7xl sm:mt-16">
+        {CARDS.map((c, i) => {
+          // Signed distance from the middle, wrapped so the fan loops.
+          let off = (((i - turn) % N) + N) % N;
+          if (off > N / 2) off -= N;
           const d = Math.abs(off);
-          const ring = RING[d];
-          const dir = Math.sign(off);
+          const { y, s } = ring(d);
+          const opacity = Math.max(0, Math.min(1, (maxD + 0.5 - d) / 0.5));
+          const ph = photo(c.room, c.file);
           return (
             <div
-              key={c.src}
-              className={`fan-card ${d >= 3 ? "max-sm:hidden" : ""}`}
-              style={
-                {
-                  "--x": off,
-                  "--r": `${dir * ring.r}deg`,
-                  "--y": `${ring.y}%`,
-                  "--s": ring.s,
-                  "--o": d,
-                  zIndex: 10 - d,
-                } as CSSProperties
-              }
+              key={c.file}
+              className="fan-card"
+              aria-hidden={opacity === 0}
+              style={{
+                transform: `translateX(calc(-50% + ${off} * var(--step) * 100%)) translateY(${y}%) rotate(${off * 5}deg) scale(${s})`,
+                opacity,
+                zIndex: Math.round(20 - d * 2),
+              }}
             >
-              <Link href={c.href} className="fan-lift relative block h-full w-full overflow-hidden rounded-2xl bg-sand" aria-label={c.alt}>
-                <Image src={c.src} alt={c.alt} fill sizes="(min-width:640px) 13vw, 30vw" className="object-cover" />
-              </Link>
+              <div className="fan-face relative h-full w-full overflow-hidden rounded-2xl bg-sand">
+                <Image src={ph.src} alt={ph.alt} fill sizes="(min-width:640px) 15vw, 30vw" className="object-cover" />
+              </div>
             </div>
           );
         })}
 
-        {/* Two real facts floating over the cards, like kovsk's stat chips. */}
-        <div className="fan-chip left-[6%] top-[12%] hidden sm:flex" style={{ "--o": 5 } as CSSProperties}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#f5b301]" aria-hidden="true">
-            ★
-          </span>
-          <span>
-            <span className="block text-xs text-cream/65">Google reviews</span>
-            <span className="block font-display text-2xl leading-tight">{SITE.googleReviewCount} × five stars</span>
-          </span>
-        </div>
-        <div className="fan-chip right-[6%] top-[48%] hidden sm:flex" style={{ "--o": 6 } as CSSProperties}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10" aria-hidden="true">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5" />
-            </svg>
-          </span>
-          <span>
-            <span className="block text-xs text-cream/65">Family-owned</span>
-            <span className="block font-display text-2xl leading-tight">Canton, Georgia</span>
+        {/* Floating boxes: the room in the middle card and what we build there. */}
+        <div className="fan-chip left-[6%] top-[10%] hidden sm:flex" aria-live="polite">
+          <span key={active} className="chip-swap block">
+            <span className="block text-xs text-cream/65">Room by room</span>
+            <span className="block font-display text-2xl leading-tight">
+              {room.plain} <em>{room.accent}</em>
+            </span>
           </span>
         </div>
-      </InView>
+        <div className="fan-chip right-[6%] top-[48%] hidden max-w-[17rem] sm:flex">
+          <span key={active} className="chip-swap block">
+            <span className="block text-xs text-cream/65">What we build</span>
+            <span className="block text-sm leading-snug">{room.text}</span>
+          </span>
+        </div>
+      </div>
 
-      <div className="mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 sm:mt-16 sm:px-8 lg:grid-cols-4 lg:gap-x-10">
-        <Room n="01" plain="Kitchens" accent="to gather in." text="Islands, stone counters and custom cabinets." href="/portfolio/?room=kitchens" />
-        <Room n="02" plain="Bathrooms" accent="to unwind." text="Walk-in showers, freestanding tubs, tile and glass." href="/portfolio/?room=bathrooms" />
-        <Room n="03" plain="Basements" accent="to live in." text="Bars, media rooms and a home spa with a sauna." href="/portfolio/?room=basements" />
-        <Room n="04" plain="Decks" accent="to step out on." text="Decks, screened porches and railings, built to last." href="/portfolio/?room=outdoor" />
+      {/* Phones: one box under the fan. */}
+      <div className="mx-5 mt-2 rounded-2xl bg-ink px-5 py-4 text-center text-cream sm:hidden" aria-live="polite">
+        <span key={active} className="chip-swap block">
+          <span className="block font-display text-2xl leading-tight">
+            {room.plain} <em>{room.accent}</em>
+          </span>
+          <span className="mt-1 block text-sm text-cream/70">{room.text}</span>
+        </span>
       </div>
     </section>
   );
