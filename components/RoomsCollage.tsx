@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import InView from "./motion/InView";
 import { photo } from "@/lib/site";
 
@@ -29,6 +29,7 @@ const CARDS: { room: Room; file: string }[] = [
   { room: "outdoor", file: "two-story-deck-framing" },
 ];
 const N = CARDS.length;
+const START = 4; // the white kitchen starts in the middle
 
 /* Shape of the fan by distance from the middle (after kovsk.com's hero cards):
    each step out tilts 5° more, sits lower and is a little smaller. */
@@ -41,79 +42,187 @@ const RING = [
   { y: 50, s: 0.64 },
 ];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-function ring(d: number) {
-  const i = Math.min(Math.floor(d), RING.length - 2);
-  const t = Math.min(d - i, 1);
-  return { y: lerp(RING[i].y, RING[i + 1].y, t), s: lerp(RING[i].s, RING[i + 1].s, t) };
-}
+const wrap = (i: number) => ((Math.round(i) % N) + N) % N;
 
 /** "Every room of your home": the room photos as a fan of tilted cards.
- *  Visitors turn it sideways: swipe or drag, scroll sideways on a trackpad,
- *  use the arrow buttons or the arrow keys. It never moves on its own and
- *  page scrolling up and down leaves it alone. The floating boxes name the
- *  room of the card in the middle. */
+ *  Visitors turn it sideways: swipe or drag (with momentum), scroll sideways
+ *  on a trackpad, or use the arrow buttons / arrow keys. It never moves on its
+ *  own and page scrolling up and down leaves it alone. The floating boxes
+ *  name the room of the card in the middle.
+ *
+ *  Smoothness: the cards are moved directly with requestAnimationFrame
+ *  (GPU transforms only, no React re-render per frame); React only re-renders
+ *  when the middle card changes, to update the boxes. */
 export default function RoomsCollage() {
   const fan = useRef<HTMLDivElement>(null);
-  const [turn, setTurn] = useState(4); // index of the card in the middle (fractional while dragging)
-  const [dragging, setDragging] = useState(false);
-  const [phone, setPhone] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    const set = () => setPhone(mq.matches);
-    set();
-    mq.addEventListener("change", set);
-    return () => mq.removeEventListener("change", set);
+  const cards = useRef<(HTMLDivElement | null)[]>([]);
+  const [active, setActive] = useState(START);
+
+  // Motion state, kept outside React so moving never re-renders.
+  const m = useRef({
+    pos: START, // fractional index of the card in the middle
+    target: START,
+    vel: 0, // cards per ms, while dragging
+    dragging: false,
+    startX: 0,
+    startPos: 0,
+    lastX: 0,
+    lastT: 0,
+    step: 200, // px of drag per card
+    maxD: 4,
+    frame: 0,
+    active: START,
+    reduce: false,
+  });
+
+  const paint = useCallback(() => {
+    const s = m.current;
+    for (let i = 0; i < N; i++) {
+      const el = cards.current[i];
+      if (!el) continue;
+      let off = (((i - s.pos) % N) + N) % N;
+      if (off > N / 2) off -= N;
+      const d = Math.abs(off);
+      const k = Math.min(Math.floor(d), RING.length - 2);
+      const t = Math.min(d - k, 1);
+      const y = lerp(RING[k].y, RING[k + 1].y, t);
+      const sc = lerp(RING[k].s, RING[k + 1].s, t);
+      const op = Math.max(0, Math.min(1, (s.maxD + 0.5 - d) / 0.5));
+      el.style.transform = `translate3d(calc(-50% + ${(off * 100 * 0.62).toFixed(3)}%), ${y.toFixed(3)}%, 0) rotate(${(off * 5).toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+      el.style.opacity = op.toFixed(3);
+      el.style.visibility = op === 0 ? "hidden" : "visible";
+      const z = String(20 - Math.round(d * 2));
+      if (el.style.zIndex !== z) el.style.zIndex = z;
+    }
+    const a = wrap(s.pos);
+    if (a !== s.active) {
+      s.active = a;
+      setActive(a);
+    }
   }, []);
 
-  // Sideways trackpad / mouse-wheel scrolling turns the fan; up-and-down
-  // scrolling passes through to the page. It settles on a card after a pause.
+  // Eases pos toward target each frame until it settles.
+  const run = useCallback(() => {
+    const s = m.current;
+    if (s.frame) return;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(48, now - last);
+      last = now;
+      if (!s.dragging) {
+        const diff = s.target - s.pos;
+        // Critically damped-feeling ease, frame-rate independent.
+        s.pos += diff * (1 - Math.exp(-dt / (s.reduce ? 1 : 110)));
+        if (Math.abs(diff) < 0.0008) {
+          s.pos = s.target;
+          paint();
+          s.frame = 0;
+          return;
+        }
+      }
+      paint();
+      s.frame = requestAnimationFrame(tick);
+    };
+    s.frame = requestAnimationFrame(tick);
+  }, [paint]);
+
+  const go = useCallback(
+    (by: number) => {
+      const s = m.current;
+      s.target = Math.round(s.target) + by;
+      run();
+    },
+    [run],
+  );
+
   useEffect(() => {
+    const s = m.current;
     const el = fan.current;
     if (!el) return;
+    s.reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const measure = () => {
+      s.step = (cards.current[0]?.offsetWidth || 260) * 0.62;
+      s.maxD = window.matchMedia("(max-width: 639px)").matches ? 2 : 4;
+      paint();
+    };
+    measure();
+    window.addEventListener("resize", measure);
+
+    // Sideways trackpad / mouse-wheel scrolling turns the fan; up-and-down
+    // scrolling passes through to the page. Settles on a card after a pause.
     let settle = 0;
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
-      const step = el.querySelector<HTMLElement>(".fan-card")?.offsetWidth || 200;
-      setTurn((t) => t + e.deltaX / (step * 0.7));
+      s.target += e.deltaX / s.step;
+      run();
       window.clearTimeout(settle);
-      settle = window.setTimeout(() => setTurn((t) => Math.round(t)), 140);
+      settle = window.setTimeout(() => {
+        s.target = Math.round(s.target);
+        run();
+      }, 120);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      el.removeEventListener("wheel", onWheel);
-      window.clearTimeout(settle);
+
+    // Drag with a mouse or swipe with a finger; flings carry on and snap.
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      s.dragging = false;
+      s.startX = s.lastX = e.clientX;
+      s.startPos = s.pos;
+      s.lastT = e.timeStamp;
+      s.vel = 0;
+      el.setPointerCapture(e.pointerId);
+      el.dataset.down = "1";
     };
-  }, []);
+    const onMove = (e: PointerEvent) => {
+      if (!el.dataset.down) return;
+      const dx = e.clientX - s.startX;
+      if (!s.dragging) {
+        if (Math.abs(dx) < 4) return;
+        s.dragging = true;
+        el.classList.add("is-dragging");
+        run();
+      }
+      const dt = Math.max(1, e.timeStamp - s.lastT);
+      const v = -(e.clientX - s.lastX) / s.step / dt;
+      s.vel = s.vel * 0.6 + v * 0.4; // smoothed velocity
+      s.lastX = e.clientX;
+      s.lastT = e.timeStamp;
+      s.pos = s.startPos - dx / s.step;
+      s.target = s.pos;
+    };
+    const onUp = () => {
+      if (!el.dataset.down) return;
+      delete el.dataset.down;
+      if (s.dragging) {
+        s.dragging = false;
+        el.classList.remove("is-dragging");
+        // Momentum: a quick flick travels further, then lands on a card.
+        const fling = Math.max(-3, Math.min(3, s.vel * 220));
+        s.target = Math.round(s.pos + fling);
+        run();
+      }
+    };
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
 
-  // Drag with a mouse or swipe with a finger.
-  const drag = useRef<{ x: number; start: number; step: number; moved: boolean } | null>(null);
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    const step = (fan.current?.querySelector<HTMLElement>(".fan-card")?.offsetWidth || 200) * 0.7;
-    drag.current = { x: e.clientX, start: turn, step, moved: false };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d) return;
-    const dx = e.clientX - d.x;
-    if (!d.moved && Math.abs(dx) < 6) return;
-    if (!d.moved) setDragging(true);
-    d.moved = true;
-    setTurn(d.start - dx / d.step);
-  };
-  const onPointerUp = () => {
-    if (!drag.current) return;
-    drag.current = null;
-    setDragging(false);
-    setTurn((t) => Math.round(t));
-  };
-  const go = (by: number) => setTurn((t) => Math.round(t) + by);
+    return () => {
+      window.removeEventListener("resize", measure);
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+      window.clearTimeout(settle);
+      cancelAnimationFrame(s.frame);
+      s.frame = 0;
+    };
+  }, [paint, run]);
 
-  const active = ((Math.round(turn) % N) + N) % N;
   const room = ROOM[CARDS[active].room];
-  const maxD = phone ? 2 : 4;
 
   return (
     <section className="overflow-hidden pb-14 pt-16 sm:pb-20 sm:pt-24">
@@ -138,7 +247,7 @@ export default function RoomsCollage() {
 
       <div
         ref={fan}
-        className={`fan relative mx-auto mt-12 max-w-7xl sm:mt-16 ${dragging ? "is-dragging" : ""}`}
+        className="fan relative mx-auto mt-12 max-w-7xl sm:mt-16"
         role="region"
         aria-roledescription="carousel"
         aria-label="Room photos: swipe, drag or use the arrow keys to turn"
@@ -147,32 +256,27 @@ export default function RoomsCollage() {
           if (e.key === "ArrowLeft") go(-1);
           if (e.key === "ArrowRight") go(1);
         }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
       >
         {CARDS.map((c, i) => {
-          // Signed distance from the middle, wrapped so the fan loops.
-          let off = (((i - turn) % N) + N) % N;
-          if (off > N / 2) off -= N;
-          const d = Math.abs(off);
-          const { y, s } = ring(d);
-          const opacity = Math.max(0, Math.min(1, (maxD + 0.5 - d) / 0.5));
           const ph = photo(c.room, c.file);
           return (
             <div
               key={c.file}
-              className="fan-card"
-              aria-hidden={opacity === 0}
-              style={{
-                transform: `translateX(calc(-50% + ${off} * var(--step) * 100%)) translateY(${y}%) rotate(${off * 5}deg) scale(${s})`,
-                opacity,
-                zIndex: Math.round(20 - d * 2),
+              ref={(el) => {
+                cards.current[i] = el;
               }}
+              className="fan-card"
             >
               <div className="fan-face relative h-full w-full overflow-hidden rounded-2xl bg-sand">
-                <Image src={ph.src} alt={ph.alt} fill draggable={false} sizes="(min-width:640px) 18vw, 40vw" className="pointer-events-none object-cover" />
+                <Image
+                  src={ph.src}
+                  alt={ph.alt}
+                  fill
+                  draggable={false}
+                  priority={Math.abs(i - START) <= 2}
+                  sizes="(min-width:640px) 18vw, 40vw"
+                  className="pointer-events-none object-cover"
+                />
               </div>
             </div>
           );

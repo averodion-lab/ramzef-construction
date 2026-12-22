@@ -387,7 +387,6 @@ body {
    sets each card's transform and the transition eases it onto the next card. */
 .fan { --w: min(17.5vw, 16.5rem); --step: 0.62; height: calc(var(--w) * 5 / 3 * 1.3); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .fan.is-dragging { cursor: grabbing; }
-.fan.is-dragging .fan-card { transition: none; }
 .fan:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 8px; border-radius: 1rem; }
 @media (max-width: 639px) { .fan { --w: 40vw; --step: 0.6; height: calc(var(--w) * 5 / 3 * 1.12); } }
 .fan-arrow {
@@ -405,8 +404,10 @@ body {
   width: var(--w);
   aspect-ratio: 3 / 5;
   transform-origin: 50% 70%;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease-out;
-  will-change: transform;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  contain: layout paint;
 }
 .fan-face { box-shadow: 0 18px 40px -18px rgba(17, 17, 17, 0.45); }
 .fan-chip {
@@ -416,14 +417,13 @@ body {
   padding: 0.85rem 1.25rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
-  background: rgba(17, 17, 17, 0.82);
-  backdrop-filter: blur(12px);
+  background: rgba(20, 19, 18, 0.94);
   color: var(--color-cream);
+  pointer-events: none;
 }
 @keyframes chip-swap { from { opacity: 0; transform: translateY(6px); } }
 .chip-swap { animation: chip-swap 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 @media (prefers-reduced-motion: reduce) {
-  .fan-card { transition: none; }
   .chip-swap { animation: none; }
 }
 
