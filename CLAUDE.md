@@ -86,6 +86,10 @@ Domain property `ramzefconstruction.com` in ramzefconstruction@gmail.com's Searc
 
 `components/CookieConsent.tsx` asks every new visitor to Accept or Decline analytics cookies (choice in localStorage, reopened by "Cookie settings" in the footer). Nothing tracking loads before Accept. Google Analytics 4: account "Ramzef Construction", property ramzefconstruction.com (New York time), web stream ID `G-EV0L7YCJH0`, created 2026-12-22 in ramzefconstruction@gmail.com (Safari /u/5). It is the repo variable `GA_MEASUREMENT_ID`; it loads only for visitors who accepted, and `layout.tsx` adds the Google hosts to the CSP. The privacy page describes this; keep it in step. Lead events (`lib/analytics.ts`): `generate_lead` when the estimate form sends, `phone_call` / `email_click` on tel:/mailto: taps; marked as key events in GA. Never send personal details in events.
 
+## Marketing and ads
+
+All marketing knowledge (business facts, claim rules, brand, GA4/Search Console/Bing/GBP IDs, ad playbook, competitor research, asset inventory) lives in the project skill `.claude/skills/ramzef-marketing/` — load it for any marketing work and keep it updated. Picture ads: `marketing/ads/build.mjs` (HTML → JPG via headless Chrome, output in `marketing/ads/out/`). Video ads: Remotion project `marketing/video/` (`npm run dev` to preview, `npx remotion render <id> out/<id>.mp4`; run `sync-media.sh` first; renders are git-ignored). Both folders are excluded from the site's lint and tsc. Remotion is free only for teams of up to 3 people.
+
 ## Security
 
 Static site, no server or login. `app/layout.tsx` sets a Content Security Policy meta tag (production only): only this site, OpenStreetMap tiles and FormSubmit are allowed. Add any new outside service to `CSP` or it will be blocked. GitHub Pages can't send security headers; Cloudflare in front is the upgrade path.
