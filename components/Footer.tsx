@@ -85,7 +85,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-cream/80">
             {SITE.phones.map((ph) => (
               <li key={ph.href}>
-                <a href={ph.href} className="font-display text-2xl text-cream transition-colors hover:text-brick-light">
+                <a href={ph.href} className="text-xl font-medium tracking-wide tabular-nums text-cream transition-colors hover:text-brick-light">
                   {ph.label}
                 </a>
               </li>

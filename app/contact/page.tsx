@@ -47,7 +47,7 @@ export default function Contact() {
               <dt className="lux-label text-muted">Phone</dt>
               {SITE.phones.map((ph) => (
                 <dd key={ph.href}>
-                  <a href={ph.href} className="font-display text-4xl transition-colors hover:text-brick">
+                  <a href={ph.href} className="text-[1.75rem] font-medium tracking-wide tabular-nums transition-colors hover:text-brick">
                     {ph.label}
                   </a>
                 </dd>

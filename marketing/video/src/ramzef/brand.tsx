@@ -86,7 +86,7 @@ export const Headline: React.FC<{ plain: string; accent?: string; size?: number;
   const a = useRise(delay);
   const b = useRise(delay + 8);
   return (
-    <div style={{ fontFamily: SERIF, fontWeight: 400, fontSize: size, lineHeight: 0.98, color: C.cream, textShadow: "0 2px 24px rgba(0,0,0,.35)", ...style }}>
+    <div style={{ fontFamily: SERIF, fontWeight: 400, fontSize: size, lineHeight: 0.98, fontVariantNumeric: "lining-nums", color: C.cream, textShadow: "0 2px 24px rgba(0,0,0,.35)", ...style }}>
       <div style={a}>{plain}</div>
       {accent && <div style={{ ...b, fontStyle: "italic", color: C.stone }}>{accent}</div>}
     </div>

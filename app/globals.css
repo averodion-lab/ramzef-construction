@@ -31,6 +31,12 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Straight (lining) numbers everywhere: Cormorant's default old-style
+   figures dip below the line and look crooked (owner feedback 2026-12-22). */
+html {
+  font-variant-numeric: lining-nums;
+}
+
 ::selection {
   background: var(--color-brick);
   color: #fff;

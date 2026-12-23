@@ -40,7 +40,7 @@ const CSS = (W, H) => `
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=block');
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${W}px;height:${H}px;overflow:hidden;background:#141312}
-body{font-family:Montserrat,sans-serif;color:#f7f4ef;position:relative;-webkit-font-smoothing:antialiased}
+body{font-family:Montserrat,sans-serif;color:#f7f4ef;position:relative;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
 .ph{position:absolute;inset:0;background-size:cover;background-position:center}
 .shade-b{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,0) 35%,rgba(15,14,13,.55) 62%,rgba(15,14,13,.94) 100%)}
 .shade-t{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,.78) 0%,rgba(15,14,13,0) 30%)}
