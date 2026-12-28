@@ -228,18 +228,14 @@ export default function RoomsCollage() {
     <section className="overflow-hidden pb-14 pt-16 sm:pb-20 sm:pt-24">
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-5 px-5 sm:gap-8 sm:px-8">
         <InView className="lux-rise">
-          <p className="lux-label text-muted">Room by room</p>
-          <h2 className="mt-6 font-display text-5xl leading-[1.02] sm:text-7xl">
+          <h2 className="font-display text-5xl leading-[1.02] sm:text-7xl">
             Every room
             <br />
-            <em>of your home</em>
+            of your home
           </h2>
         </InView>
         <InView className="lux-rise max-w-sm" delay={150}>
-          <p className="leading-relaxed text-muted">
-            Real projects by our crew. No stock photos: every picture here is a home we built or remodeled in Georgia.
-          </p>
-          <Link href="/portfolio/" className="tap lux-label mt-5 inline-block border-b border-ink pb-1">
+          <Link href="/portfolio/" className="tap lux-label inline-block border-b border-ink pb-1">
             View the portfolio ↗
           </Link>
         </InView>
@@ -285,15 +281,13 @@ export default function RoomsCollage() {
         {/* Floating boxes: the room in the middle card and what we build there. */}
         <div className="fan-chip left-[6%] top-[10%] hidden sm:flex" aria-live="polite">
           <span key={active} className="chip-swap block">
-            <span className="block text-xs text-cream/65">Room by room</span>
             <span className="block font-display text-2xl leading-tight">
-              {room.plain} <em>{room.accent}</em>
+              {room.plain} {room.accent}
             </span>
           </span>
         </div>
         <div className="fan-chip right-[6%] top-[48%] hidden max-w-[17rem] sm:flex">
           <span key={active} className="chip-swap block">
-            <span className="block text-xs text-cream/65">What we build</span>
             <span className="block text-sm leading-snug">{room.text}</span>
           </span>
         </div>
@@ -303,7 +297,7 @@ export default function RoomsCollage() {
       <div className="mx-5 mt-4 rounded-2xl bg-ink px-5 py-4 text-center text-cream sm:hidden" aria-live="polite">
         <span key={active} className="chip-swap block">
           <span className="block font-display text-2xl leading-tight">
-            {room.plain} <em>{room.accent}</em>
+            {room.plain} {room.accent}
           </span>
           <span className="mt-1 block text-sm text-cream/70">{room.text}</span>
         </span>
@@ -316,7 +310,6 @@ export default function RoomsCollage() {
             <path d="M15 5l-7 7 7 7" />
           </svg>
         </button>
-        <p className="lux-label text-muted">Swipe to explore</p>
         <button type="button" onClick={() => go(1)} aria-label="Next room" className="fan-arrow">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M9 5l7 7-7 7" />

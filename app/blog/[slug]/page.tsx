@@ -70,7 +70,7 @@ export default async function PostPage({ params }: Props) {
         ]}
       />
       <Header overlay />
-      <PageHero image={post.image.src} eyebrow={`Blog · ${post.topic}`} title={post.heading[0]} accent={post.heading[1]} />
+      <PageHero image={post.image.src} title={post.heading[0]} accent={post.heading[1]} />
 
       <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-5 pt-6 text-sm text-muted sm:px-8">
         <ol className="flex flex-wrap items-center gap-2">
@@ -150,9 +150,8 @@ export default async function PostPage({ params }: Props) {
 
       <section className="bg-sand">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
-          <p className="lux-label text-muted">Keep reading</p>
-          <h2 className="mt-5 font-display text-4xl sm:text-5xl">
-            More from <em>the blog.</em>
+          <h2 className="font-display text-4xl sm:text-5xl">
+            More from the blog.
           </h2>
           <div className="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (

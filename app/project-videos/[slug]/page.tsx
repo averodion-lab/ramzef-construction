@@ -72,8 +72,7 @@ export default async function VideoPage({ params }: Props) {
                 Project videos
               </Link>
             </nav>
-            <p className="lux-label mt-6 text-stone sm:mt-8">{service ? service.title : "Project video"}</p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.05] sm:text-6xl">{v.name}</h1>
+            <h1 className="mt-6 font-display text-5xl leading-[1.05] sm:text-6xl">{v.name}</h1>
           </div>
           <div className="mx-auto w-full max-w-[26rem] overflow-hidden rounded-2xl bg-coal lg:col-start-1 lg:row-span-4 lg:row-start-1">
             <video
@@ -89,9 +88,6 @@ export default async function VideoPage({ params }: Props) {
           </div>
           <div className="lg:col-start-2 lg:row-start-3">
             <p className="max-w-lg text-lg leading-relaxed text-cream/80 lg:mt-6">{v.text}</p>
-            <p className="mt-4 max-w-lg leading-relaxed text-cream/65">
-              A real project by our family crew, filmed after we finished. Every photo and video on this site is our own work.
-            </p>
             <div className="mt-8 flex flex-wrap items-center gap-6 sm:mt-10">
               <Link href="/contact/" className="btn btn-red">
                 Get a free estimate
@@ -108,7 +104,7 @@ export default async function VideoPage({ params }: Props) {
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
         <h2 className="font-display text-4xl sm:text-5xl">
-          More <em>project videos</em>
+          More project videos
         </h2>
         <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {more.map((x) => (

@@ -24,7 +24,6 @@ export default function About() {
       <Header overlay />
       <PageHero
         image="/images/interiors/vaulted-beam-dining.jpg"
-        eyebrow="About us"
         title="Built by family,"
         accent="for families."
         text="Integrity, resilience and love for family, in every home we touch."
@@ -46,9 +45,8 @@ export default function About() {
 
         <div>
           <InView className="lux-rise">
-            <p className="lux-label text-muted">Our story</p>
-            <h2 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
-              Where it <em>all began.</em>
+            <h2 className="font-display text-5xl leading-[1.05] sm:text-6xl">
+              Where it all began.
             </h2>
           </InView>
           <div className="mt-10 space-y-6 text-lg leading-relaxed text-bark">
@@ -75,17 +73,15 @@ export default function About() {
             </InView>
           </div>
           <InView className="lux-rise mt-12 border-l-2 border-line pl-6">
-            <p className="font-display text-3xl italic leading-snug">&ldquo;Building homes, creating dreams.&rdquo;</p>
-            <p className="lux-label mt-4 text-muted">Our mission</p>
+            <p className="font-display text-3xl leading-snug">&ldquo;Building homes, creating dreams.&rdquo;</p>
           </InView>
         </div>
       </section>
 
       <section className="bg-sand">
         <div className="mx-auto max-w-5xl px-5 py-16 text-center sm:py-24">
-          <p className="lux-label text-muted">Our vision</p>
-          <div className="mt-8">
-            <LitStatement text="We specialize in creating stunning spaces tailored to your needs, with unmatched craftsmanship and attention to detail." accentWords={4} />
+          <div>
+            <LitStatement text="We specialize in creating stunning spaces tailored to your needs, with unmatched craftsmanship and attention to detail." />
           </div>
         </div>
       </section>

@@ -26,7 +26,7 @@ export default function TwoTone({
   return (
     <Tag ref={ref} className={`font-display leading-[1.02] ${className}`}>
       <span className="block">{first}</span>
-      <em
+      <span
         className="block bg-clip-text pb-[0.08em] text-transparent motion-reduce:!bg-none motion-reduce:!text-current"
         style={{
           backgroundImage: `linear-gradient(90deg, ${lit} ${fill}%, ${dim} ${fill}%)`,
@@ -35,7 +35,7 @@ export default function TwoTone({
         }}
       >
         {second}
-      </em>
+      </span>
     </Tag>
   );
 }

@@ -96,7 +96,7 @@ export default async function ServicePage({ params }: Props) {
         ]}
       />
       <Header overlay />
-      <PageHero image={s.image.src} eyebrow={`Services · ${s.title}`} title={s.heading[0]} accent={s.heading[1]} text={s.short} />
+      <PageHero image={s.image.src} title={s.heading[0]} accent={s.heading[1]} text={s.short} />
 
       {/* Breadcrumb trail */}
       <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-5 pt-6 text-sm text-muted sm:px-8">
@@ -122,9 +122,8 @@ export default async function ServicePage({ params }: Props) {
       {/* Introduction and quick contact */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <InView className="lux-rise">
-          <p className="lux-label text-muted">{s.title}</p>
-          <h2 className="mt-5 font-display text-4xl leading-[1.08] sm:text-5xl">
-            {s.title}, <em>done right.</em>
+          <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
+            {s.title}, done right.
           </h2>
           <div className="mt-7 space-y-5 text-lg leading-relaxed text-bark">
             {s.intro.map((p) => (
@@ -133,8 +132,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </InView>
         <InView className="lux-rise self-start rounded-3xl bg-ink p-7 text-cream sm:p-9 lg:sticky lg:top-28" delay={150}>
-          <p className="lux-label text-stone">Free estimate</p>
-          <p className="mt-4 font-display text-3xl leading-tight">Ready to start your project?</p>
+          <p className="font-display text-3xl leading-tight">Ready to start your project?</p>
           <p className="mt-3 text-sm leading-relaxed text-cream/70">We&apos;ll visit, listen and give you an honest price. No pressure.</p>
           <div className="mt-6 flex flex-col gap-2">
             {SITE.phones.map((ph) => (
@@ -153,9 +151,8 @@ export default async function ServicePage({ params }: Props) {
       <section className="bg-sand">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
           <InView className="lux-rise">
-            <p className="lux-label text-muted">What&apos;s included</p>
-            <h2 className="mt-5 font-display text-4xl sm:text-5xl">
-              Every part of the job, <em>handled.</em>
+            <h2 className="font-display text-4xl sm:text-5xl">
+              Every part of the job, handled.
             </h2>
           </InView>
           <ul className="mt-8 grid gap-x-8 gap-y-4 sm:mt-10 sm:grid-cols-2 sm:gap-y-7 lg:grid-cols-3">
@@ -177,9 +174,8 @@ export default async function ServicePage({ params }: Props) {
         <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
           <InView className="lux-rise flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="lux-label text-muted">Our work</p>
-              <h2 className="mt-5 font-display text-4xl sm:text-5xl">
-                Real {CATEGORY_LABEL[s.category].toLowerCase()}, <em>real homes.</em>
+              <h2 className="font-display text-4xl sm:text-5xl">
+                Real {CATEGORY_LABEL[s.category].toLowerCase()}, real homes.
               </h2>
             </div>
             <Link href={`/portfolio/?room=${s.category}`} className="tap lux-label border-b border-ink pb-1">
@@ -201,9 +197,8 @@ export default async function ServicePage({ params }: Props) {
         <section className="bg-ink text-cream">
           <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
             <InView className="lux-rise">
-              <p className="lux-label text-stone">Videos</p>
-              <h2 className="mt-5 font-display text-4xl sm:text-5xl">
-                Walk through <em className="text-stone">the work.</em>
+              <h2 className="font-display text-4xl sm:text-5xl">
+                Walk through <span className="text-stone">the work.</span>
               </h2>
             </InView>
             <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
@@ -229,11 +224,9 @@ export default async function ServicePage({ params }: Props) {
       {pairs.length > 0 && (
         <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <InView className="lux-rise">
-            <p className="lux-label text-muted">Before &amp; after</p>
-            <h2 className="mt-5 font-display text-4xl leading-[1.05] sm:text-5xl">
-              Drag to <em>compare.</em>
+            <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl">
+              Drag to compare.
             </h2>
-            <p className="mt-5 max-w-md leading-relaxed text-muted">Real projects, photographed before we started and after we finished.</p>
           </InView>
           <InView className="lux-rise">
             <BeforeAfterTabs pairs={pairs} />
@@ -244,11 +237,11 @@ export default async function ServicePage({ params }: Props) {
       {/* How it works */}
       <section className="border-y border-line bg-sand">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
-          <p className="lux-label text-muted">How it works</p>
+          <h2 className="font-display text-4xl sm:text-5xl">How it works</h2>
           <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(([t, d], n) => (
               <InView as="li" key={t} delay={n * 100} className="lux-rise">
-                <p className="font-display text-4xl italic text-muted">0{n + 1}</p>
+                <p className="font-display text-4xl text-muted">0{n + 1}</p>
                 <h3 className="mt-2 font-semibold">{t}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{d}</p>
               </InView>
@@ -261,9 +254,8 @@ export default async function ServicePage({ params }: Props) {
       {reviews.length > 0 && (
         <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
           <InView className="lux-rise">
-            <p className="lux-label text-muted">Google reviews</p>
-            <h2 className="mt-5 font-display text-4xl sm:text-5xl">
-              What our <em>clients say.</em>
+            <h2 className="font-display text-4xl sm:text-5xl">
+              What our clients say on Google.
             </h2>
           </InView>
           <div className="mt-10 grid gap-5 md:grid-cols-3">

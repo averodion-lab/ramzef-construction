@@ -24,7 +24,6 @@ export default function Blog() {
       <Header overlay />
       <PageHero
         image="/images/interiors/open-plan-living.jpg"
-        eyebrow="Blog"
         title="Remodeling advice,"
         accent="from the job site."
         text="What adds value to a home, how to plan a project, and what to ask before you hire."

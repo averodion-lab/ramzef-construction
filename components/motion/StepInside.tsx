@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export type Room = { src: string; alt: string; eyebrow: string; title: string; accent: string; text?: string; href?: string };
+export type Room = { src: string; alt: string; title: string; accent: string; text?: string; href?: string };
 
 /** "Step inside": a small framed photo grows until it fills the screen, then,
  *  as you keep scrolling, it changes room by room (crossfade, with a caption
@@ -94,9 +94,8 @@ export default function StepInside({ rooms }: { rooms: Room[] }) {
               }}
               aria-hidden={!(captionOn && i === active)}
             >
-              <p className="lux-label">{room.eyebrow}</p>
-              <h2 className="mt-5 font-display text-5xl sm:text-7xl">
-                {room.title} <em className="text-stone">{room.accent}</em>
+              <h2 className="font-display text-5xl sm:text-7xl">
+                {room.title} <span className="text-stone">{room.accent}</span>
               </h2>
               {room.text && <p className="mx-auto mt-5 max-w-md leading-relaxed text-cream/85">{room.text}</p>}
               {room.href && (

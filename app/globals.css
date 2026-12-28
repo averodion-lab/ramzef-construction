@@ -46,6 +46,8 @@ html {
    (hidden, sm:inline-flex, text-[..]) can still override them. */
 @layer components {
 /* ---------- Type and buttons ---------- */
+/* No italics anywhere on the site (owner, 2026-12-27). */
+em, i, cite, address, dfn { font-style: normal; }
 .lux-label {
   font-size: 0.7rem;
   font-weight: 500;

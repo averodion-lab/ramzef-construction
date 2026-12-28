@@ -53,7 +53,7 @@ export function TemplateHero() {
       <div className="tpl-enter">
         <Label>Family-owned · Atlanta &amp; all of Georgia</Label>
         <h2 className="mt-6 font-display text-5xl leading-[1.02] [text-wrap:balance] sm:text-6xl xl:text-[4.6rem]">
-          Kitchen, bath and basement remodeling <em className="text-brick">in Atlanta.</em>
+          Kitchen, bath and basement remodeling <span className="text-brick">in Atlanta.</span>
         </h2>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-bark [text-wrap:pretty]">
           One family crew from the first visit to the final walkthrough. Some of our clients have called us back for 15 years.
@@ -149,7 +149,7 @@ export function TemplateClose() {
     <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <Label>Free estimate</Label>
       <h2 className="mt-7 max-w-4xl font-display text-5xl leading-[1.02] [text-wrap:balance] sm:text-7xl">
-        Tell us about the room. <em className="text-brick">We&apos;ll come and look.</em>
+        Tell us about the room. <span className="text-brick">We&apos;ll come and look.</span>
       </h2>
       <div className="mt-10 flex flex-wrap gap-3">
         <Link href="/contact/" className="tpl-btn rounded-full bg-brick px-7 py-4 text-sm font-semibold text-white hover:bg-brick-dark">

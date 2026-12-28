@@ -62,9 +62,8 @@ export default function WhatWeDo() {
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-20">
         <InView className="lux-rise flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="lux-label text-muted">What we do</p>
-            <h2 className="mt-4 font-display text-4xl leading-tight sm:mt-5 sm:text-6xl">
-              One crew, <em>every room.</em>
+            <h2 className="font-display text-4xl leading-tight sm:text-6xl">
+              One crew, every room.
             </h2>
           </div>
           <Link href="/services/" className="tap lux-label border-b border-ink pb-1">

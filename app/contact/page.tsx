@@ -29,20 +29,32 @@ export default function Contact() {
       <JsonLd data={breadcrumbLd([{ name: "Contact", path: "/contact/" }])} />
       <Header overlay />
       <PageHero
+        compact
         image="/images/kitchens/black-shaker-kitchen.jpg"
-        eyebrow="Contact us"
         title="Let's talk about"
         accent="your project."
-        text="Have a project in mind or just a question? Our team is here to listen, guide, and help bring your ideas to life."
+        text="Have a project in mind or just a question? Tell us about it below."
       />
 
-      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      {/* The form comes first, right under the page heading (owner's request 2026-12-22). */}
+      <section className="mx-auto max-w-4xl px-5 pt-10 sm:px-8 sm:pt-16">
         <InView className="lux-rise">
-          <p className="lux-label text-muted">Reach us</p>
-          <h2 className="mt-5 font-display text-5xl leading-[1.05]">
-            A free estimate, <em>no pressure.</em>
+          <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl">
+            A free estimate, no pressure.
           </h2>
-          <dl className="mt-10 space-y-8">
+          <div className="mt-6 bg-sand p-6 sm:mt-8 sm:p-10">
+            <p className="text-sm text-muted">Fields marked * are required.</p>
+            <div className="mt-6">
+              <ContactForm />
+            </div>
+          </div>
+        </InView>
+      </section>
+
+      <section className="mx-auto grid max-w-4xl gap-12 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-2 md:gap-16">
+        <InView className="lux-rise">
+          <h2 className="lux-label text-muted">Reach us</h2>
+          <dl className="mt-6 space-y-8">
             <div className="border-t border-line pt-6">
               <dt className="lux-label text-muted">Phone</dt>
               {SITE.phones.map((ph) => (
@@ -72,11 +84,13 @@ export default function Contact() {
               </dd>
             </div>
           </dl>
+        </InView>
 
+        <InView className="lux-rise" delay={150}>
           {/* What happens after they reach out: takes the fear out of the first call. No time promises until the owner confirms them. */}
-          <div className="mt-12 border-t border-line pt-6">
-            <h3 className="lux-label text-muted">What happens next</h3>
-            <ol className="mt-6 space-y-5">
+          <div>
+            <h2 className="lux-label text-muted">What happens next</h2>
+            <ol className="mt-6 space-y-5 border-t border-line pt-6">
               {NEXT.map((step, i) => (
                 <li key={step} className="flex gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-cream lining-nums">
@@ -96,14 +110,6 @@ export default function Contact() {
               </figcaption>
             </figure>
           )}
-        </InView>
-
-        <InView className="lux-rise bg-sand p-6 sm:p-10" delay={150}>
-          <h2 className="font-display text-3xl">Request your free estimate</h2>
-          <p className="mt-2 text-sm text-muted">Fields marked * are required.</p>
-          <div className="mt-8">
-            <ContactForm />
-          </div>
         </InView>
       </section>
     </>

@@ -84,7 +84,7 @@ export default function CookieConsent() {
       className="cookie-pop fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl border border-white/10 bg-ink/95 p-5 text-cream shadow-2xl backdrop-blur sm:bottom-6 sm:p-6"
     >
       <p className="font-display text-2xl leading-tight">
-        We use <em>cookies</em>
+        We use cookies
       </p>
       <p className="mt-2 text-sm leading-relaxed text-cream/75">
         With your OK, we use analytics cookies to see how visitors use this site, so we can make it better. No advertising cookies. Read our{" "}

@@ -19,8 +19,7 @@ export default function ServiceArea() {
     <section className="overflow-hidden bg-[#0f0e0d] text-cream">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <InView className="lux-rise">
-          <p className="lux-label text-stone">Where we work</p>
-          <TwoTone first="Serving all" second="of Georgia." dark className="mt-5 text-5xl sm:text-7xl" />
+          <TwoTone first="Serving all" second="of Georgia." dark className="text-5xl sm:text-7xl" />
           <p className="mt-6 max-w-md leading-relaxed text-cream/65">
             From the Atlanta metro up into North Georgia, down through South Georgia and over to the Alabama lakes, our crew comes to you.
           </p>

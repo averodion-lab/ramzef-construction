@@ -15,7 +15,7 @@ function Sample({ dark = false }: { dark?: boolean }) {
     <div className="relative mx-auto max-w-5xl px-6 py-20 sm:px-10 sm:py-28">
       <p className={`lux-label ${dark ? "text-stone" : "text-brick"}`}>What we do</p>
       <h3 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
-        One crew, <em className={dark ? "text-brick-light" : "text-brick"}>every room.</em>
+        One crew, <span className={dark ? "text-brick-light" : "text-brick"}>every room.</span>
       </h3>
       <p className={`mt-5 max-w-lg leading-relaxed ${muted}`}>Kitchens, bathrooms, basements and decks by a family business that treats your home like our own.</p>
       <div className="mt-10 grid gap-4 sm:grid-cols-3">

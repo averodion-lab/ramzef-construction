@@ -10,9 +10,8 @@ export default function CtaBand({ image = "/images/kitchens/cherry-kitchen-islan
       <Image src={image} alt="" fill sizes="100vw" className="object-cover opacity-35" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30" />
       <InView className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-        <p className="lux-label lux-rise text-stone">Start your project</p>
-        <h2 className="lux-rise mt-5 max-w-3xl font-display text-5xl leading-[1.05] sm:text-7xl">
-          Let&apos;s build something <em className="text-stone">you&apos;ll love.</em>
+        <h2 className="lux-rise max-w-3xl font-display text-5xl leading-[1.05] sm:text-7xl">
+          Let&apos;s build something <span className="text-stone">you&apos;ll love.</span>
         </h2>
         <p className="lux-rise mt-6 max-w-xl leading-relaxed text-cream/80">
           Tell us about your kitchen, bathroom, basement or deck. We&apos;ll visit, listen, and give you a free, honest estimate.

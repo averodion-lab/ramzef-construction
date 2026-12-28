@@ -25,7 +25,6 @@ export default function Services() {
       <Header overlay />
       <PageHero
         image="/images/kitchens/white-kitchen-navy-island.jpg"
-        eyebrow="Our services"
         title="Remodeling services"
         accent="across Georgia."
         text="From one bathroom to a whole floor, one crew handles every detail with precision and care."
@@ -52,13 +51,13 @@ export default function Services() {
                 )}
               </div>
               <InView className="lux-rise">
-                <p className="font-display text-6xl italic text-muted">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-display text-6xl text-muted">{String(i + 1).padStart(2, "0")}</p>
                 <h2 className="mt-4 font-display text-5xl leading-[1.05] sm:text-6xl">
                   <Link href={serviceUrl(s)} className="hover:text-brick">
                     {s.title}
                   </Link>
                 </h2>
-                <p className="mt-3 font-display text-2xl italic text-muted">{s.short}</p>
+                <p className="mt-3 font-display text-2xl text-muted">{s.short}</p>
                 <p className="mt-6 leading-relaxed text-muted">{s.text}</p>
                 <ul className="mt-8 space-y-3 border-t border-line pt-6">
                   {s.points.map((pt) => (

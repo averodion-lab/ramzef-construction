@@ -146,7 +146,6 @@ export default function Showreel({ slides, label = "Our work" }: { slides: ReelS
           <span className="reel-rec h-2 w-2 rounded-full bg-brick-light" aria-hidden="true" />
           Rec · {label}
         </p>
-        <p className="hidden text-xs text-cream/60 sm:block sm:text-sm">Real projects · Georgia</p>
       </div>
 
       {/* Stage */}

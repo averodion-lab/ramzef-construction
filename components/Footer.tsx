@@ -21,7 +21,7 @@ export default function Footer() {
             <span className="mt-1 block text-[0.55rem] font-semibold tracking-[0.4em] text-[#ff5a52]">CONSTRUCTION</span>
           </span>
         </div>
-        <p className="mt-4 font-display text-lg italic leading-snug text-cream/70">A family business, building homes across Georgia.</p>
+        <p className="mt-4 font-display text-lg leading-snug text-cream/70">A family business, building homes across Georgia.</p>
         <nav aria-label="Footer" className="mt-5 flex flex-wrap justify-center gap-x-5">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="lux-label inline-block py-2.5 text-cream/80 hover:text-brick-light">
@@ -52,7 +52,7 @@ export default function Footer() {
             <p className="mt-3 font-sans text-3xl font-bold leading-none tracking-[0.2em] text-stone">RAMZEF</p>
             <p className="mt-2 text-[0.62rem] font-semibold tracking-[0.45em] text-brick-light">CONSTRUCTION</p>
           </div>
-          <p className="mt-6 max-w-xs font-display text-xl italic leading-snug text-cream/75">
+          <p className="mt-6 max-w-xs font-display text-xl leading-snug text-cream/75">
             A family business, building homes and creating dreams across Georgia.
           </p>
         </div>

@@ -51,10 +51,7 @@ export default function Testimonials() {
     <section id="reviews" className="scroll-mt-20 overflow-hidden bg-sand py-20 sm:py-28">
       <InView className="lux-rise mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
         <div>
-          <p className="lux-label flex items-center gap-2 text-muted">
-            <GoogleG /> Google reviews
-          </p>
-          <TwoTone first="Our clients" second="say it best." className="mt-5 text-5xl sm:text-7xl" />
+          <TwoTone first="Our clients" second="say it best." className="text-5xl sm:text-7xl" />
         </div>
         <div className="max-w-sm">
           <p className="leading-relaxed text-muted">

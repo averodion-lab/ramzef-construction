@@ -39,7 +39,7 @@ export function IdeaTrustStrip() {
         <Image src="/images/hero/deck-house-forest.jpg" alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20" />
         <p className="absolute bottom-6 left-6 font-display text-3xl text-cream sm:bottom-10 sm:left-10 sm:text-5xl">
-          Transform your home, <em className="text-brick-light">built with care.</em>
+          Transform your home, <span className="text-brick-light">built with care.</span>
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 bg-ink px-5 py-4 text-sm text-cream sm:gap-x-10">
@@ -65,7 +65,7 @@ export function IdeaProjectStory() {
         <div className="absolute inset-x-6 bottom-6 text-cream sm:inset-x-10 sm:bottom-10">
           <p className="lux-label text-stone">Project story · Historic restoration</p>
           <h3 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">
-            A late-1800s home, <em className="text-brick-light">brought back.</em>
+            A late-1800s home, <span className="text-brick-light">brought back.</span>
           </h3>
         </div>
       </div>
@@ -330,7 +330,7 @@ export function IdeaFounderQuote() {
           &ldquo;
         </span>
         <blockquote className="-mt-6 font-display text-3xl leading-snug sm:text-4xl">
-          My wife and my children were, and still are, <em className="text-brick-light">the reason I never gave up.</em>
+          My wife and my children were, and still are, <span className="text-brick-light">the reason I never gave up.</span>
         </blockquote>
         <p className="lux-label mt-8 text-stone">The founder · {SITE.name}</p>
         <Link href="/about/" className="tap lux-label mt-6 self-start border-b border-cream/60 pb-1">
@@ -348,7 +348,7 @@ export function IdeaBigFooter() {
       <div className="flex flex-wrap items-start justify-between gap-6 px-6 pt-10 sm:px-10">
         <div className="flex items-center gap-3">
           <Mark className="h-10 w-auto" />
-          <p className="font-display text-xl italic text-cream/75">Building homes, creating dreams.</p>
+          <p className="font-display text-xl text-cream/75">Building homes, creating dreams.</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/75">
           {["Services", "Portfolio", "About", "Contact"].map((l) => (

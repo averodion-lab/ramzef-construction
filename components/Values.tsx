@@ -31,9 +31,8 @@ export default function Values() {
       <Image src="/images/basements/basement-kitchen-bar.jpg" alt="" fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/85" />
       <InView className="values relative w-full max-w-3xl">
-        <p className="lux-label lux-rise text-stone">Our promise</p>
-        <h2 className="lux-rise mt-5 font-display text-5xl leading-tight sm:text-7xl">
-          Built on <em className="text-stone">four things.</em>
+        <h2 className="lux-rise font-display text-5xl leading-tight sm:text-7xl">
+          Built on <span className="text-stone">four things.</span>
         </h2>
         <p className="lux-rise mt-4 text-cream/80">Unmatched craftsmanship and attention to detail, on every job.</p>
 
@@ -82,7 +81,7 @@ export default function Values() {
           </div>
         </div>
 
-        <p className="lux-rise mt-10 font-display text-xl italic text-cream/85">Building homes, creating dreams.</p>
+        <p className="lux-rise mt-10 font-display text-xl text-cream/85">Building homes, creating dreams.</p>
       </InView>
     </section>
   );

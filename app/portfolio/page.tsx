@@ -28,10 +28,9 @@ export default function Portfolio() {
       <Header overlay />
       <PageHero
         image="/images/bathrooms/marble-shower-wide.jpg"
-        eyebrow="Our projects"
         title="Real homes,"
         accent="real work."
-        text="Every photo here is a project by our crew. Pick a room to see more."
+        text="Pick a room to see more."
       />
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
@@ -43,9 +42,8 @@ export default function Portfolio() {
       <section className="bg-sand">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <InView className="lux-rise">
-            <p className="lux-label text-muted">Before &amp; after</p>
-            <h2 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
-              Drag to <em>compare.</em>
+            <h2 className="font-display text-5xl leading-[1.05] sm:text-6xl">
+              Drag to compare.
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-muted">Pick a project, then drag the handle to see it before we started and after we finished.</p>
           </InView>
@@ -57,9 +55,8 @@ export default function Portfolio() {
 
       <section className="mx-auto max-w-7xl px-3 py-16 sm:px-8 sm:py-24">
         <InView className="lux-rise px-2 text-center">
-          <p className="lux-label text-muted">Videos</p>
-          <h2 className="mt-5 font-display text-5xl sm:text-6xl">
-            Walk through <em>our work.</em>
+          <h2 className="font-display text-5xl sm:text-6xl">
+            Walk through our work.
           </h2>
         </InView>
         <InView className="lux-rise mt-10 sm:mt-14">

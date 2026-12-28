@@ -25,7 +25,6 @@ export default function ProjectVideos() {
       <Header overlay />
       <PageHero
         image="/images/kitchens/walnut-waterfall-island.jpg"
-        eyebrow="Project videos"
         title="Walk through"
         accent="our work."
         text="Real kitchens, bathrooms, basements and decks, filmed after we finished."

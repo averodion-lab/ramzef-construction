@@ -18,7 +18,7 @@ Look: warm, premium, calm. Dark charcoal + cream + stone beige, one red call-to-
 
 ## Type
 
-- **Headlines:** Cormorant Garamond (serif), regular weight, one *italic* accent word ("Every room *of your home*").
+- **Headlines:** Cormorant Garamond (serif), regular weight. **No italics anywhere** (the user finds them unprofessional, 2026-12-27); that includes new ads and videos.
 - **Body / labels:** Montserrat. Small labels in spaced capitals (`letter-spacing ~0.3em`, uppercase), e.g. "FREE ESTIMATE".
 - **Phone numbers and other figures in Montserrat** (lining, straight numbers), never in Cormorant: its old-style numbers look crooked (owner's agency feedback 2026-12-22).
 - Fonts are free on Google Fonts; for renders load them locally or via Google Fonts.
@@ -34,4 +34,4 @@ Plain, warm, confident, local. Short sentences. Talk like the owner: "We'll visi
 
 ## Ad look in one line
 
-Real project photo or video full-bleed, a soft dark gradient where text sits, a serif headline with one italic word, a small spaced-caps label (town · project), and a red pill "Free estimate" + phone on the end card.
+Real project photo or video full-bleed, a soft dark gradient where text sits, a serif headline (no italics), a small spaced-caps label (town · project), and a red pill "Free estimate" + phone on the end card.

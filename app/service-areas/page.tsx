@@ -60,7 +60,6 @@ export default function ServiceAreas() {
       <Header overlay />
       <PageHero
         image="/images/outdoor/deck-stairs-step-lights.jpg"
-        eyebrow="Service areas"
         title="Remodeling near"
         accent="Canton, Georgia."
         text="A family-owned remodeler based in Canton, working across Cherokee, Cobb, Fulton and Forsyth counties."
@@ -69,9 +68,8 @@ export default function ServiceAreas() {
       {/* Home base and the towns */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <InView className="lux-rise">
-          <p className="lux-label text-muted">Where we work</p>
-          <h2 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
-            Based in Canton. <em>Close to you.</em>
+          <h2 className="font-display text-5xl leading-[1.05] sm:text-6xl">
+            Based in Canton. Close to you.
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-bark">
             Our family crew works out of Canton in Cherokee County, so the towns north of Atlanta are home turf. We also travel for the
@@ -96,9 +94,8 @@ export default function ServiceAreas() {
       <section className="bg-sand">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
           <InView className="lux-rise">
-            <p className="lux-label text-muted">What we do</p>
-            <h2 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
-              One crew, <em>every room.</em>
+            <h2 className="font-display text-5xl leading-[1.05] sm:text-6xl">
+              One crew, every room.
             </h2>
           </InView>
           <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
