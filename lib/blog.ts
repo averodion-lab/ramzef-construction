@@ -749,6 +749,7 @@ export const POSTS: BlogPost[] = [
         paragraphs: [
           "Averages are good for planning, but they can't see your bathroom. We're a family crew based in Canton. We'll visit, listen to what you want and give you a free, honest estimate, with no pressure. Have a few photos of bathrooms you like ready, and tell us what bothers you most about yours.",
         ],
+        more: { href: "/blog/planning-a-remodel-checklist/", label: "Remodel planning checklist" },
       },
     ],
   },
@@ -850,6 +851,7 @@ export const POSTS: BlogPost[] = [
         paragraphs: [
           "An average can't see your kitchen, but we can. We're a family crew based in Canton. We'll visit, measure, listen to how you use the room and give you a free, honest estimate, with no pressure.",
         ],
+        more: { href: "/blog/how-long-does-a-remodel-take/", label: "How long a remodel takes" },
       },
     ],
   },
@@ -956,6 +958,7 @@ export const POSTS: BlogPost[] = [
         paragraphs: [
           "Save a few photos of showers you like and measure the space you have now. We'll come to your home, tell you honestly what fits, and give you a free estimate.",
         ],
+        more: { href: "/blog/planning-a-remodel-checklist/", label: "Remodel planning checklist" },
       },
     ],
   },

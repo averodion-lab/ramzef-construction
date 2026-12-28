@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!v) return {};
   return pageMeta({
     title: v.name,
-    description: `Watch a ${v.title.toLowerCase()} project by a family-owned Georgia remodeling company. ${v.text}`,
+    description: `Watch a ${v.title.toLowerCase()} project by a family-owned Georgia remodeler. ${v.text}`,
     path: videoUrl(v),
     image: v.poster,
     keywords: [v.name.toLowerCase(), `${v.title.toLowerCase()} video`, "remodeling project video Georgia"],
