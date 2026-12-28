@@ -2,7 +2,9 @@
    about, so readers can go straight from advice to an estimate.
    Rule (same as the service pages): no made-up numbers, prices, timelines,
    warranties or licenses. General advice is fine; claims about Ramzef must be
-   confirmed by the owner. */
+   confirmed by the owner. Published averages are fine when the text names the
+   source (bathroom-remodel-cost-georgia: Cost vs. Value 2025, jlconline.com/
+   cost-vs-value/2025/south-atlantic/atlanta-ga/, and the Houzz 2026 bathroom study). */
 
 export type BlogSection = {
   heading?: string;
@@ -643,136 +645,109 @@ export const POSTS: BlogPost[] = [
     ],
   },
   {
-    slug: "most-popular-remodeling-searches",
-    seoTitle: "Top Remodeling Questions, Answered",
+    slug: "bathroom-remodel-cost-georgia",
+    seoTitle: "Bathroom Remodel Cost in Georgia",
     description:
-      "The remodeling questions homeowners search for most: cost, timelines, permits, walk-in showers, kitchen islands and more, with straight answers for Georgia.",
-    heading: ["What homeowners search for", "before they remodel."],
-    title: "The most popular remodeling searches, answered",
+      "What a bathroom remodel costs in Atlanta and Georgia: published 2025 and 2026 averages, what raises the price, how to save and what you get back at resale.",
+    heading: ["What a bathroom remodel", "costs in Georgia."],
+    title: "How much does a bathroom remodel cost in Georgia?",
     excerpt:
-      "Cost, permits, walk-in showers, islands, basements: the remodeling questions people type into Google again and again, with honest answers from a Georgia crew.",
-    topic: "Remodeling questions",
+      "It's one of the questions homeowners look up most. Here are the published averages for Atlanta, what pushes the price up or down, and how to plan a budget that holds.",
+    topic: "Bathroom cost",
     date: "2026-12-27T21:00:00-05:00",
-    minutes: 5,
-    image: { src: "/images/kitchens/white-kitchen-navy-island.jpg", alt: "White shaker kitchen with a navy island and double wall ovens" },
+    minutes: 3,
+    image: { src: "/images/bathrooms/black-vanity-marble.jpg", alt: "Black double vanity with a lit mirror beside a marble walk-in shower" },
     keywords: [
-      "remodeling questions",
-      "bathroom remodel ideas",
+      "bathroom remodel cost",
+      "how much does a bathroom remodel cost",
+      "average cost of bathroom remodel in Georgia",
+      "bathroom remodel cost Atlanta",
+      "small bathroom remodel cost",
+      "walk-in shower cost",
       "bathroom remodel Canton GA",
-      "kitchen remodel Atlanta",
-      "tub to shower conversion",
-      "do I need a permit to remodel",
-      "what order to remodel a house",
-      "remodeling contractors near me",
     ],
-    service: { href: "/contact/", label: "Free estimate" },
+    service: { href: "/services/bathroom-remodeling/", label: "Bathroom remodeling" },
     sections: [
       {
         paragraphs: [
-          "Before most people call a contractor, they ask Google. So we looked at what homeowners are typing. Bathroom and kitchen remodels are among the most searched home projects of all: a 2026 keyword report from Handvetted puts each of them above 100,000 searches a month in the United States.",
-          "We also checked the suggestions Google shows when you start typing a remodeling question, as they appeared in December 2026. The same questions come up again and again. Here they are, with straight answers.",
+          "In the Atlanta area, a standard remodel of a small bathroom averages about $25,300. That figure comes from the 2025 Cost vs. Value report, which prices the same project in cities across the country. A high-end bathroom averages close to $80,000.",
+          "Your price could be lower or higher than either one. Below is what the published numbers say, what pushes a price up or down, and how to plan a budget that holds. These are market averages, not our prices. For your own bathroom, you need someone to come and look at it.",
         ],
       },
       {
-        heading: "1. \"How much does a bathroom or kitchen remodel cost?\"",
+        heading: "Average bathroom remodel cost in Atlanta",
         paragraphs: [
-          "Cost is the question behind almost every other one. People ask about small bathrooms, small kitchens, price per square foot and labor. The honest answer is that a national average won't tell you much about your own house.",
-          "Four things move the price most: the size of the job, whether plumbing or walls move, the materials you choose, and what turns up once the walls are open. Two bathrooms of the same size can end up far apart because of those four.",
-        ],
-        more: { href: "/blog/how-much-does-a-remodel-cost/", label: "What really sets the price of a remodel" },
-      },
-      {
-        heading: "2. \"Bathroom remodel ideas\"",
-        paragraphs: [
-          "This is the first thing Google suggests when you type \"bathroom remodel\". If you're collecting ideas, look past the tile color and save pictures that show how the room works. These are worth deciding early:",
+          "The Cost vs. Value report is published each year by Zonda and the Journal of Light Construction. Its 2025 averages for Atlanta are:",
         ],
         list: [
-          "Shower, tub or both, and who will use them.",
-          "One sink or two.",
-          "Storage: drawers, a tall cabinet or a niche in the shower wall.",
-          "Lighting at the mirror, not only on the ceiling.",
+          "Midrange remodel of a small, 5-by-7-foot bathroom: $25,304.",
+          "Universal design bathroom, made easier and safer to use at any age: $41,047.",
+          "Upscale remodel with high-end finishes: $79,717.",
         ],
-        image: { src: "/images/bathrooms/double-vanity-tile-shower.jpg", alt: "Remodeled bathroom with a white double vanity, tiled shower and freestanding tub" },
+        image: { src: "/images/bathrooms/gold-fixture-shower.jpg", alt: "Walk-in shower with marble tile and brushed gold fixtures" },
+      },
+      {
+        heading: "What homeowners really spend",
+        paragraphs: [
+          "Houzz asks homeowners what they paid. In its 2026 bathroom study, the middle figure nationwide was $15,000 for all bathroom projects, including the smaller ones. When the job included at least a new shower, it was $25,000. The top 10 percent of those bigger projects reached $70,000.",
+          "That's why online averages look so far apart. A new vanity and a bathroom taken down to the studs both get called a \"bathroom remodel\".",
+        ],
+      },
+      {
+        heading: "What makes the price go up",
+        paragraphs: [
+          "A bathroom is a small room with a lot going on. It needs plumbing, wiring, waterproofing, tile and glass, often from several trades. These choices change the price most:",
+        ],
+        list: [
+          "Moving the shower, tub or toilet. New drains mean opening the floor.",
+          "The shower. Size, tile pattern, built-in niches and custom glass all add labor.",
+          "The vanity and counter: stock or custom, one sink or two.",
+          "Hidden damage. Rotted subfloor and old leaks only show up once the tile is off.",
+          "Changing the size of the room or moving a wall.",
+        ],
+        image: { src: "/images/before-after/spa-bath-room-before.jpg", alt: "Bathroom stripped to the studs during a full remodel" },
+      },
+      {
+        heading: "How to keep the cost down",
+        paragraphs: [
+          "You can save money without ending up with a bathroom you regret:",
+        ],
+        list: [
+          "Keep the shower, sink and toilet where they are.",
+          "Use simple, larger tile on most of the walls and one special tile in one place.",
+          "Pick a standard-size vanity instead of a custom one.",
+          "Choose everything before demolition, so nobody is waiting or changing their mind halfway through.",
+          "Don't cut corners on waterproofing or ventilation. Fixing a leak later costs far more.",
+        ],
+      },
+      {
+        heading: "Shower or tub: does it change the price?",
+        paragraphs: [
+          "It can. Turning a tub into a walk-in shower usually means a new drain, new waterproofing, tile and glass. It's also one of the most popular changes: in the Houzz study, 49 percent of homeowners made their shower bigger, and 26 percent took out a tub.",
+          "If it's the only tub in the house, think about who might buy the home one day. Many families want at least one.",
+        ],
+        image: { src: "/images/before-after/bath-shower-after.jpg", alt: "Finished bathroom with a freestanding tub and a walk-in shower" },
         more: { href: "/blog/bathroom-remodel-ideas-that-add-value/", label: "Bathroom ideas that add value" },
       },
       {
-        heading: "3. \"Tub to shower conversion\"",
+        heading: "Do you get the money back when you sell?",
         paragraphs: [
-          "If nobody has used the tub in a year, a walk-in shower usually makes better use of the space. It's easier to step into and easier to clean. The work is more than swapping one for the other, though: the drain often has to change, and the waterproofing behind the tile matters more than the tile itself.",
-          "One caution. If it's the only tub in the house, think twice. Families with small children often look for one, so many homeowners keep a tub in at least one bathroom.",
-        ],
-        image: { src: "/images/bathrooms/walk-in-shower.jpg", alt: "Curbless walk-in shower with large-format tile" },
-        more: { href: "/services/bathroom-remodeling/", label: "See our bathroom remodeling work" },
-      },
-      {
-        heading: "4. \"Kitchen island with seating\"",
-        paragraphs: [
-          "People search for islands with seating, with storage and with both. An island can do all of it if the room is big enough. The National Kitchen & Bath Association suggests at least 42 inches of walkway around a work area for one cook, 48 inches for two, and about 24 inches of counter for each seat.",
-          "Try this before you commit: mark the island on your floor with painter's tape and live with it for a few days. You'll know quickly if it's too big.",
-        ],
-        image: { src: "/images/kitchens/walnut-waterfall-island.jpg", alt: "Walnut kitchen with a marble waterfall island" },
-        more: { href: "/blog/kitchen-remodel-ideas-guide/", label: "Our full kitchen remodel guide" },
-      },
-      {
-        heading: "5. \"How long does a remodel take?\"",
-        paragraphs: [
-          "Home-improvement guides and contractors tend to give similar ranges for the work on site. A moderate bathroom remodel often takes about 3 to 6 weeks. A kitchen with new cabinets, counters and appliances is often 4 to 8 weeks. Moving walls or plumbing adds time to both.",
-          "Planning and ordering come before that, and they're where many projects slip. Choosing your materials before demolition is the best way to protect the schedule.",
-        ],
-        more: { href: "/blog/how-long-does-a-remodel-take/", label: "A step-by-step look at the timeline" },
-      },
-      {
-        heading: "6. \"Do I need a permit to remodel?\"",
-        paragraphs: [
-          "Often, yes. In Georgia, permits are handled by your county or city, so the rules can differ from one town to the next. As a general rule, structural changes, new plumbing or electrical work, new decks and finished basements need one. Painting, new flooring or swapping a vanity usually don't.",
-          "Check with your local building department before work starts, and be careful with anyone who tells you to skip it.",
+          "Some of it. In Atlanta, the Cost vs. Value report estimates that a midrange bathroom remodel adds about $19,600 to the sale price, or 77 percent of what it cost. An upscale one returns about 45 percent.",
+          "So if you're selling soon, a clean, well-built, midrange bathroom makes the most sense. If you're staying, build the one you'll enjoy every morning.",
         ],
       },
       {
-        heading: "7. \"What order should you remodel a house in?\"",
+        heading: "How to set your budget",
         paragraphs: [
-          "When the whole house needs work, the order can save you from paying for the same thing twice:",
+          "Start with the number you're comfortable spending, then hold back 10 to 20 percent of it for surprises behind the walls. If you don't need it, you can put it toward a nicer finish at the end.",
+          "When estimates come in, check that they cover the same work: demolition, hauling, permits, tile, glass, fixtures and cleanup. The lowest price often leaves something out.",
         ],
-        list: [
-          "Fix leaks, water problems and anything structural first.",
-          "Do the messy work next: walls, plumbing, wiring and heating or cooling.",
-          "Then drywall, kitchens and bathrooms.",
-          "Leave paint and new floors until most of the heavy work is done.",
-        ],
+        more: { href: "/blog/how-much-does-a-remodel-cost/", label: "How to compare estimates fairly" },
       },
       {
-        heading: "8. \"Does a remodel add value to my home?\"",
+        heading: "Get a real number for your bathroom",
         paragraphs: [
-          "It can, but few projects pay back every dollar. Buyers notice kitchens and bathrooms first, along with anything that looks worn out or half finished. Work that is well built and fits the rest of the house tends to hold its value better than the most expensive finishes.",
-          "If you plan to stay for years, how you'll live in the home should count for as much as what the next buyer might think.",
-        ],
-      },
-      {
-        heading: "9. \"Finished basement ideas\"",
-        paragraphs: [
-          "Bars, media rooms, gyms, guest suites and home spas are all good uses for an unfinished basement. Whatever you choose, start with moisture. Walk through after a heavy rain and look for stains, a musty smell or water near the walls. Fix that before any framing goes up.",
-        ],
-        image: { src: "/images/basements/basement-kitchen-bar.jpg", alt: "Finished basement with a marble waterfall island, black cabinets and pendant lights" },
-        more: { href: "/services/basement-finishing/", label: "See basements we've finished" },
-      },
-      {
-        heading: "10. \"Remodeling contractors near me\"",
-        paragraphs: [
-          "Google adds \"near me\" to almost every remodeling search, and in our area it also suggests towns such as Canton, Woodstock, Marietta and Alpharetta. A local crew is a good start. Before you choose one, ask:",
-        ],
-        list: [
-          "Can I see photos of projects like mine?",
-          "Who will be in my home every day?",
-          "What's included in the price, and what isn't?",
-          "How do you handle changes once work has started?",
-          "What do your past clients say?",
-        ],
-        more: { href: "/service-areas/", label: "Towns we work in" },
-      },
-      {
-        heading: "Your question isn't here?",
-        paragraphs: [
-          "Search can tell you what's typical. It can't see your house. We're a family crew based in Canton, and we'll come out, listen to what you want and give you a free, honest estimate, with no pressure.",
+          "Averages are good for planning, but they can't see your bathroom. We're a family crew based in Canton. We'll visit, listen to what you want and give you a free, honest estimate, with no pressure. Have a few photos of bathrooms you like ready, and tell us what bothers you most about yours.",
         ],
       },
     ],
