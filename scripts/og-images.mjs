@@ -34,6 +34,8 @@ const PAGES = [
   ["blog-how-long-does-a-remodel-take", "images/interiors/open-plan-kitchen-view.jpg", "How Long a Remodel Takes", "Step by step, from choices to final inspection"],
   ["blog-kitchen-remodel-ideas-guide", "images/kitchens/walnut-waterfall-island.jpg", "Kitchen Remodel Ideas", "Layout, island, cabinets, counters, lighting"],
   ["blog-bathroom-remodel-cost-georgia", "images/bathrooms/black-vanity-marble.jpg", "Bathroom Remodel Cost", "What it costs in Atlanta and Georgia"],
+  ["blog-kitchen-remodel-cost-georgia", "images/kitchens/white-kitchen-pendants.jpg", "Kitchen Remodel Cost", "What it costs in Atlanta and Georgia"],
+  ["blog-walk-in-shower-ideas", "images/bathrooms/walk-in-shower.jpg", "Walk-In Shower Ideas", "Benches, no-door designs and sizes"],
   ["blog-planning-a-remodel-checklist", "images/kitchens/white-kitchen-navy-island.jpg", "Planning a Remodel?", "8 things to decide before your estimate"],
 ];
 

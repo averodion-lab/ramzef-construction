@@ -3,8 +3,8 @@
    Rule (same as the service pages): no made-up numbers, prices, timelines,
    warranties or licenses. General advice is fine; claims about Ramzef must be
    confirmed by the owner. Published averages are fine when the text names the
-   source (bathroom-remodel-cost-georgia: Cost vs. Value 2025, jlconline.com/
-   cost-vs-value/2025/south-atlantic/atlanta-ga/, and the Houzz 2026 bathroom study). */
+   source (bathroom and kitchen cost posts: Cost vs. Value 2025, jlconline.com/
+   cost-vs-value/2025/south-atlantic/atlanta-ga/, and the Houzz 2026 studies). */
 
 export type BlogSection = {
   heading?: string;
@@ -748,6 +748,213 @@ export const POSTS: BlogPost[] = [
         heading: "Get a real number for your bathroom",
         paragraphs: [
           "Averages are good for planning, but they can't see your bathroom. We're a family crew based in Canton. We'll visit, listen to what you want and give you a free, honest estimate, with no pressure. Have a few photos of bathrooms you like ready, and tell us what bothers you most about yours.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "kitchen-remodel-cost-georgia",
+    seoTitle: "Kitchen Remodel Cost in Georgia",
+    description:
+      "What a kitchen remodel costs in Atlanta and Georgia: published 2025 and 2026 averages, what raises the price, how to save and what you get back at resale.",
+    heading: ["What a kitchen remodel", "costs in Georgia."],
+    title: "How much does a kitchen remodel cost in Georgia?",
+    excerpt:
+      "A kitchen can cost $28,000 or $150,000, and both can be fair. Here are the published averages for Atlanta, what makes the difference, and where you can save.",
+    topic: "Kitchen cost",
+    date: "2026-12-27T21:30:00-05:00",
+    minutes: 3,
+    image: { src: "/images/kitchens/white-kitchen-pendants.jpg", alt: "White kitchen with a navy island, glass pendants, a black range hood and wall ovens" },
+    keywords: [
+      "kitchen remodel cost",
+      "how much does a kitchen remodel cost",
+      "average cost of kitchen remodel",
+      "kitchen remodel cost Atlanta",
+      "small kitchen remodel cost",
+      "kitchen remodel cost Georgia",
+      "kitchen cabinets cost",
+    ],
+    service: { href: "/services/kitchen-remodeling/", label: "Kitchen remodeling" },
+    sections: [
+      {
+        paragraphs: [
+          "In the Atlanta area, updating a kitchen while keeping its cabinet boxes averages about $28,400. A full midrange remodel averages about $79,600, and a high-end one about $157,700. Those figures come from the 2025 Cost vs. Value report, which prices the same projects in cities across the country.",
+          "These are market averages, not our prices. Your kitchen could cost less or more, depending on its size, its layout and what you choose. Here's what makes the difference.",
+        ],
+      },
+      {
+        heading: "Average kitchen remodel cost in Atlanta",
+        paragraphs: [
+          "The Cost vs. Value report is published by Zonda and the Journal of Light Construction. Its 2025 averages for Atlanta are:",
+        ],
+        list: [
+          "Minor remodel, $28,359. The cabinet boxes stay in a 200-square-foot kitchen and get new doors, drawer fronts and hardware, plus new counters, sink, faucet, flooring, range and refrigerator.",
+          "Major midrange remodel: $79,591.",
+          "Major upscale remodel: $157,713.",
+        ],
+        image: { src: "/images/kitchens/walnut-waterfall-island.jpg", alt: "Walnut kitchen with a marble-look waterfall island and wide plank floors" },
+      },
+      {
+        heading: "What homeowners really spend",
+        paragraphs: [
+          "Houzz asks homeowners what they paid. In its 2026 study, the middle figure nationwide was $24,000 for all kitchen projects. Major remodels had a middle figure of $55,000, and minor ones $20,000.",
+          "Size matters too. For a major remodel, the middle figure was $75,000 in larger kitchens and $46,000 in smaller ones.",
+        ],
+      },
+      {
+        heading: "What makes the price go up",
+        paragraphs: [
+          "Most of the difference between two kitchens comes down to a few choices:",
+        ],
+        list: [
+          "Cabinets. They're usually the biggest share. Stock costs the least, then semi-custom, then fully custom.",
+          "Layout. Moving the sink, range or gas line means opening walls and floors.",
+          "Walls. Taking one out can mean a new beam and an engineer's plan.",
+          "Counters. Laminate costs less than quartz or natural stone, and a waterfall edge uses more material.",
+          "Appliances. Check whether an estimate includes them. Many don't.",
+          "Old wiring and plumbing. Some older homes need upgrades before the new kitchen can go in.",
+        ],
+        image: { src: "/images/kitchens/black-shaker-kitchen.jpg", alt: "Black shaker cabinets with a white tile backsplash, wood shelves and under-cabinet lights" },
+      },
+      {
+        heading: "How to keep the cost down",
+        paragraphs: [
+          "You can bring the price down and still get a kitchen you love:",
+        ],
+        list: [
+          "Keep the sink, range and refrigerator where they are.",
+          "If your cabinet boxes are solid, paint them or replace only the doors.",
+          "Spend on what you touch every day, like drawers, the faucet and counters.",
+          "Use a simple backsplash tile and let one feature stand out.",
+          "Choose materials before work starts, so nothing has to be reordered or redone.",
+        ],
+        more: { href: "/blog/kitchen-remodel-ideas-guide/", label: "Kitchen layout, island and cabinet ideas" },
+      },
+      {
+        heading: "Do you get the money back when you sell?",
+        paragraphs: [
+          "The smaller project does best. In Atlanta, the Cost vs. Value report estimates that a minor kitchen remodel adds about $31,700 to the sale price, or 112 percent of what it cost. A major midrange remodel returns about 53 percent, and an upscale one about 36 percent.",
+          "If you're selling soon, a fresh, simple update is usually the smarter move. If you're staying, a full remodel is about how you'll cook, eat and gather for years, not only about resale.",
+        ],
+      },
+      {
+        heading: "How to set your budget",
+        paragraphs: [
+          "Pick a total you're comfortable with, then hold back 10 to 20 percent of it for surprises behind the walls. Decide early whether appliances come out of the same budget.",
+          "When you compare estimates, look at the cabinet line first. If one price is much lower, the cabinets or a too-small allowance are often the reason.",
+        ],
+        more: { href: "/blog/how-much-does-a-remodel-cost/", label: "How to compare estimates fairly" },
+      },
+      {
+        heading: "Get a real number for your kitchen",
+        paragraphs: [
+          "An average can't see your kitchen, but we can. We're a family crew based in Canton. We'll visit, measure, listen to how you use the room and give you a free, honest estimate, with no pressure.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "walk-in-shower-ideas",
+    seoTitle: "Walk-In Shower Ideas and Sizes",
+    description:
+      "Walk-in shower ideas from real Georgia bathrooms: with a bench, without a door, for small bathrooms, plus the sizes, tile and drains that work.",
+    heading: ["Walk-in shower ideas", "that really work."],
+    title: "Walk-in shower ideas: benches, no-door designs and the right size",
+    excerpt:
+      "With a bench, without a door, or squeezed into a small bathroom: walk-in shower ideas that look good and work every day, with photos from our own projects.",
+    topic: "Bathroom ideas",
+    date: "2026-12-27T22:00:00-05:00",
+    minutes: 4,
+    image: { src: "/images/bathrooms/walk-in-shower.jpg", alt: "Large gray tile walk-in shower with no door, a bench, half walls and two black shower heads" },
+    keywords: [
+      "walk in shower ideas",
+      "walk in shower with bench",
+      "walk in shower without door",
+      "walk in shower sizes",
+      "walk in shower ideas for small bathrooms",
+      "curbless shower",
+      "walk in shower tile ideas",
+    ],
+    service: { href: "/services/bathroom-remodeling/", label: "Bathroom remodeling" },
+    sections: [
+      {
+        paragraphs: [
+          "A walk-in shower makes a bathroom feel bigger, and it's easier to step into than a tub. It's also where many homeowners put their money: in the 2026 Houzz bathroom study, 49 percent of people renovating a bathroom made their shower bigger.",
+          "The photos here are from our own projects. These are the ideas people look for most, and what to know before you choose.",
+        ],
+      },
+      {
+        heading: "1. How big should a walk-in shower be?",
+        paragraphs: [
+          "Bigger than the minimum. These are the numbers to know:",
+        ],
+        list: [
+          "30 by 30 inches is the smallest size the model building code allows. Most adults find it tight.",
+          "36 by 36 inches is the smallest comfortable size for one person, according to the National Kitchen and Bath Association.",
+          "60 inches long is about the length of a standard tub, so a shower often fits where the tub was.",
+          "If you want a bench or no door, plan for more room than that.",
+        ],
+      },
+      {
+        heading: "2. A shower without a door",
+        paragraphs: [
+          "No door means no glass door to clean and nothing to swing open. The shower at the top of this page works this way: half walls on both sides, with an open entry between them.",
+          "It needs space and planning. Point the shower heads away from the opening, slope the floor toward the drain, and expect it to feel a little cooler than a closed shower. In a small bathroom, one fixed glass panel gives a similar look and stops more of the spray.",
+        ],
+      },
+      {
+        heading: "3. A built-in bench",
+        paragraphs: [
+          "A bench is a place to sit, shave your legs or set things down, and it helps a lot if standing gets tiring. A common guideline is 17 to 19 inches high and at least 15 inches deep. The top should slope slightly so water runs off.",
+          "Short on space? Try a corner seat or a fold-down one. If you may want grab bars one day, ask for solid blocking inside the walls now. It's easy to add while they're open.",
+        ],
+      },
+      {
+        heading: "4. Curbless or low curb",
+        paragraphs: [
+          "A curbless shower has no step at all, so it's the easiest to walk or roll into. The floor has to be built for it: the shower area sits lower or the floor around it is raised, and the waterproofing reaches further into the room. A concrete slab takes more work than a wood-framed floor.",
+          "A low curb is simpler to build and still easy to step over for most people.",
+        ],
+      },
+      {
+        heading: "5. Ideas for a small bathroom",
+        paragraphs: [
+          "A small room can still have a great shower:",
+        ],
+        list: [
+          "Use clear glass instead of a curtain, so you see the whole room.",
+          "Carry the same floor tile into the shower, in a smaller size or with more grip if needed.",
+          "Choose a sliding door or a fixed panel if a swinging door would hit the toilet or vanity.",
+          "Build niches into the wall instead of hanging shelves.",
+          "Run the wall tile up to the ceiling to make the room feel taller.",
+        ],
+      },
+      {
+        heading: "6. Tile that looks good and cleans easily",
+        paragraphs: [
+          "Large wall tile means fewer grout lines to scrub. On the floor, small tile is better: it follows the slope to the drain, and the extra grout gives your feet more grip.",
+          "For contrast, pick one feature. In the shower below, dark tile frames a light marble-look strip with built-in shelves, and brushed gold fixtures finish it.",
+        ],
+        image: { src: "/images/bathrooms/gold-fixture-shower.jpg", alt: "Walk-in shower with dark and marble-look tile, built-in niches and brushed gold fixtures" },
+      },
+      {
+        heading: "7. Keep the tub too",
+        paragraphs: [
+          "If you have the room, you don't have to choose. A freestanding tub can sit next to the shower, or inside the same glass wet room. If it's the only tub in the house, think twice before you remove it, because many families want one.",
+        ],
+        image: { src: "/images/before-after/spa-bath-room-after.jpg", alt: "Glass wet room with a freestanding tub and shower beside a walnut double vanity" },
+      },
+      {
+        heading: "What matters most is behind the tile",
+        paragraphs: [
+          "Tile and grout aren't waterproof on their own. The layer behind them is what keeps your walls and floor dry, so ask any contractor how they waterproof a shower and how they test it before the tile goes on. Add a good exhaust fan and the room will stay fresh for years.",
+        ],
+        more: { href: "/blog/bathroom-remodel-cost-georgia/", label: "What a bathroom remodel costs in Georgia" },
+      },
+      {
+        heading: "Planning your shower",
+        paragraphs: [
+          "Save a few photos of showers you like and measure the space you have now. We'll come to your home, tell you honestly what fits, and give you a free estimate.",
         ],
       },
     ],
