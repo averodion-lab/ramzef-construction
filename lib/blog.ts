@@ -9,6 +9,8 @@ export type BlogSection = {
   paragraphs: string[];
   list?: string[];
   image?: { src: string; alt: string };
+  /** A link to the page that covers this in more depth. */
+  more?: { href: string; label: string };
 };
 
 export type BlogPost = {
@@ -17,7 +19,7 @@ export type BlogPost = {
   seoTitle: string;
   /** Meta description, about 150 characters. */
   description: string;
-  /** Big heading on the page: first line, then the italic accent line. */
+  /** Big heading on the page: first line, then the second line. */
   heading: [string, string];
   /** Full title used on cards and in structured data. */
   title: string;
@@ -641,117 +643,136 @@ export const POSTS: BlogPost[] = [
     ],
   },
   {
-    slug: "basement-finishing-ideas-guide",
-    seoTitle: "Basement Finishing Ideas for Georgia",
+    slug: "most-popular-remodeling-searches",
+    seoTitle: "Top Remodeling Questions, Answered",
     description:
-      "Basement finishing ideas for Georgia homes: bars, media rooms, gyms and spas, plus what to check first, from moisture and ceilings to lighting and egress.",
-    heading: ["Basement finishing ideas", "worth going downstairs for."],
-    title: "Basement finishing ideas, and what to check before you start",
+      "The remodeling questions homeowners search for most: cost, timelines, permits, walk-in showers, kitchen islands and more, with straight answers for Georgia.",
+    heading: ["What homeowners search for", "before they remodel."],
+    title: "The most popular remodeling searches, answered",
     excerpt:
-      "A bar, a media room, a gym or a home spa: the best ideas for an unfinished basement, and the things to get right first so the room stays dry, bright and used.",
-    topic: "Basements",
-    date: "2026-12-27T20:00:00-05:00",
-    minutes: 4,
-    image: { src: "/images/basements/basement-kitchen-bar.jpg", alt: "Finished basement with a marble waterfall island, black cabinets and pendant lights" },
+      "Cost, permits, walk-in showers, islands, basements: the remodeling questions people type into Google again and again, with honest answers from a Georgia crew.",
+    topic: "Remodeling questions",
+    date: "2026-12-27T21:00:00-05:00",
+    minutes: 5,
+    image: { src: "/images/kitchens/white-kitchen-navy-island.jpg", alt: "White shaker kitchen with a navy island and double wall ovens" },
     keywords: [
-      "basement finishing ideas",
-      "finished basement ideas",
-      "basement remodel ideas Georgia",
-      "basement bar ideas",
-      "basement media room",
-      "home sauna basement",
-      "basement finishing Atlanta",
-      "basement remodeling Canton GA",
+      "remodeling questions",
+      "bathroom remodel ideas",
+      "bathroom remodel Canton GA",
+      "kitchen remodel Atlanta",
+      "tub to shower conversion",
+      "do I need a permit to remodel",
+      "what order to remodel a house",
+      "remodeling contractors near me",
     ],
-    service: { href: "/services/basement-finishing/", label: "Basement finishing" },
+    service: { href: "/contact/", label: "Free estimate" },
     sections: [
       {
         paragraphs: [
-          "If you have an unfinished basement, you already own the extra room you keep wishing for. The walls, the floor and the roof over it are there. What's missing is the part that makes you want to walk downstairs.",
-          "Here are the ideas that work best, and the things to sort out before anyone picks a paint color. The second part matters most: a basement is not just another room, and the ones that disappoint usually skipped a step at the start.",
+          "Before most people call a contractor, they ask Google. So we looked at what homeowners are typing. Bathroom and kitchen remodels are among the most searched home projects of all: a 2026 keyword report from Handvetted puts each of them above 100,000 searches a month in the United States.",
+          "We also checked the suggestions Google shows when you start typing a remodeling question, as they appeared in December 2026. The same questions come up again and again. Here they are, with straight answers.",
         ],
       },
       {
-        heading: "1. Start with water, not walls",
+        heading: "1. \"How much does a bathroom or kitchen remodel cost?\"",
         paragraphs: [
-          "Basements sit in the ground, and Georgia gets heavy rain and humid summers. Before you frame anything, make sure the space is dry. Drywall and flooring put over a damp wall will only hide the problem until it gets expensive.",
-          "Walk through after a hard rain and look for:",
+          "Cost is the question behind almost every other one. People ask about small bathrooms, small kitchens, price per square foot and labor. The honest answer is that a national average won't tell you much about your own house.",
+          "Four things move the price most: the size of the job, whether plumbing or walls move, the materials you choose, and what turns up once the walls are open. Two bathrooms of the same size can end up far apart because of those four.",
+        ],
+        more: { href: "/blog/how-much-does-a-remodel-cost/", label: "What really sets the price of a remodel" },
+      },
+      {
+        heading: "2. \"Bathroom remodel ideas\"",
+        paragraphs: [
+          "This is the first thing Google suggests when you type \"bathroom remodel\". If you're collecting ideas, look past the tile color and save pictures that show how the room works. These are worth deciding early:",
         ],
         list: [
-          "Stains, white powder or peeling paint on the foundation walls.",
-          "A musty smell, even when the floor looks dry.",
-          "Water near the walls, the floor drain or the bottom of the stairs.",
-          "Gutters and downspouts that empty right next to the house.",
+          "Shower, tub or both, and who will use them.",
+          "One sink or two.",
+          "Storage: drawers, a tall cabinet or a niche in the shower wall.",
+          "Lighting at the mirror, not only on the ceiling.",
+        ],
+        image: { src: "/images/bathrooms/double-vanity-tile-shower.jpg", alt: "Remodeled bathroom with a white double vanity, tiled shower and freestanding tub" },
+        more: { href: "/blog/bathroom-remodel-ideas-that-add-value/", label: "Bathroom ideas that add value" },
+      },
+      {
+        heading: "3. \"Tub to shower conversion\"",
+        paragraphs: [
+          "If nobody has used the tub in a year, a walk-in shower usually makes better use of the space. It's easier to step into and easier to clean. The work is more than swapping one for the other, though: the drain often has to change, and the waterproofing behind the tile matters more than the tile itself.",
+          "One caution. If it's the only tub in the house, think twice. Families with small children often look for one, so many homeowners keep a tub in at least one bathroom.",
+        ],
+        image: { src: "/images/bathrooms/walk-in-shower.jpg", alt: "Curbless walk-in shower with large-format tile" },
+        more: { href: "/services/bathroom-remodeling/", label: "See our bathroom remodeling work" },
+      },
+      {
+        heading: "4. \"Kitchen island with seating\"",
+        paragraphs: [
+          "People search for islands with seating, with storage and with both. An island can do all of it if the room is big enough. The National Kitchen & Bath Association suggests at least 42 inches of walkway around a work area for one cook, 48 inches for two, and about 24 inches of counter for each seat.",
+          "Try this before you commit: mark the island on your floor with painter's tape and live with it for a few days. You'll know quickly if it's too big.",
+        ],
+        image: { src: "/images/kitchens/walnut-waterfall-island.jpg", alt: "Walnut kitchen with a marble waterfall island" },
+        more: { href: "/blog/kitchen-remodel-ideas-guide/", label: "Our full kitchen remodel guide" },
+      },
+      {
+        heading: "5. \"How long does a remodel take?\"",
+        paragraphs: [
+          "Home-improvement guides and contractors tend to give similar ranges for the work on site. A moderate bathroom remodel often takes about 3 to 6 weeks. A kitchen with new cabinets, counters and appliances is often 4 to 8 weeks. Moving walls or plumbing adds time to both.",
+          "Planning and ordering come before that, and they're where many projects slip. Choosing your materials before demolition is the best way to protect the schedule.",
+        ],
+        more: { href: "/blog/how-long-does-a-remodel-take/", label: "A step-by-step look at the timeline" },
+      },
+      {
+        heading: "6. \"Do I need a permit to remodel?\"",
+        paragraphs: [
+          "Often, yes. In Georgia, permits are handled by your county or city, so the rules can differ from one town to the next. As a general rule, structural changes, new plumbing or electrical work, new decks and finished basements need one. Painting, new flooring or swapping a vanity usually don't.",
+          "Check with your local building department before work starts, and be careful with anyone who tells you to skip it.",
         ],
       },
       {
-        heading: "2. Pick one main job for the room",
+        heading: "7. \"What order should you remodel a house in?\"",
         paragraphs: [
-          "The best basements know what they're for. Think about what your family would use every week, then plan the lighting, outlets and plumbing around it. A few ideas that suit a basement well:",
+          "When the whole house needs work, the order can save you from paying for the same thing twice:",
         ],
         list: [
-          "A bar or second kitchen, for hosting without running up and down the stairs.",
-          "A media room. Low light is a problem upstairs and an advantage down here.",
-          "A home gym, with a firm floor, good airflow and a mirror wall.",
-          "A home spa with a sauna and a shower close by.",
-          "A guest suite with its own bathroom.",
-          "A playroom or teen hangout that keeps the noise off the main floor.",
+          "Fix leaks, water problems and anything structural first.",
+          "Do the messy work next: walls, plumbing, wiring and heating or cooling.",
+          "Then drywall, kitchens and bathrooms.",
+          "Leave paint and new floors until most of the heavy work is done.",
+        ],
+      },
+      {
+        heading: "8. \"Does a remodel add value to my home?\"",
+        paragraphs: [
+          "It can, but few projects pay back every dollar. Buyers notice kitchens and bathrooms first, along with anything that looks worn out or half finished. Work that is well built and fits the rest of the house tends to hold its value better than the most expensive finishes.",
+          "If you plan to stay for years, how you'll live in the home should count for as much as what the next buyer might think.",
+        ],
+      },
+      {
+        heading: "9. \"Finished basement ideas\"",
+        paragraphs: [
+          "Bars, media rooms, gyms, guest suites and home spas are all good uses for an unfinished basement. Whatever you choose, start with moisture. Walk through after a heavy rain and look for stains, a musty smell or water near the walls. Fix that before any framing goes up.",
         ],
         image: { src: "/images/basements/basement-kitchen-bar.jpg", alt: "Finished basement with a marble waterfall island, black cabinets and pendant lights" },
+        more: { href: "/services/basement-finishing/", label: "See basements we've finished" },
       },
       {
-        heading: "3. Plan the plumbing early",
+        heading: "10. \"Remodeling contractors near me\"",
         paragraphs: [
-          "A bar sink, a bathroom or a shower changes the whole project, because drains often have to go under the concrete floor. Look for capped pipes coming up through the slab. Some homes were built with a bathroom rough-in already in place, and that can make adding one much simpler.",
-          "If you think you might want a bathroom later, say so now. Running the pipes while the floor and walls are open is far easier than coming back for it.",
-        ],
-      },
-      {
-        heading: "4. Make the ceiling work for you",
-        paragraphs: [
-          "Ducts, beams and pipes are what make a basement feel like a basement. You can box them in neatly, paint an open ceiling one dark color, or turn the low spots into a design feature, such as a tray ceiling with hidden lighting.",
-          "Think about access too. Shut-off valves and junction boxes still need to be reachable after the drywall goes up.",
-        ],
-        image: { src: "/images/basements/media-room-green-ceiling.jpg", alt: "Finished basement media room with dark walls and a green-lit tray ceiling" },
-      },
-      {
-        heading: "5. Use more light than you think you need",
-        paragraphs: [
-          "With few windows, lighting does most of the work. One row of ceiling lights usually leaves the corners dark. Use layers instead:",
+          "Google adds \"near me\" to almost every remodeling search, and in our area it also suggests towns such as Canton, Woodstock, Marietta and Alpharetta. A local crew is a good start. Before you choose one, ask:",
         ],
         list: [
-          "Recessed lights spread evenly across the whole room.",
-          "Pendants over a bar or island.",
-          "LED strips in a tray ceiling, under shelves or along the stairs.",
-          "Dimmers and separate switches, so movie night and game night don't share one setting.",
+          "Can I see photos of projects like mine?",
+          "Who will be in my home every day?",
+          "What's included in the price, and what isn't?",
+          "How do you handle changes once work has started?",
+          "What do your past clients say?",
         ],
+        more: { href: "/service-areas/", label: "Towns we work in" },
       },
       {
-        heading: "6. Choose materials that can handle a basement",
+        heading: "Your question isn't here?",
         paragraphs: [
-          "Concrete holds moisture, so the floor on top of it needs to be chosen with that in mind. Tile and luxury vinyl plank are popular below ground because they cope with humidity better than solid hardwood. Carpet feels warm, but it belongs only in a basement that you know stays dry.",
-          "Insulate the outside walls properly and ask how the room will be heated, cooled and kept dry. A finished basement that's clammy in July won't get used.",
-        ],
-      },
-      {
-        heading: "7. Bedrooms need a safe way out",
-        paragraphs: [
-          "If anyone will sleep downstairs, the room generally needs a door or window big enough to escape through in a fire. That's called an egress opening, and it's a safety issue first and a paperwork issue second. Without one, you usually can't call the room a bedroom when you sell.",
-          "Finishing a basement often needs permits as well. The rules depend on where you live, so check with your city or county building department before work starts.",
-        ],
-      },
-      {
-        heading: "8. Give it one thing people remember",
-        paragraphs: [
-          "Not every part of the room has to be special, but one part should be. A stone waterfall island. A sauna behind glass doors. A ceiling that glows. Put your effort into one feature, keep the rest simple, and the space will feel designed instead of just finished.",
-        ],
-        image: { src: "/images/basements/sauna-red-lighting.jpg", alt: "Finished basement spa with an infrared sauna, glass doors and a red-lit ceiling" },
-      },
-      {
-        heading: "Ready to use the space you already have?",
-        paragraphs: [
-          "Before you ask for an estimate, write down three things: what you'd do down there every week, whether you want a bathroom or a sink, and any place you've ever seen water. That gives your contractor a real starting point.",
-          "The basements in this article are ones our crew finished, including the bar, the media room and the spa. We handle the framing, drywall, lighting, flooring, trim and paint, so you deal with one team the whole way. If you'd like us to look at yours, we'll visit, listen and give you a free, honest estimate.",
+          "Search can tell you what's typical. It can't see your house. We're a family crew based in Canton, and we'll come out, listen to what you want and give you a free, honest estimate, with no pressure.",
         ],
       },
     ],

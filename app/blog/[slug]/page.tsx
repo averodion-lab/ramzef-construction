@@ -128,6 +128,11 @@ export default async function PostPage({ params }: Props) {
                     ))}
                   </ul>
                 )}
+                {s.more && (
+                  <Link href={s.more.href} className="mt-5 inline-block border-b border-current pb-0.5 text-base font-semibold text-ink transition-colors hover:text-brick">
+                    {s.more.label} →
+                  </Link>
+                )}
                 {s.image && (
                   <InView className="lux-clip relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl">
                     <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width:768px) 48rem, 100vw" className="object-cover" />
