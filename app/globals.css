@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+/* Cormorant draws its hyphen at a slant, which looks crooked in headings
+   ("Walk-in"; owner feedback 2026-12-27). This tiny one-character font holds a
+   straight hyphen of the same width and is used only for that character. */
+@font-face {
+  font-family: "Straight Dash";
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAE4AAoAAAAAAowAAADyAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAQAoYNwE2AiQDBgsGAAQgBXIHJhvuAcguCuyGY4fUTUs4wt6qb++khsbz/R/mfX9mN61S+vGC0Q6+piEIBbgSBKyDRLPqtmO0GJJos3Wly4J8gum/ucL5nw08kPl0GK6T0w5kCYdZgEEaGEXUFkcR5gYXhlkQBtvA61dUbrOJRn5P4LIFzk62qv+phzQAwAkYKOwqwa52iqkWY+zzMW1umL8jaETAAI2gMQU0ID0LB68yIAhPz487u/S3WPULP7OgVr1l+EAZICyx3BYcZEAjkdwSh4KhBQwAALQLAbGGgGHBmpJeEnt2k8O688so7uB8j/qELMHApSh0d8DRdKjvAZNImm4C) format("woff2");
+  font-weight: 400 600;
+  font-display: block;
+  unicode-range: U+002D, U+2010-2011;
+}
+
 @theme inline {
   /* Ramzef palette: the old site's red and charcoal, with the logo's warm
      stone, on a soft off-white. "brick" is the red accent; "stone" the beige
@@ -16,7 +27,7 @@
   --color-brick-dark: #a31f1f;
   --color-brick-light: #e53935;
   --color-stone: #d8c2a4;
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-display: "Straight Dash", var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
 }
 
